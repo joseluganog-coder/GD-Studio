@@ -4,16 +4,25 @@ What changed in each release of Synkopa (called WAVE up to 0.9.21). The newest v
 shown in the app after an update and is published as the release notes (see
 `docs/releasing.md`). Write for musicians: what you can do now, not how it works inside.
 
-## Unreleased
+## 0.9.69 — 2026-12-27
 
 ### Added
 
 - **Drag plugins from the Browser.** The new **Plugins** tab lists every instrument and effect, Synkopa's own and yours. Drop an instrument on a Playlist track and it gets a channel, its own mixer insert and a pattern to write in; drop an effect on a mixer insert or a channel.
+- **Pause.** Press **Ctrl+Space**, or the lit Play button, to halt where you are; Play goes on from there. Space and Stop still go back to the start marker.
 - **Add bars while you write a score.** The Score, Full score and Tab views have **−** and **+** beside the number of bars: add an empty bar at the end and keep writing, without going to the Channel Rack.
+- **31 new sounds in the standard library**, including orchestral stabs and single percussion hits.
+
+### Changed
+
+- **A controller's Play / Pause button now pauses** instead of stopping.
 
 ### Fixed
 
 - **FL Studio palettes look like they do in FL Studio.** Light themes stay light, greens stay green instead of turning pink, and the Playlist takes the theme's own grid colour. If you imported a palette before, import the file again.
+- **Split by channel keeps your timing and track settings**, and Unfreeze still works afterwards.
+- **Big Tab and Score views respond faster** when you select and drag many notes, or edit quickly with the song score open.
+- **Notes are released reliably on plugin instruments** when very many notes are queued at once.
 - **Plugin windows no longer crash the Linux AppImage.** On distributions with newer system libraries, such as Arch, opening the window of Synkopa Amber could close the whole app.
 
 ## 0.9.68 — 2026-12-25
