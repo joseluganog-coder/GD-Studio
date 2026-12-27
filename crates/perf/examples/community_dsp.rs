@@ -458,7 +458,7 @@ fn main() {
     );
 
     let wasmtime_fuel = bench_direct(
-        "wasmtime-41.0.4-cranelift-fuel",
+        "wasmtime-48-cranelift-fuel",
         |bytes| {
             WasmtimeDirect::compile_and_instantiate(bytes, SR, BLOCK, WasmtimeInterrupt::Fuel(DEFAULT_FUEL_PER_BLOCK))
                 .expect("wasmtime fuel init")
@@ -507,7 +507,7 @@ fn main() {
         );
     }
 
-    println!("\n--- wasmtime-41.0.4-cranelift-epoch ---");
+    println!("\n--- wasmtime-48-cranelift-epoch ---");
     println!("  Active ticker: {:.1} us [{}]", wasmtime_epoch.active_ticker_us, wasmtime_epoch.active_ticker_code);
     println!("  Stalled ticker: {}", wasmtime_epoch.stalled_ticker_note);
 
