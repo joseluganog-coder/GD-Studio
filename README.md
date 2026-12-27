@@ -52,12 +52,6 @@ Get the package for your system from the [latest release](https://github.com/mis
 
 A finished song ships with the app (**File → Open demo project**), so you can press Space before you write a note. The [user guide](https://miskibin.github.io/synkopa/docs/) covers setup, recording and sharing projects.
 
-<details>
-<summary>Focusrite ASIO on Windows</summary>
-
-If a Focusrite USB interface is disconnected, use **Switch to WASAPI** in the audio notification or Settings → Audio to resume playback through the default output, then switch back to ASIO when it is reconnected. With Focusrite USB ASIO installed, Synkopa waits for Windows to detect the interface before probing ASIO drivers.
-</details>
-
 ## Why Synkopa
 
 Not another general-purpose DAW: one built to shorten the way from an idea to a finished track.
