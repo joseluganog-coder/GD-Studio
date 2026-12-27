@@ -24,6 +24,7 @@
     "@playwright/test": "1.64.1",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
+    "@types/node": "20.19.43",
     "jsdom": "27.4.0",
     "typescript": "^5.9.3",
     "vite": "^8.3.8",

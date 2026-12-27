@@ -15,7 +15,7 @@ test-hooks = []
 
 [dependencies]
 wasmi = { version = "2.0.6", default-features = false, features = ["std", "validate", "auto-dispatch"] }
-wasmtime = { version = "41.0.4", default-features = false, features = ["cranelift", "runtime", "std"], optional = true }
+wasmtime = { version = "48.0.7", default-features = false, features = ["cranelift", "runtime", "std"], optional = true }
 wasmparser = "0.228"
 wat = "1.264.0"
 zip = { version = "9.5", default-features = false, features = ["deflate-flate2-zlib-rs"] }
