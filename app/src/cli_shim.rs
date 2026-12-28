@@ -70,14 +70,25 @@ pub fn install() -> CliStatus {
     let exe = match std::env::current_exe() {
         Ok(e) => e,
         Err(e) => {
-            return CliStatus { installed: false, command: "gd-studio".into(), path: None, note: Some(format!("cannot locate the app: {e}")) }
+            return CliStatus {
+                installed: false,
+                command: "gd-studio".into(),
+                path: None,
+                note: Some(format!("cannot locate the app: {e}")),
+            }
         }
     };
     let Some(dir) = target_dir() else {
-        return CliStatus { installed: false, command: "gd-studio".into(), path: None, note: Some("no home folder to install into".into()) };
+        return CliStatus {
+            installed: false,
+            command: "gd-studio".into(),
+            path: None,
+            note: Some("no home folder to install into".into()),
+        };
     };
     #[cfg(windows)]
-    let (file, alias, body) = (dir.join("gd-studio.cmd"), dir.join("synkopa.cmd"), format!("@echo off\r\n\"{}\" --cli %*\r\n", exe.display()));
+    let (file, alias, body) =
+        (dir.join("gd-studio.cmd"), dir.join("synkopa.cmd"), format!("@echo off\r\n\"{}\" --cli %*\r\n", exe.display()));
     #[cfg(not(windows))]
     let (file, alias, body) = (dir.join("gd-studio"), dir.join("synkopa"), format!("#!/bin/sh\nexec \"{}\" --cli \"$@\"\n", exe.display()));
     let unchanged = std::fs::read_to_string(&file).map(|t| t == body).unwrap_or(false);
