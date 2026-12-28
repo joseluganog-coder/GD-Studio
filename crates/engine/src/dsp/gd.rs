@@ -17,7 +17,7 @@
 //! * gdSpace:  [wet peak dB, ducking gain dB, delay time ms, reverb mix %, delay mix %]
 //! * gdMaster: [gain reduction dB, input peak dB, output peak dB, input RMS dB, output RMS dB]
 //! * gdTune:   [detected Hz (0 = unvoiced), target Hz, output Hz, confidence,
-//!              detected MIDI note, target MIDI note, correction cents]
+//!   detected MIDI note, target MIDI note, correction cents]
 
 use super::delay::Delay;
 use super::ducker::WetDucker;
@@ -1017,8 +1017,8 @@ mod tests {
     #[test]
     fn glue_mix_zero_is_exactly_transparent() {
         let mut p = make(FxKind::GdGlue, &[("threshold", -40.0), ("ratio", 10.0), ("makeup", 18.0), ("mix", 0.0)]);
-        let mut sig = sine(330.0, 0.8);
-        let input: Vec<f32> = (0..4800).map(|i| sig(i)).collect();
+        let sig = sine(330.0, 0.8);
+        let input: Vec<f32> = (0..4800).map(sig).collect();
         let mut i = 0;
         let out = run(&mut *p, 0.1, |_| {
             let v = input[i];
@@ -1071,8 +1071,8 @@ mod tests {
     fn space_wet_at_zero_is_transparent_and_delay_echoes_on_the_grid() {
         let mut dry = make(FxKind::GdSpace, &[("reverbMix", 0.0), ("delayMix", 0.0)]);
         let out = run(&mut *dry, 0.25, sine(440.0, 0.5));
-        let mut sig = sine(440.0, 0.5);
-        let input: Vec<f32> = (0..out.len()).map(|i| sig(i)).collect();
+        let sig = sine(440.0, 0.5);
+        let input: Vec<f32> = (0..out.len()).map(sig).collect();
         assert_eq!(out, input);
 
         // 1/16 at 120 bpm = 0.125 s = 6000 samples
