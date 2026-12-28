@@ -174,7 +174,7 @@ fn a_bounce_stays_in_the_visitors_folder_and_saves_with_the_song() {
     let out = download(&ss, "web_project_save", json!({ "name": "My beat" })).unwrap();
     assert_eq!((out[0], &out[1..3]), (1, &b"PK"[..]), "a project ZIP: the bounce goes with it");
     let st = e.state();
-    assert!(!st.dirty && st.path.unwrap().ends_with("My beat.synkopa"));
+    assert!(!st.dirty && st.path.unwrap().ends_with("My beat.gd"));
     // the ZIP opens elsewhere with nothing missing
     let (other, _rx) = visitor(Project::empty());
     let data = base64::engine::general_purpose::STANDARD.encode(&out[1..]);

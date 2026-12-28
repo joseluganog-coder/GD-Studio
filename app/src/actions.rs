@@ -4758,7 +4758,7 @@ mod keys_channel_tests {
 
         let kept = prepare_project_file(&zip).unwrap();
         kept.settle(true);
-        assert!(root.path().join("Beat/Beat.gd").is_file());
+        assert!(root.path().join("Beat/Beat.synkopa").is_file(), "an archive from before the rename keeps its project name");
         let plain = root.path().join("Song.synkopa");
         std::fs::write(&plain, b"x").unwrap();
         prepare_project_file(&plain).unwrap().settle(false);

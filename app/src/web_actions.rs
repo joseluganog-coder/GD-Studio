@@ -353,7 +353,7 @@ fn similar(ss: &Session, a: &Value) -> R<Reply> {
 // ---------------------------------------------------------------- files the browser keeps
 
 /// The kinds of small files a visitor keeps: the field in the browser's copy, the folder, the extension.
-const USER_FILES: [(&str, &str, &str); 2] = [("fxChains", "FX Chains", "wavechain"), ("templates", "Templates", "synkopa")];
+const USER_FILES: [(&str, &str, &str); 2] = [("fxChains", "FX Chains", "wavechain"), ("templates", "Templates", "gd")];
 
 /// `{fxChains: {name: text}, templates: {name: text}}`: what the browser stores.
 fn user_files(ss: &Session) -> BTreeMap<&'static str, BTreeMap<String, String>> {
