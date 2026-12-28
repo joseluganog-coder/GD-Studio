@@ -341,7 +341,7 @@ pub fn cable(id: Id, from: PatchEnd, to: PatchEnd) -> Cable {
     Cable { id, from, to, gain: 1.0, mute: false }
 }
 
-/// `base()` with a Patcher (970) last on insert 2: From Synkopa → delay 971 → EQ 972 → To
+/// `base()` with a Patcher (970) last on insert 2: From GD Studio → delay 971 → EQ 972 → To
 /// Synkopa (cables 973..975). An automation (976, played by clip 977) and a MIDI binding
 /// (978, CC 22) drive the delay's feedback inside it.
 pub fn patcher() -> Project {
