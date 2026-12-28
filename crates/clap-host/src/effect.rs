@@ -1682,9 +1682,9 @@ fn create_core(
         let host = Box::into_raw(Box::new(clap_host {
             clap_version: CLAP_VERSION,
             host_data: host_state.cast(),
-            name: c"Synkopa".as_ptr(),
-            vendor: c"Synkopa".as_ptr(),
-            url: c"https://synkopa.org".as_ptr(),
+            name: c"GD Studio".as_ptr(),
+            vendor: c"GD Studio".as_ptr(),
+            url: c"https://github.com/joseluganog-coder/GD-Studio".as_ptr(),
             version: c"0.4.0".as_ptr(),
             get_extension: Some(host_get_extension),
             request_restart: Some(host_request_restart),
