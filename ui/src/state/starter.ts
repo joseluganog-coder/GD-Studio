@@ -18,7 +18,13 @@ import { keysInstrument } from '../lib/keysCatalog';
 import { KEYS_DYNAMICS, samplerDefault, VOL_UNITY, type Channel, type Fx, type Id, type Note, type Op, type Pattern, type Project } from '../api/types';
 import { allocId, plain } from './store';
 
-export type StarterId = 'trap' | 'lofi';
+export type StarterId = 'trap' | 'funk' | 'boombap' | 'lofi';
+
+/** GD Studio beat generator choices over a genre recipe: the tempo, the key/scale the
+ *  chords, melody and 808 are spelled in, and the energy (drum velocity and how often
+ *  the melody rests). Absent fields keep the recipe's own, so the canonical sketch a
+ *  genre opens with never changes. */
+export interface BeatOptions { bpm?: number; key?: number; scale?: number; energy?: number }
 
 /** A drum voice by its Channel Rack name. The first four are a new project's kit channels
  *  (`addStarterKit`), re-pointed at the genre's sample; the others are added when used. */
@@ -134,6 +140,56 @@ export const STYLES: (StarterStyle & { id: StarterId })[] = [
       { kit: 'Perc', steps: [3, 11], vel: 0.35 },
     ],
     passes: 2, swing: 0.14,
+  },
+  {
+    // funk carioca: tamborzao-style syncopated kick under a dry caixa and clap, 16th
+    // hats, an agogo answering off the beat and the 808 pedalling the tonic (its
+    // sample sits on C, transposed to the chosen key where it is written)
+    id: 'funk', bpm: 130, key: 9, scale: 2, bars: 4, template: 'minloop', seventh: false,
+    chords: { preset: 'House Stab' }, melody: { preset: 'Kalimba' }, bass: null,
+    stabs: [[0, 0.5], [1.5, 0.5], [2.5, 0.5]],
+    melodySteps: [
+      { step: 0, tone: 4, len: 1 }, { step: 1.5, tone: 2, len: 0.5 }, { step: 2.5, tone: 1, len: 1 },
+    ],
+    melodyRest: 0.3,
+    mix: { chords: -8, melody: -9 },
+    kit: { Kick: 'kick-trap-punch.flac', Snare: 'snare-trap-classic.flac', Clap: 'clap-trap-warm.flac', Hat: 'hat-trap-tight.flac', 'Open Hat': 'hat-808-open.flac', Perc: 'agogo-high.flac', '808': 'bass-808-pure.flac' },
+    drums: [
+      { kit: 'Kick', steps: [0, 7, 8, 14], vel: 1.0, vol: 0.68 },
+      { kit: 'Snare', steps: [4, 12], vel: 0.95, vol: 0.79 },
+      { kit: 'Clap', steps: [4, 12], vel: 0.55, vol: 0.65 },
+      { kit: 'Hat', steps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], vel: 0.45, accent: [0, 4, 8, 12], vol: 0.45,
+        rolls: [{ step: 14.667, len: 1.333 }] },
+      { kit: 'Open Hat', steps: [2, 10], vel: 0.35, vol: 0.45 },
+      { kit: 'Perc', steps: [3, 6, 11, 14], vel: 0.3, vol: 0.5 },
+      { kit: '808', steps: [0, 7, 8, 14], vel: 1.0, vol: 0.5, semis: [0, 0, 0, 0], tune: 12 },
+    ],
+    fx: {
+      bass: [{ type: 'sat', params: { auto: 1, drive: 72.7, highcut: 20000, hq: 0, lowcut: 10, mix: 100, out: 0, punish: 0, steep: 0, style: 0, thump: 0, tone: 0 } }],
+    },
+    passes: 2,
+  },
+  {
+    // boom bap: swung rock kit, jazzy EP 7ths, a sparse grand-piano line and the
+    // warm synth bass following the kick, root by root
+    id: 'boombap', bpm: 90, key: 2, scale: 2, bars: 4, template: 'minloop', seventh: true,
+    chords: { preset: 'EP FM' }, melody: { keys: 'grand-piano' }, bass: { preset: 'Warm Bass' },
+    stabs: [[0, 2], [2.5, 1.5]],
+    melodySteps: [
+      { step: 0, tone: 2, len: 0.75 }, { step: 1, tone: 1, len: 0.5 },
+      { step: 2, tone: 0, len: 0.75 }, { step: 3, tone: 3, len: 0.5 },
+    ],
+    melodyRest: 0.35,
+    mix: { drums: 1, bass: -6, chords: -8, melody: -9 },
+    kit: { Kick: 'kick-rock-punch.flac', Snare: 'snare-rock-full.flac', Hat: 'hat-rock-warm.flac', 'Open Hat': 'hat-open-choked.flac', Perc: 'shaker-small.flac' },
+    drums: [
+      { kit: 'Kick', steps: [0, 7, 10], vel: 0.95 },
+      { kit: 'Snare', steps: [4, 12], vel: 1.0 },
+      { kit: 'Hat', steps: EIGHTHS, vel: 0.5, accent: [0, 8] },
+      { kit: 'Open Hat', steps: [14], vel: 0.4 },
+      { kit: 'Perc', steps: [2, 6, 10, 14], vel: 0.25 },
+    ],
+    passes: 2, swing: 0.12,
   },
 ];
 
@@ -285,14 +341,14 @@ export interface StarterPlan {
 /** The drum hits of one voice over `bars` bars: the recipe's loop (`loop` bars) over and
  *  over, its rolls with it, the hats' velocities shaded by the seed so a loop does not sound
  *  like a machine gun. A pitched voice (the 808) plays `root` plus each step's semitones. */
-export function drumNotes(v: KitVoice, ch: Id, bars: number, seed: number, loop = 1, root?: number): Note[] {
+export function drumNotes(v: KitVoice, ch: Id, bars: number, seed: number, loop = 1, root?: number, energy?: number): Note[] {
   const out: Note[] = [];
   const span = 16 * loop;
   for (let at = 0; at < bars * 16; at += span) {
     v.steps.forEach((st, k) => {
       if (at + st >= bars * 16) return;
       const shade = v.kit === 'Hat' ? (seeded(seed, at + st + 101) - 0.5) * 0.12 : 0;
-      const vel = Math.min(1, Math.max(0.05, v.vel + (v.accent?.includes(st) ? 0.15 : 0) + shade));
+      const vel = Math.min(1, Math.max(0.05, (v.vel + (v.accent?.includes(st) ? 0.15 : 0) + shade) * (energy == null ? 1 : 0.75 + 0.35 * energy)));
       const p = root != null && v.semis ? root + (v.semis[k] ?? 0) : undefined;
       out.push(note(ch, (at + st) / 4, 0.25, p, Math.round(vel * 100) / 100, true));
     });
@@ -304,8 +360,9 @@ export function drumNotes(v: KitVoice, ch: Id, bars: number, seed: number, loop 
   return out;
 }
 
-export function starterPlan(p: Project, id: StarterId, seed: number, src: StarterSources = {}, drumBars?: number): StarterPlan {
-  const style = starterStyle(id);
+export function starterPlan(p: Project, id: StarterId, seed: number, src: StarterSources = {}, drumBars?: number, opts: BeatOptions = {}): StarterPlan {
+  const base = starterStyle(id);
+  const style: StarterStyle = { ...base, bpm: opts.bpm ?? base.bpm, key: opts.key ?? base.key, scale: opts.scale ?? base.scale };
   const setup: Op[] = [];
   const push = (...made: Op[]) => setup.push(...made);
 
@@ -365,8 +422,9 @@ export function starterPlan(p: Project, id: StarterId, seed: number, src: Starte
 
   const dBars = drumBars ?? style.bars;
   const loop = style.drumLoop ?? 1;
-  const rootOf = (k: KitName) => (style.kit[k] ? factoryFile(style.kit[k]!).root : undefined);
-  const patDrums = lane('Drums', LANE_COLORS.drums, style.drums.flatMap(v => drumNotes(v, kit[v.kit]!, dBars, seed, loop, rootOf(v.kit))), dBars * 4);
+  // a pitched voice's semis are written against the tonic, so its root moves with the key
+  const rootOf = (k: KitName) => (style.kit[k] ? factoryFile(style.kit[k]!).root + style.key : undefined);
+  const patDrums = lane('Drums', LANE_COLORS.drums, style.drums.flatMap(v => drumNotes(v, kit[v.kit]!, dBars, seed, loop, rootOf(v.kit), opts.energy)), dBars * 4);
 
   // chords: the template's degrees spelled directly (a root's offset is not the degree —
   // inverting through the pitch once spelled half the progressions from the wrong degree)
@@ -401,7 +459,7 @@ export function starterPlan(p: Project, id: StarterId, seed: number, src: Starte
   const melodyNotes: Note[] = hasMelody && melody
     ? Array.from({ length: Math.ceil(style.bars / phraseBars) }, (_, phrase) =>
         style.melodySteps.flatMap(ms => {
-          if (seeded(seed, ++restSalt) < style.melodyRest) return [];
+          if (seeded(seed, ++restSalt) < style.melodyRest * (opts.energy == null ? 1 : Math.max(0.2, 1.3 - opts.energy))) return [];
           const at = phrase * phraseBars * 4 + ms.step;
           if (at >= len) return [];
           const tones = chordTones(style.key, style.scale, tpl[Math.floor(at / 4) % tpl.length] ?? 0, style.seventh);
@@ -439,9 +497,9 @@ export function laneClips(pats: (Pattern | null)[], beats: number, from = 0): Op
  *  the action like every sample); everything else is written note by note from the
  *  recipe and the progression template's degrees. The seed drives only the melody's
  *  rests and the hats' velocity shades, so the same `seed` produces the same music. */
-export function starterOps(p: Project, id: StarterId, seed: number, src: StarterSources = {}): Op[] {
+export function starterOps(p: Project, id: StarterId, seed: number, src: StarterSources = {}, opts: BeatOptions = {}): Op[] {
   const style = starterStyle(id);
-  const plan = starterPlan(p, id, seed, src);
+  const plan = starterPlan(p, id, seed, src, undefined, opts);
   const pats = planLanes(plan);
   return [
     ...plan.setup,

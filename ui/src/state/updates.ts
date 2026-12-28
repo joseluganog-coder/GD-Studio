@@ -2,8 +2,7 @@
 import { createSignal } from '../lib/reactive';
 import { be } from '../api/backend';
 import { t } from '../lib/i18n';
-import { parseChangelog } from '../lib/changelog';
-import changelog from '../../../CHANGELOG.md?raw';
+import { parseChangelog, type Release } from '../lib/changelog';
 import { guardUnsaved } from './actions';
 import { EMPTY_UPD, UpdateController, type UpdState } from './updateCtl';
 
@@ -11,11 +10,18 @@ const [upd, setUpd] = createSignal<UpdState>(EMPTY_UPD);
 export { upd };
 
 let ctl: UpdateController | null = null;
-let releases: ReturnType<typeof parseChangelog> | null = null;
-const log = () => (releases ??= parseChangelog(changelog));
+// The bundled CHANGELOG (~215 KB of release notes) is a lazy chunk: it is only read for
+// "What's new" and the About date, so it stays out of the startup bundle and is parsed
+// after the first screen, inside initUpdates. releaseDateOf answers null until it lands
+// (the signal makes an already-open About dialog fill the date in when it does).
+const [releases, setReleases] = createSignal<Release[] | null>(null);
+let loading: Promise<Release[]> | null = null;
+const loadLog = (): Promise<Release[]> => loading ??= import('../../../CHANGELOG.md?raw')
+  .then(m => { const log = parseChangelog(m.default); setReleases(log); return log; })
+  .catch(() => { loading = null; return []; });
 
 /** The date (`YYYY-MM-DD`) the bundled CHANGELOG gives this exact version; null for a build it does not list (a dev build). */
-export const releaseDateOf = (version: string) => log().find(r => r.version === version)?.date ?? null;
+export const releaseDateOf = (version: string) => releases()?.find(r => r.version === version)?.date ?? null;
 
 /** First look for a new version a few seconds after start (the app is busy loading), then every 6 hours while it stays open. */
 const FIRST_CHECK_MS = 8_000;
@@ -23,7 +29,7 @@ const EVERY_MS = 6 * 3_600_000;
 
 export async function initUpdates(): Promise<void> {
   if (ctl) return;
-  ctl = new UpdateController(be(), log(), { confirmRestart: () => guardUnsaved(t('d.upd.guard')) }, setUpd);
+  ctl = new UpdateController(be(), await loadLog(), { confirmRestart: () => guardUnsaved(t('d.upd.guard')) }, setUpd);
   await ctl.init();
   const auto = () => { if (ctl?.state.autoUpdate) void ctl.check(false); };
   setTimeout(auto, FIRST_CHECK_MS);

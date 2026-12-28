@@ -240,3 +240,82 @@ describe('starter through the mock (engine parity)', () => {
     expect(store.S.project.bpm).toBe(82);
   });
 });
+
+describe('GD Studio beat generator (genre + bpm/key/scale/energy options)', () => {
+  const GENRES = ['trap', 'funk', 'boombap', 'lofi'] as const;
+  const MINOR = [0, 2, 3, 5, 7, 8, 10];
+  const MAJOR = [0, 2, 4, 5, 7, 9, 11];
+
+  it('every listed genre generates a full editable arrangement', () => {
+    for (const id of GENRES) {
+      const ops = starter.starterOps(store.S.project, id, 7, SRC);
+      const pats = (ops as PatOp[]).filter(o => o.op === 'putPattern').map(o => o.pattern!);
+      expect(pats.map(x => x.name)).toContain('Drums');
+      expect(pats.map(x => x.name)).toContain('Chords');
+      expect(pats.map(x => x.name)).toContain('Melody');
+      for (const x of pats) expect(x.notes.length).toBeGreaterThan(0);
+      const clips = (ops.filter(o => o.op === 'putClips') as Array<{ clips: unknown[] }>).flatMap(o => o.clips);
+      expect(clips.length).toBe(pats.length * 2); // 4 bars, two passes on the playlist
+    }
+  });
+
+  it('chosen bpm/key/scale land in the project and every pitched note stays in scale', () => {
+    for (const id of GENRES) {
+      const ops = starter.starterOps(store.S.project, id, 11, SRC, { bpm: 140, key: 5, scale: 1, energy: 0.8 });
+      expect(ops.find(o => o.op === 'setBpm')).toMatchObject({ bpm: 140 });
+      expect(ops.find(o => o.op === 'setKey')).toMatchObject({ key: 5, scale: 1 });
+      for (const name of ['Chords', 'Melody', 'Bass']) {
+        for (const n of pat(ops, name)?.notes ?? []) {
+          if (n.p == null) continue;
+          expect(MAJOR).toContain(((n.p - 5) % 12 + 12) % 12);
+        }
+      }
+    }
+    const minor = starter.starterOps(store.S.project, 'funk', 11, SRC, { key: 2, scale: 2 });
+    for (const name of ['Chords', 'Melody']) {
+      for (const n of pat(minor, name)!.notes) expect(MINOR).toContain(((n.p! - 2) % 12 + 12) % 12);
+    }
+  });
+
+  it('the 808 is tuned to the chosen tonic, not the recipe key', () => {
+    for (const key of [0, 5, 9]) {
+      const ops = starter.starterOps(store.S.project, 'funk', 7, SRC, { key, scale: 2 });
+      const c808 = (ops as Array<{ op: string; channel?: { id: number; name: string } }>)
+        .find(o => o.op === 'putChannel' && o.channel?.name === '808')!.channel!;
+      const notes = pat(ops, 'Drums')!.notes.filter(n => n.ch === c808.id);
+      expect(notes.length).toBeGreaterThan(0);
+      for (const n of notes) expect(((n.p! % 12) + 12) % 12).toBe(key); // fundamental = tonic
+    }
+  });
+
+  it('same seed and options, same beat; energy moves velocity and melody density', () => {
+    const opts = { bpm: 132, key: 9, scale: 2, energy: 0.9 };
+    const a = starter.starterOps(store.S.project, 'funk', 42, SRC, opts);
+    const b = starter.starterOps(store.S.project, 'funk', 42, SRC, opts);
+    expect(stripIds(a)).toEqual(stripIds(b));
+    const vel = (ops: unknown[]) => (pat(ops, 'Drums')!.notes as Array<{ v: number }>).reduce((s, n) => s + n.v, 0);
+    const calm = starter.starterOps(store.S.project, 'funk', 42, SRC, { energy: 0 });
+    const hot = starter.starterOps(store.S.project, 'funk', 42, SRC, { energy: 1 });
+    expect(vel(hot)).toBeGreaterThan(vel(calm));
+    expect(pat(hot, 'Melody')!.notes.length).toBeGreaterThanOrEqual(pat(calm, 'Melody')!.notes.length);
+  });
+
+  it('funk and boom bap land through the mock with their kits and undo cleanly', async () => {
+    for (const [id, bpm] of [['funk', 130], ['boombap', 90]] as const) {
+      await mock.projectNew(false);
+      await sync();
+      const files = starter.styleFiles(id);
+      const r = await mock.importAudio({ paths: files.map(f => 'lib:Standard/' + f), step: false });
+      expect(r.errors.length).toBe(0);
+      await sync();
+      const ops = starter.starterOps(store.S.project, id, 7, starter.starterSources(id, files, r.sourceIds));
+      await mock.applyOps(ops, { label: 'beat' });
+      await sync();
+      expect(store.S.project.bpm).toBe(bpm);
+      expect(store.S.project.clips.filter(c => c.kind === 'pat').length).toBeGreaterThanOrEqual(6);
+      await mock.undo();
+      await sync();
+      expect(store.S.project.patterns.length).toBe(1);
+    }
+  });
+});

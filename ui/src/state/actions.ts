@@ -50,7 +50,7 @@ import { closeEditor as closePluginWindow, editorOpen as pluginWindowOpen, showP
 const sigs = createMemo(() => compiledSig(S.project.sigPoints));
 import { refreshRecent } from './recent';
 import { libPath } from '../lib/factory';
-import { starterOps, starterSources, starterStyle, styleFiles, type StarterId, type StarterSources } from './starter';
+import { starterOps, starterSources, starterStyle, styleFiles, type BeatOptions, type StarterId, type StarterSources } from './starter';
 
 // ---------- transport ----------
 /** Recording is on but no track is armed: the engine plays and records nothing. */
@@ -400,12 +400,12 @@ export async function importStarterFiles(id: StarterId, files = styleFiles(id)):
   await resync(); // the source ids the ops name must be in the store too
   return starterSources(id, files, r.sourceIds);
 }
-export async function starterCreate(id: StarterId, seed: number): Promise<boolean> {
+export async function starterCreate(id: StarterId, seed: number, opts: BeatOptions & { skipGuard?: boolean } = {}): Promise<boolean> {
   endWheelGestures();
   if (starterRunning || U.openingProject || inGesture()) { say(t('d.act.guard.busy')); return false; }
   starterRunning = true; // set before the first await: a second Create must not slip in
   try {
-    if (!(await guardUnsaved(t('d.act.guard.new'), { archiveDraft: false }))) return false;
+    if (!opts.skipGuard && !(await guardUnsaved(t('d.act.guard.new'), { archiveDraft: false }))) return false;
     acceptReply(await enqueueProject(() => be().projectNew(false)));
     afterProjectLoad();
     const mine = projectInstanceId(); // this fresh project, not whatever opens next
@@ -416,13 +416,26 @@ export async function starterCreate(id: StarterId, seed: number): Promise<boolea
     if (!src) return false;
     if (projectInstanceId() !== mine) return false; // an open during the import: it never gets the sketch
     const projRev = S.revision;
-    const ops = starterOps(S.project, id, seed, src);
+    const ops = starterOps(S.project, id, seed, src, opts);
     if (!await commit(ops, t('d.starter.created'), { guard: () => projectInstanceId() === mine && S.revision === projRev, ifRevision: projectRevision() })) return false;
     setPatMode(false); // the sketch is an arrangement: show the playlist, not the rack
-    say(t('d.starter.createdSay', { name: t(`d.starter.${id}`), bpm: starterStyle(id).bpm }));
+    say(t('d.starter.createdSay', { name: t(`d.starter.${id}`), bpm: opts.bpm ?? starterStyle(id).bpm }));
     return true;
   } catch (e) { say(t('d.act.newfail', { err: String(e) })); return false; }
   finally { starterRunning = false; }
+}
+/** GD Studio beat generator ("Gerar um beat"): a genre sketch with the user's tempo,
+ *  key/scale and energy, a fresh seed per idea. "Outra ideia" re-rolls without asking
+ *  again only while the project is still exactly the beat just generated (same project
+ *  instance, untouched revision); any edit or another project brings the unsaved guard
+ *  back, so nothing the user made is replaced silently. The result is ordinary editable
+ *  patterns and clips, one undo step, ready to record a voice over. */
+let lastBeat: { instance: unknown; revision: number } | null = null;
+export async function beatGenerate(id: StarterId, opts: BeatOptions, seed: number, again = false): Promise<boolean> {
+  const untouched = again && lastBeat != null && lastBeat.instance === projectInstanceId() && lastBeat.revision === S.revision;
+  const ok = await starterCreate(id, seed, { ...opts, skipGuard: untouched });
+  if (ok) lastBeat = { instance: projectInstanceId(), revision: S.revision };
+  return ok;
 }
 /** `withoutPlugins`: the project's plugins stay unloaded, each slot offering Load anyway (a
  *  project that closed Synkopa while it was opening). */
@@ -525,7 +538,7 @@ export async function midiImport(opts: { path?: string; beat?: number; track?: n
 export async function midiExport(pattern?: Id, channel?: Id) {
   const pat = pattern != null ? S.project.patterns.find(p => p.id === pattern) : undefined;
   const chan = channel != null ? S.project.channels?.find(c => c.id === channel) : undefined;
-  const base = ((pat && chan ? `${pat.name} - ${chan.name}` : pat?.name) ??(S.path?.split(/[\\/]/).pop()?.replace(/\.(synkopa|wave)$/i, '') || 'Synkopa')).replace(/[<>:"/\\|?*]+/g, '_');
+  const base = ((pat && chan ? `${pat.name} - ${chan.name}` : pat?.name) ??(S.path?.split(/[\\/]/).pop()?.replace(/\.(gd|synkopa|wave)$/i, '') || 'GD Studio')).replace(/[<>:"/\\|?*]+/g, '_');
   try {
     const out = await be().pickMidiSave(base + '.mid');
     if (!out) return;
@@ -545,7 +558,7 @@ export async function musicxmlImport(opts: { path?: string; beat?: number; track
  *  a part per channel; drums are left out. */
 export async function musicxmlExport(pattern: Id) {
   const pat = pattern != null ? S.project.patterns.find(p => p.id === pattern) : undefined;
-  const base = (pat?.name ?? (S.path?.split(/[\\/]/).pop()?.replace(/\.(synkopa|wave)$/i, '') || 'Synkopa')).replace(/[<>:"/\\|?*]+/g, '_');
+  const base = (pat?.name ?? (S.path?.split(/[\\/]/).pop()?.replace(/\.(gd|synkopa|wave)$/i, '') || 'GD Studio')).replace(/[<>:"/\\|?*]+/g, '_');
   try {
     const out = await be().pickMusicXmlSave(base + '.musicxml');
     if (!out) return;
@@ -1330,7 +1343,7 @@ export function addCommunityFx(insId: Id, desc: import('../api/types').Community
   say(t('d.act.added', { name: desc.manifest.name }));
   return true;
 }
-/** Put a Patcher on an insert (#679): a passthrough map (From Synkopa → To Synkopa) that opens at once. */
+/** Put a Patcher on an insert (#679): a passthrough map (From GD Studio → To GD Studio) that opens at once. */
 export function addPatcher(insId: Id, before: Op[] = []) {
   const f: Fx = { id: allocId(), type: 'patcher', bypass: false, preset: null, params: {} };
   commit([...before, { op: 'putFx', insertId: insId, fx: f }], t('d.act.op.addfx'));
