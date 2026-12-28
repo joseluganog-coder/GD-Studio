@@ -95,13 +95,13 @@ mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, zip);
 console.log(JSON.stringify({ ok: true, path: outPath, bytes: zip.length, sha256 }));
 
-// Optional: run `synkopa community check` when `synkopa` is on PATH.
+// Optional: run `gd-studio community check` when `gd-studio` is on PATH.
 if (process.env.SYNKOPA_SKIP_CHECK !== '1') {
   try {
-    execFileSync('synkopa', ['community', 'check', outPath], { stdio: 'inherit' });
+    execFileSync('gd-studio', ['community', 'check', outPath], { stdio: 'inherit' });
   } catch (err) {
     if (err?.code === 'ENOENT') {
-      console.error('note: `synkopa` CLI not on PATH; run `synkopa community check ' + outPath + '` to verify.');
+      console.error('note: `gd-studio` CLI not on PATH; run `gd-studio community check ' + outPath + '` to verify.');
     } else {
       process.exit(err?.status ?? 1);
     }
