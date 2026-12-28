@@ -1,5 +1,9 @@
 # Synkopa performance summary
 
+Historical baseline measured on the Synkopa base project (2026-11-09), kept for
+regression comparison; it is not a GD Studio measurement. New runs are titled
+"GD Studio performance summary".
+
 Run 2026-11-09T11:05:53.761Z on 12th Gen Intel(R) Core(TM) i5-12400F (12 threads, 32 GiB). Sizes: small,medium,large; UI fixture: large.
 
 Over budget (targets not met): **37**, regressions vs baseline: **n/a (no baseline)**.
