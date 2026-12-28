@@ -76,7 +76,7 @@ pub(crate) fn find(plugin_uri: &str) -> Result<UiSpec, String> {
             (l.lilv_world_load_resource)(world.ptr, uri_node);
             let needs = take_strings(l, (l.lilv_world_find_nodes)(world.ptr, uri_node, required, std::ptr::null()));
             if let Some(missing) = needs.iter().find(|f| !SUPPORTED_UI_FEATURES.iter().any(|s| plain(s) == f.as_str())) {
-                why = format!("its interface needs {}, which Synkopa does not provide", short_name(missing));
+                why = format!("its interface needs {}, which GD Studio does not provide", short_name(missing));
                 continue;
             }
             let binary = node_path(l, (l.lilv_ui_get_binary_uri)(ui));
