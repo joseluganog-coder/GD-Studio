@@ -21,8 +21,8 @@ fn builtin_kinds() -> Vec<FxKind> {
     for k in all {
         match k {
             Eq | Comp | Sat | Delay | Reverb | Limit | Fet | Deess | Tune | Denoise | Voice | Rider | Half | Warp | Pump | Chorus
-            | Phaser | Gate | Filter | Stereo | Analyzer | Multiband | Patina | Bloom | Master | Chords | Vocoder | GdGlue | GdVocal | GdSpace
-            | GdMaster | GdTune | Plugin | Community => {}
+            | Phaser | Gate | Filter | Stereo | Analyzer | Multiband | Patina | Bloom | Master | Chords | Vocoder | GdGlue | GdVocal
+            | GdSpace | GdMaster | GdTune | Plugin | Community => {}
             // a container: its tail is its modules' (they are built-in effects checked here)
             Patcher => {}
         }
