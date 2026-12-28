@@ -1,27 +1,28 @@
 import { createSignal } from './reactive';
 import { en } from '../i18n/en';
-import { pl } from '../i18n/pl';
 import { names as fxNames } from '../i18n/names-fx';
-import { names as synthNames, plNames } from '../i18n/names-synth';
+import { names as synthNames } from '../i18n/names-synth';
 
 export type Lang = 'en' | 'pl' | 'de' | 'ru' | 'es' | 'pt';
 const LANGS: Record<Lang, true> = { en: true, pl: true, de: true, ru: true, es: true, pt: true };
 type Dict = Record<keyof typeof en, string>;
 
-const dictionaries: Partial<Record<Lang, Dict>> = { en, pl };
+const dictionaries: Partial<Record<Lang, Dict>> = { en };
 // Engine-owned names are translated for display only; unknown and user-given names pass through.
 const names: Partial<Record<Lang, Record<string, string>>> = {
-  en: { ...fxNames, ...synthNames }, pl: plNames,
+  en: { ...fxNames, ...synthNames },
 };
 const pending = new Map<Lang, Promise<void>>();
 const [dictEpoch, setDictEpoch] = createSignal(0);
 
-/** Load a lazy locale dictionary (`de` / `ru` / `es`) if not already resident. Failures fall back to English and clear `pending` for retry. */
+/** Load a lazy locale dictionary (`pl` / `de` / `ru` / `es` / `pt`) if not already resident. Failures fall back to English and clear `pending` for retry. Only English is resident from the start: it is the fallback every other language needs. */
 export function loadLang(value: Lang): Promise<void> {
   if (dictionaries[value]) return Promise.resolve();
   let p = pending.get(value);
   if (!p) {
-    const load = value === 'de'
+    const load = value === 'pl'
+      ? Promise.all([import('../i18n/pl'), import('../i18n/names-synth')]).then(([d, n]) => { dictionaries.pl = d.pl; names.pl = n.plNames; })
+      : value === 'de'
       ? Promise.all([import('../i18n/de'), import('../i18n/names-de')]).then(([d, n]) => { dictionaries.de = d.de; names.de = n.names; })
       : value === 'ru'
         ? Promise.all([import('../i18n/ru'), import('../i18n/names-ru')]).then(([d, n]) => { dictionaries.ru = d.ru; names.ru = n.names; })

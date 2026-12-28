@@ -5,7 +5,11 @@
 // The demo server (app/src/web_reports.rs) opens the GitHub issue: it alone holds the token.
 import type { AudioStatus, Channel, MidiStatus, Project } from '../api/types';
 
-export const REPORT_URL = 'https://synkopa.vps3.simafri.cloud/report';
+// GD Studio has no report server of its own yet: empty means the dialog files the report
+// through GitHub's own form on the GD Studio repository instead of sending the user's text
+// and screenshot to the Synkopa demo server (which would open an issue on the original repo).
+// Set this to the GD Studio server's /report address when one exists.
+export const REPORT_URL = '';
 /** The server's limits (`MAX_TITLE`, `MAX_TEXT`). */
 export const MAX_REPORT_TITLE = 80;
 export const MAX_REPORT_TEXT = 8000;
@@ -54,7 +58,7 @@ export interface SystemFacts {
 /** Markdown lines, in English whatever the UI's language: whoever fixes the bug reads them. */
 export function systemText(f: SystemFacts): string {
   const l = [
-    `- Synkopa ${f.version ?? '(version unknown)'} · ${f.os}`,
+    `- GD Studio ${f.version ?? '(version unknown)'} · ${f.os}`,
     f.engineMs == null ? '- **The engine did not answer**' : `- Engine answered in ${Math.round(f.engineMs)} ms`,
   ];
   if (f.waitingEdits) l.push(`- Edits still waiting for the engine: ${f.waitingEdits}`);
@@ -113,8 +117,9 @@ export const reportBody = (text: string, details: string) => [text.trim(), detai
 export const fitsLink = (body: string) => encodeURIComponent(body).length <= MAX_LINK_BODY;
 
 /** Files the report; the number of its GitHub issue. */
-export async function sendReport(r: { text: string; details: string; image: string | null }): Promise<number> {
-  const res = await fetch(REPORT_URL, {
+export async function sendReport(r: { text: string; details: string; image: string | null }, url: string = REPORT_URL): Promise<number> {
+  if (!url) throw new Error('no GD Studio report server yet');
+  const res = await fetch(url, {
     method: 'POST',
     // plain text on purpose: a "simple" request, so no preflight stands between the app and the server
     headers: { 'Content-Type': 'text/plain' },

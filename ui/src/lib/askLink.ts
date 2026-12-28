@@ -29,13 +29,13 @@ export function encodeComponent(s: string): string {
  * instructions are English (the model follows them best) and ask for the question's language.
  */
 export function askPrompt(question: string, ctx: { version: string | null; view: string | null }): string {
-  const app = ctx.version ? `Synkopa ${ctx.version}` : 'Synkopa';
+  const app = ctx.version ? `GD Studio ${ctx.version}` : 'GD Studio';
   const lines = [
-    `I use ${app}, an open-source DAW. Official user guide: ${DOCS_URL}`,
+    `I use ${app}, an open-source DAW (a fork of Synkopa; its interface follows the Synkopa user guide). Official user guide: ${DOCS_URL}`,
     'Read the official user guide and relevant linked pages before answering. Give concrete steps in its interface (menus, buttons, right-click menus, shortcuts), with links to the relevant guide pages.',
-    "If the guide does not confirm a feature for my version, say so rather than guessing. If Synkopa cannot do it yet, say so plainly. Answer in the language of my question.",
+    "If the guide does not confirm a feature for my version, say so rather than guessing. If GD Studio cannot do it yet, say so plainly. Answer in the language of my question.",
   ];
-  if (ctx.view) lines.push(`Open in Synkopa right now: ${ctx.view}.`);
+  if (ctx.view) lines.push(`Open in GD Studio right now: ${ctx.view}.`);
   return `${lines.join(' ')}\n\nQuestion: ${question.trim()}`;
 }
 

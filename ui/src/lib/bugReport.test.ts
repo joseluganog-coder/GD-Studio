@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Project } from '../api/types';
-import { fitsLink, keepError, projectText, recentErrors, reportTitle, sendReport, systemText, withoutHome, within, type SystemFacts } from './bugReport';
+import { fitsLink, keepError, REPORT_URL, projectText, recentErrors, reportTitle, sendReport, systemText, withoutHome, within, type SystemFacts } from './bugReport';
 
 const facts = (f: Partial<SystemFacts> = {}): SystemFacts => ({
   version: '1.2.3', os: 'Windows 15.0', language: 'pl', cores: 8, screen: 'Window 1600×900 at 1x', browser: 'UA',
@@ -61,13 +61,15 @@ describe('bug report', () => {
   it('sends a request that needs no preflight and passes on why it was refused', async () => {
     const fetch = vi.fn(async (_u: string, _i: RequestInit) => new Response('{"number":7}'));
     vi.stubGlobal('fetch', fetch);
-    expect(await sendReport({ text: 'Hello\nthere', details: 'd', image: 'data:image/jpeg;base64,QUJD' })).toBe(7);
+    expect(REPORT_URL).toBe(''); // no GD Studio report server yet: never the Synkopa demo server
+    await expect(sendReport({ text: 'x', details: '', image: null })).rejects.toThrow('no GD Studio report server');
+    expect(await sendReport({ text: 'Hello\nthere', details: 'd', image: 'data:image/jpeg;base64,QUJD' }, 'https://reports.example/report')).toBe(7);
     const init = fetch.mock.calls[0][1];
     expect(init.headers).toEqual({ 'Content-Type': 'text/plain' });
     expect(JSON.parse(init.body as string)).toEqual({ title: 'Hello', text: 'Hello\nthere', details: 'd', image: 'QUJD' });
     vi.stubGlobal('fetch', async () => new Response('{"error":"too many reports"}', { status: 429 }));
-    await expect(sendReport({ text: 'x', details: '', image: null })).rejects.toThrow('too many reports');
+    await expect(sendReport({ text: 'x', details: '', image: null }, 'https://reports.example/report')).rejects.toThrow('too many reports');
     vi.stubGlobal('fetch', async () => new Response('<html>', { status: 502 }));
-    await expect(sendReport({ text: 'x', details: '', image: null })).rejects.toThrow('HTTP 502');
+    await expect(sendReport({ text: 'x', details: '', image: null }, 'https://reports.example/report')).rejects.toThrow('HTTP 502');
   });
 });
