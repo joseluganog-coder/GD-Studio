@@ -2545,61 +2545,187 @@ pub fn presets(kind: FxKind) -> Vec<Preset> {
             ),
         ],
         FxKind::GdGlue => vec![
-            pr("Cola leve", &[("threshold", -12.0), ("ratio", 2.0), ("attack", 15.0), ("release", 200.0), ("makeup", 1.5), ("mix", 100.0), ("detectorHp", 90.0)]),
-            pr("Cola forte", &[("threshold", -20.0), ("ratio", 4.0), ("attack", 5.0), ("release", 140.0), ("makeup", 4.0), ("mix", 100.0), ("detectorHp", 120.0)]),
-            pr("Paralela (New York)", &[("threshold", -26.0), ("ratio", 8.0), ("attack", 2.0), ("release", 120.0), ("makeup", 8.0), ("mix", 35.0), ("detectorHp", 100.0)]),
-            pr("Beat colado", &[("threshold", -16.0), ("ratio", 3.0), ("attack", 20.0), ("release", 160.0), ("makeup", 2.5), ("mix", 100.0), ("detectorHp", 110.0)]),
+            pr(
+                "Cola leve",
+                &[
+                    ("threshold", -12.0),
+                    ("ratio", 2.0),
+                    ("attack", 15.0),
+                    ("release", 200.0),
+                    ("makeup", 1.5),
+                    ("mix", 100.0),
+                    ("detectorHp", 90.0),
+                ],
+            ),
+            pr(
+                "Cola forte",
+                &[
+                    ("threshold", -20.0),
+                    ("ratio", 4.0),
+                    ("attack", 5.0),
+                    ("release", 140.0),
+                    ("makeup", 4.0),
+                    ("mix", 100.0),
+                    ("detectorHp", 120.0),
+                ],
+            ),
+            pr(
+                "Paralela (New York)",
+                &[
+                    ("threshold", -26.0),
+                    ("ratio", 8.0),
+                    ("attack", 2.0),
+                    ("release", 120.0),
+                    ("makeup", 8.0),
+                    ("mix", 35.0),
+                    ("detectorHp", 100.0),
+                ],
+            ),
+            pr(
+                "Beat colado",
+                &[
+                    ("threshold", -16.0),
+                    ("ratio", 3.0),
+                    ("attack", 20.0),
+                    ("release", 160.0),
+                    ("makeup", 2.5),
+                    ("mix", 100.0),
+                    ("detectorHp", 110.0),
+                ],
+            ),
         ],
         FxKind::GdVocal => vec![
             pr(
                 "Voz limpa",
                 &[
-                    ("highPass", 75.0), ("gate", -50.0), ("gateRelease", 160.0), ("eqLow", -1.0), ("eqMid", 1.0),
-                    ("eqHigh", 1.5), ("deesser", 25.0), ("compThreshold", -16.0), ("compRatio", 2.5),
-                    ("compAttack", 10.0), ("compRelease", 180.0), ("saturation", 8.0), ("air", 18.0), ("output", 0.0),
+                    ("highPass", 75.0),
+                    ("gate", -50.0),
+                    ("gateRelease", 160.0),
+                    ("eqLow", -1.0),
+                    ("eqMid", 1.0),
+                    ("eqHigh", 1.5),
+                    ("deesser", 25.0),
+                    ("compThreshold", -16.0),
+                    ("compRatio", 2.5),
+                    ("compAttack", 10.0),
+                    ("compRelease", 180.0),
+                    ("saturation", 8.0),
+                    ("air", 18.0),
+                    ("output", 0.0),
                 ],
             ),
             pr(
                 "Voz presente",
                 &[
-                    ("highPass", 90.0), ("gate", -46.0), ("gateRelease", 140.0), ("eqLow", -2.0), ("eqMid", 2.5),
-                    ("eqHigh", 3.0), ("deesser", 40.0), ("compThreshold", -20.0), ("compRatio", 4.0),
-                    ("compAttack", 6.0), ("compRelease", 150.0), ("saturation", 20.0), ("air", 35.0), ("output", 1.0),
+                    ("highPass", 90.0),
+                    ("gate", -46.0),
+                    ("gateRelease", 140.0),
+                    ("eqLow", -2.0),
+                    ("eqMid", 2.5),
+                    ("eqHigh", 3.0),
+                    ("deesser", 40.0),
+                    ("compThreshold", -20.0),
+                    ("compRatio", 4.0),
+                    ("compAttack", 6.0),
+                    ("compRelease", 150.0),
+                    ("saturation", 20.0),
+                    ("air", 35.0),
+                    ("output", 1.0),
                 ],
             ),
             pr(
                 "Voz colada no beat",
                 &[
-                    ("highPass", 100.0), ("gate", -44.0), ("gateRelease", 110.0), ("eqLow", -3.0), ("eqMid", 3.0),
-                    ("eqHigh", 2.5), ("deesser", 45.0), ("compThreshold", -24.0), ("compRatio", 6.0),
-                    ("compAttack", 3.0), ("compRelease", 120.0), ("saturation", 30.0), ("air", 30.0), ("output", 2.0),
+                    ("highPass", 100.0),
+                    ("gate", -44.0),
+                    ("gateRelease", 110.0),
+                    ("eqLow", -3.0),
+                    ("eqMid", 3.0),
+                    ("eqHigh", 2.5),
+                    ("deesser", 45.0),
+                    ("compThreshold", -24.0),
+                    ("compRatio", 6.0),
+                    ("compAttack", 3.0),
+                    ("compRelease", 120.0),
+                    ("saturation", 30.0),
+                    ("air", 30.0),
+                    ("output", 2.0),
                 ],
             ),
             pr(
                 "Voz de rádio",
                 &[
-                    ("highPass", 120.0), ("gate", -42.0), ("gateRelease", 90.0), ("eqLow", -4.0), ("eqMid", 4.0),
-                    ("eqHigh", 1.0), ("deesser", 50.0), ("compThreshold", -26.0), ("compRatio", 8.0),
-                    ("compAttack", 2.0), ("compRelease", 100.0), ("saturation", 45.0), ("air", 10.0), ("output", 2.0),
+                    ("highPass", 120.0),
+                    ("gate", -42.0),
+                    ("gateRelease", 90.0),
+                    ("eqLow", -4.0),
+                    ("eqMid", 4.0),
+                    ("eqHigh", 1.0),
+                    ("deesser", 50.0),
+                    ("compThreshold", -26.0),
+                    ("compRatio", 8.0),
+                    ("compAttack", 2.0),
+                    ("compRelease", 100.0),
+                    ("saturation", 45.0),
+                    ("air", 10.0),
+                    ("output", 2.0),
                 ],
             ),
         ],
         FxKind::GdSpace => vec![
             pr(
                 "Quarto pequeno",
-                &[("reverbMix", 14.0), ("reverbSize", 30.0), ("reverbDecay", 30.0), ("delayMix", 8.0), ("delayDivision", 1.0), ("delayFeedback", 22.0), ("ducking", 35.0), ("preDelay", 15.0)],
+                &[
+                    ("reverbMix", 14.0),
+                    ("reverbSize", 30.0),
+                    ("reverbDecay", 30.0),
+                    ("delayMix", 8.0),
+                    ("delayDivision", 1.0),
+                    ("delayFeedback", 22.0),
+                    ("ducking", 35.0),
+                    ("preDelay", 15.0),
+                ],
             ),
             pr(
                 "Voz de trap",
-                &[("reverbMix", 24.0), ("reverbSize", 60.0), ("reverbDecay", 55.0), ("delayMix", 20.0), ("delayDivision", 2.0), ("delayFeedback", 42.0), ("ducking", 55.0), ("preDelay", 30.0)],
+                &[
+                    ("reverbMix", 24.0),
+                    ("reverbSize", 60.0),
+                    ("reverbDecay", 55.0),
+                    ("delayMix", 20.0),
+                    ("delayDivision", 2.0),
+                    ("delayFeedback", 42.0),
+                    ("ducking", 55.0),
+                    ("preDelay", 30.0),
+                ],
             ),
             pr(
                 "Catedral",
-                &[("reverbMix", 38.0), ("reverbSize", 92.0), ("reverbDecay", 85.0), ("delayMix", 12.0), ("delayDivision", 0.0), ("delayFeedback", 30.0), ("ducking", 45.0), ("preDelay", 60.0), ("width", 130.0)],
+                &[
+                    ("reverbMix", 38.0),
+                    ("reverbSize", 92.0),
+                    ("reverbDecay", 85.0),
+                    ("delayMix", 12.0),
+                    ("delayDivision", 0.0),
+                    ("delayFeedback", 30.0),
+                    ("ducking", 45.0),
+                    ("preDelay", 60.0),
+                    ("width", 130.0),
+                ],
             ),
             pr(
                 "Eco colado no beat",
-                &[("reverbMix", 10.0), ("reverbSize", 40.0), ("reverbDecay", 35.0), ("delayMix", 26.0), ("delayDivision", 3.0), ("delayFeedback", 48.0), ("ducking", 65.0), ("preDelay", 10.0), ("tone", -20.0)],
+                &[
+                    ("reverbMix", 10.0),
+                    ("reverbSize", 40.0),
+                    ("reverbDecay", 35.0),
+                    ("delayMix", 26.0),
+                    ("delayDivision", 3.0),
+                    ("delayFeedback", 48.0),
+                    ("ducking", 65.0),
+                    ("preDelay", 10.0),
+                    ("tone", -20.0),
+                ],
             ),
         ],
         FxKind::GdMaster => vec![
@@ -2979,9 +3105,14 @@ mod tests {
         // manual (the engine rejects automating them)
         assert!(!latency_automatable(FxKind::Rider, "look"), "the leveler's Look-ahead choice must stay manual");
         assert!(!latency_automatable(FxKind::Rider, "speed"), "the leveler's Speed must stay manual");
-        for (kind, id) in
-            [(FxKind::Limit, "look"), (FxKind::Gate, "look"), (FxKind::Deess, "look"), (FxKind::Sat, "hq"), (FxKind::Vocoder, "engine"), (FxKind::GdMaster, "look")]
-        {
+        for (kind, id) in [
+            (FxKind::Limit, "look"),
+            (FxKind::Gate, "look"),
+            (FxKind::Deess, "look"),
+            (FxKind::Sat, "hq"),
+            (FxKind::Vocoder, "engine"),
+            (FxKind::GdMaster, "look"),
+        ] {
             assert!(latency_automatable(kind, id), "{kind:?}.{id} has a bounded step and must be automatable");
         }
     }
@@ -3037,7 +3168,8 @@ mod tests {
             assert!(list.len() >= 3, "{name} needs Portuguese presets");
             for pr in &list {
                 for (id, v) in &pr.params {
-                    let d = defs.iter().find(|d| d.id == *id).unwrap_or_else(|| panic!("{name} preset {} names unknown param {id}", pr.name));
+                    let d =
+                        defs.iter().find(|d| d.id == *id).unwrap_or_else(|| panic!("{name} preset {} names unknown param {id}", pr.name));
                     assert!((d.min..=d.max).contains(v), "{name} preset {} sets {id}={v} out of range", pr.name);
                 }
             }
