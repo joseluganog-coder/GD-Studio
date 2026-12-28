@@ -30,7 +30,7 @@ pub const FADE_S: f32 = 0.005;
 /// Where a cable takes its sound from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Src {
-    /// From Synkopa: the patch's input.
+    /// From GD Studio: the patch's input.
     Input,
     Instrument(Id),
     /// The module at this index of the processing order.
@@ -40,7 +40,7 @@ pub enum Src {
 /// Where a cable delivers its sound.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Dst {
-    /// To Synkopa: the patch's output.
+    /// To GD Studio: the patch's output.
     Output,
     /// The module at this index of the processing order.
     Module(usize),
@@ -52,7 +52,7 @@ pub struct CableSpec {
     pub id: Id,
     pub from: Src,
     pub to: Dst,
-    /// Ids of the modules at either end (`None` for From / To Synkopa), for matching across swaps.
+    /// Ids of the modules at either end (`None` for From / To GD Studio), for matching across swaps.
     pub ends: (Option<Id>, Option<Id>),
     /// Level, 0 when muted.
     pub gain: f32,
@@ -119,7 +119,7 @@ pub struct PatcherRt {
     cables: Vec<CableRt>,
     /// Per module: the cables into it.
     ins: Vec<Vec<usize>>,
-    /// The cables into To Synkopa.
+    /// The cables into To GD Studio.
     outs: Vec<usize>,
     /// The graph is not run (broken, or past the delay budget): the input passes through.
     pass: bool,
@@ -1019,7 +1019,7 @@ mod tests {
         let (g, mut procs) = split();
         procs.insert(2, (Box::new(Gain(1.0, None)), 0));
         assert_eq!(build(&g, procs).tail_samples(), None);
-        // but not off every path: module 3 feeds nothing that reaches To Synkopa
+        // but not off every path: module 3 feeds nothing that reaches To GD Studio
         let (mut g, mut procs) = split();
         g.modules.push(module(3));
         g.cables.push(cable(14, PatchEnd::Input, m(3)));
