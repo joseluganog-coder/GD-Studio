@@ -1,4 +1,4 @@
-//! `synkopa` — the command line: the project open in a running Synkopa app, or (with `--project`,
+//! `gd-studio` — the command line: the project open in a running GD Studio app, or (with `--project`,
 //! given a [`Files`] provider by the app binary) a project file with no app running.
 //!
 //! stdout is only the JSON result; diagnostics go to stderr.
@@ -13,14 +13,15 @@ use wave_session as ws;
 mod mcp;
 mod watch;
 
-const HELP: &str = r#"synkopa — edit, render and inspect Synkopa projects
-docs: https://github.com/miskibin/synkopa/blob/main/docs/cli.md
+const HELP: &str = r#"gd-studio — edit, render and inspect GD Studio projects (GD Studio, by Gojeon, based on Synkopa)
+docs: https://github.com/joseluganog-coder/GD-Studio/blob/main/docs/cli.md
+(the base project's `synkopa` name and the older `wave` still work as aliases)
 
 USAGE
-  synkopa <command> [options]              the project open in the running app (--session ID if several are open)
-  synkopa -p song.synkopa <command> [options]  a project file, no app needed: load, run, save back if it changed
+  gd-studio <command> [options]              the project open in the running app (--session ID if several are open)
+  gd-studio -p song.gd <command> [options]  a project file, no app needed: load, run, save back if it changed
                                            [--save-as FILE] [--dry-run: save nothing] [--force: even if the app has it open]
-  synkopa new song.synkopa [--template empty|sketch|demo|obsidian] [--bpm N]   create a project file
+  gd-studio new song.gd [--template empty|sketch|demo|obsidian] [--bpm N]   create a project file
 
 FOR SCRIPTS AND AGENTS
   stdout is one JSON value, messages go to stderr. Exit: 0 ok, 1 usage, 2 app not running/unreachable,
@@ -39,7 +40,7 @@ FOR SCRIPTS AND AGENTS
 
 SCRIPTS
   script FILE|-                            one command per line ('…'/"…" quote, # comments, a leading
-                                           `synkopa` is ignored); stops at the first failing line. With -p:
+                                           a leading `gd-studio`, `synkopa` or `wave` is ignored); stops at the first failing line. With -p:
                                            one load and one save, nothing written if a line fails
   watch FILE [--render OUT.wav] [--once] [--force]
                                            live coding: the script FILE describes the song. On every save
@@ -51,10 +52,10 @@ SCRIPTS
 
 AGENT HOSTS  (Claude Code, Cursor, VS Code, Codex …)
   mcp                                      serve these commands as Model Context Protocol tools on
-                                           stdin/stdout (the host starts it: command `synkopa`, argument `mcp`)
+                                           stdin/stdout (the host starts it: command `gd-studio`, argument `mcp`)
 
 READ
-  sessions                                 list running Synkopa apps
+  sessions                                 list running GD Studio apps
   status                                   transport, revision, file, audio device
   context [--full]                         project summary (--full: every clip, note and parameter)
   catalog                                  effect types, parameters and presets
@@ -313,12 +314,12 @@ PLUGINS  (VST3 everywhere, LV2 on Linux)
                                            LV2: --cid is the plugin URI)
   plugin-params --fx ID [--query TEXT]     parameters of a plugin instance: an effect, or a plugin channel by its id (LV2: real range and unit too)
   plugin-set --fx ID --id PARAM --value 0..1
-  plugin-load-anyway --fx ID               load a plugin Synkopa's safety check refused (it crashed or hung
+  plugin-load-anyway --fx ID               load a plugin GD Studio's safety check refused (it crashed or hung
                                            when tried in a separate process); from now on, every project
   plugin-isolate --fx ID | --format F --cid C [--path P]
                                            run a plugin in a separate process from now on (on this computer):
                                            a crash or hang stops only that plugin; its open slots reload now
-  plugin-in-process --fx ID | ...          run it inside Synkopa again; with --status either one only reports
+  plugin-in-process --fx ID | ...          run it inside GD Studio again; with --status either one only reports
   plugin-one-core --fx ID | ...            keep a plugin instrument on one core (on this computer), if it crackles
                                            or crashes when several play; its other instances follow at once
   plugin-multi-core --fx ID | ...          let it render beside others again; --status only reports
@@ -353,7 +354,7 @@ NOTES  (deterministic transforms and generators for a pattern's notes)
 "#;
 
 /// Opens and creates project files in this process: what `--project` and `new` need.
-/// The app binary provides it; the standalone `synkopa` binary only talks to a running app.
+/// The app binary provides it; the standalone `gd-studio` binary only talks to a running app.
 pub trait Files {
     /// Loads a project file; the warnings name audio that could not be loaded.
     fn open(&self, path: &Path) -> Result<(Box<dyn Doc>, Vec<String>), String>;
@@ -533,15 +534,15 @@ pub fn run_cli_with(raw: Vec<String>, files: Option<&dyn Files>) -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(Fail::Usage(m)) => {
-            eprintln!("synkopa: {m}\n(run `synkopa help`)");
+            eprintln!("gd-studio: {m}\n(run `gd-studio help`)");
             ExitCode::from(1)
         }
         Err(Fail::Conn(m)) => {
-            eprintln!("synkopa: {m}");
+            eprintln!("gd-studio: {m}");
             ExitCode::from(2)
         }
         Err(Fail::App(m)) => {
-            eprintln!("synkopa: {m}");
+            eprintln!("gd-studio: {m}");
             ExitCode::from(3)
         }
     }
@@ -572,7 +573,7 @@ pub fn execute(raw: Vec<String>, files: Option<&dyn Files>) -> Result<Value, Str
 fn need_files(files: Option<&dyn Files>) -> Result<&dyn Files, Fail> {
     files.ok_or_else(|| {
         Fail::Usage(
-            "this `synkopa` binary only talks to a running app; project files need the `synkopa` the Synkopa app installs (it runs `Synkopa --cli`)"
+            "this `gd-studio` binary only talks to a running app; project files need the `gd-studio` the GD Studio app installs (it runs `GD Studio --cli`)"
                 .into(),
         )
     })
@@ -603,7 +604,7 @@ fn not_open_in_app(path: &Path, a: &Args) -> Result<(), Fail> {
     }
     match open_in_session(path) {
         Some(id) => Err(Fail::App(format!(
-            "FILE_OPEN: {} is open in Synkopa (session {id}). Edit it there (drop --project; the edit joins the app's undo history), close it in the app first, or add --force (the app overwrites the file on its next save)",
+            "FILE_OPEN: {} is open in GD Studio (session {id}). Edit it there (drop --project; the edit joins the app's undo history), close it in the app first, or add --force (the app overwrites the file on its next save)",
             path.display(),
         ))),
         None => Ok(()),
@@ -619,10 +620,10 @@ fn open_in_session(path: &Path) -> Option<String> {
     })
 }
 
-/// `synkopa --project FILE <command>`: load, run, save if it changed.
+/// `gd-studio --project FILE <command>`: load, run, save if it changed.
 fn on_file(files: Option<&dyn Files>, cmd: &str, a: &Args) -> Result<Value, Fail> {
     let files = need_files(files)?;
-    let given = a.get("project").ok_or_else(|| Fail::Usage("--project needs a file: --project song.synkopa".into()))?;
+    let given = a.get("project").ok_or_else(|| Fail::Usage("--project needs a file: --project song.gd".into()))?;
     let path = abs(given);
     if a.has("session") {
         return Err(Fail::Usage("--session talks to a running app and --project works on a file; pick one".into()));
@@ -631,11 +632,11 @@ fn on_file(files: Option<&dyn Files>, cmd: &str, a: &Args) -> Result<Value, Fail
         return Err(Fail::Usage("--save-as needs a file".into()));
     }
     if !path.is_file() {
-        return Err(Fail::Usage(format!("{given} does not exist (create it with `synkopa new {given}`)")));
+        return Err(Fail::Usage(format!("{given} does not exist (create it with `gd-studio new {given}`)")));
     }
     let (doc, warnings) = files.open(&path).map_err(|e| Fail::App(format!("OPEN_FAILED: {e}")))?;
     for w in &warnings {
-        eprintln!("synkopa: warning: {w}");
+        eprintln!("gd-studio: warning: {w}");
     }
     let cx = Cx { doc: Some(&*doc) };
     let mut out = run(&cx, cmd, a)?;
@@ -662,14 +663,14 @@ fn on_file(files: Option<&dyn Files>, cmd: &str, a: &Args) -> Result<Value, Fail
     Ok(out)
 }
 
-/// `synkopa new FILE [--template empty|sketch|demo|obsidian] [--bpm N] [--force]`
+/// `gd-studio new FILE [--template empty|sketch|demo|obsidian] [--bpm N] [--force]`
 fn new_file(files: Option<&dyn Files>, a: &Args) -> Result<Value, Fail> {
     let u = Fail::Usage;
     let files = need_files(files)?;
     let raw = a.pos.get(1).ok_or_else(|| u("new <FILE> [--template empty|sketch|demo|obsidian] [--bpm N]".into()))?;
     let mut path = abs(raw);
     if path.extension().is_none() {
-        path.set_extension("synkopa");
+        path.set_extension("gd");
     }
     if path.exists() && !a.has("force") {
         return Err(Fail::App(format!("EXISTS: {} already exists (--force replaces it)", path.display())));
@@ -685,7 +686,7 @@ fn new_file(files: Option<&dyn Files>, a: &Args) -> Result<Value, Fail> {
     // `--force` here only means "replace an existing file": a project the app has open is never replaced
     // behind its back (its next save would write the old project over the new one)
     if let Some(id) = open_in_session(&path) {
-        return Err(Fail::App(format!("FILE_OPEN: {} is open in Synkopa (session {id}); close it in the app first", path.display())));
+        return Err(Fail::App(format!("FILE_OPEN: {} is open in GD Studio (session {id}); close it in the app first", path.display())));
     }
     doc.save(&path).map_err(|e| Fail::App(format!("SAVE_FAILED: {}: {e}", path.display())))?;
     let ctx = doc.call("context", &json!({}), None).map_err(|e| Fail::App(app_error(e)))?;
@@ -708,12 +709,12 @@ fn session(a: &Args) -> Result<ws::Endpoint, Fail> {
     let all = ws::sessions();
     match a.get("session") {
         Some(id) => {
-            all.into_iter().find(|e| e.session_id.starts_with(id)).ok_or_else(|| Fail::Conn(format!("no running Synkopa session {id}")))
+            all.into_iter().find(|e| e.session_id.starts_with(id)).ok_or_else(|| Fail::Conn(format!("no running GD Studio session {id}")))
         }
         None => match all.len() {
-            0 => Err(Fail::Conn("Synkopa is not running (start the app, or work on a file: synkopa --project song.synkopa …)".into())),
+            0 => Err(Fail::Conn("GD Studio is not running (start the app, or work on a file: gd-studio --project song.gd …)".into())),
             1 => Ok(all.into_iter().next().unwrap()),
-            n => Err(Fail::Conn(format!("{n} Synkopa apps are open; pick one with --session ID (see `synkopa sessions`)"))),
+            n => Err(Fail::Conn(format!("{n} GD Studio apps are open; pick one with --session ID (see `gd-studio sessions`)"))),
         },
     }
 }
@@ -747,7 +748,7 @@ fn send(cx: &Cx, a: &Args, command: &str, args: Value) -> Result<Value, Fail> {
     }
     let ep = session(a)?;
     let label = a.get("label").map(str::to_owned).or_else(|| default_label.map(str::to_owned));
-    let rep = ws::call(&ep, command, args, rev, label).map_err(|e| Fail::Conn(format!("could not reach Synkopa: {e}")))?;
+    let rep = ws::call(&ep, command, args, rev, label).map_err(|e| Fail::Conn(format!("could not reach GD Studio: {e}")))?;
     if rep.ok {
         let mut d = rep.data;
         if let Value::Object(m) = &mut d {
@@ -812,7 +813,7 @@ fn split_line(line: &str) -> Result<Vec<String>, String> {
 /// Options of the whole invocation, not of one script line.
 const OUTER_ONLY: &[&str] = &["project", "session", "save-as", "dry-run", "force", "pretty"];
 
-/// `synkopa [--project FILE] script FILE|-`: one command per line, stops at the first failure.
+/// `gd-studio [--project FILE] script FILE|-`: one command per line, stops at the first failure.
 fn script(cx: &Cx, a: &Args) -> Result<Value, Fail> {
     let u = Fail::Usage;
     let src = a.pos.get(1).ok_or_else(|| u("script <FILE> (or - for stdin)".into()))?;
@@ -837,7 +838,7 @@ fn run_lines(cx: &Cx, a: &Args, text: &str) -> Result<Vec<Value>, Fail> {
             continue;
         }
         let mut words = split_line(t).map_err(|e| u(format!("line {n}: {e}")))?;
-        if matches!(words.first().map(String::as_str), Some("synkopa" | "wave")) {
+        if matches!(words.first().map(String::as_str), Some("gd-studio" | "synkopa" | "wave")) {
             words.remove(0);
         }
         let mut la = Args::parse(words);
@@ -846,12 +847,12 @@ fn run_lines(cx: &Cx, a: &Args, text: &str) -> Result<Vec<Value>, Fail> {
             return Err(u(format!("line {n}: `{cmd}` cannot run inside a script")));
         }
         if let Some((k, _)) = la.opts.iter().find(|(k, _)| OUTER_ONLY.contains(&k.as_str())) {
-            return Err(u(format!("line {n}: --{k} belongs to the whole script: `synkopa --{k} … script FILE`")));
+            return Err(u(format!("line {n}: --{k} belongs to the whole script: `gd-studio --{k} … script FILE`")));
         }
         // on a file, where the project is written is decided once, after the script: a copy made here would be dropped
         if cx.doc.is_some() && cmd == "save" && la.has("path") {
             return Err(u(format!(
-                "line {n}: `save --path` cannot write a copy from a script; use `synkopa --project … --save-as FILE script …`"
+                "line {n}: `save --path` cannot write a copy from a script; use `gd-studio --project … --save-as FILE script …`"
             )));
         }
         if let Some(s) = a.get("session") {
@@ -1733,7 +1734,9 @@ fn run(cx: &Cx, cmd: &str, a: &Args) -> Result<Value, Fail> {
                 .pos
                 .get(1)
                 .filter(|n| !n.starts_with('-'))
-                .ok_or_else(|| u("--install needs a bank's name: `synkopa voice-bank --install Chiaki` (see `synkopa voice-bank`)".into()))?
+                .ok_or_else(|| {
+                    u("--install needs a bank's name: `gd-studio voice-bank --install Chiaki` (see `gd-studio voice-bank`)".into())
+                })?
                 .to_string();
             eprintln!("downloading voicebank {name} (~430 MB) — its licence note is in the reply and its full terms ride in the bank");
             send(cx, a, "voice_bank_install", json!({ "bank": name }))
@@ -1779,7 +1782,7 @@ fn run(cx: &Cx, cmd: &str, a: &Args) -> Result<Value, Fail> {
     }
 }
 
-/// `synkopa mix [fix N | ignore N | on | off]`: the mix assistant.
+/// `gd-studio mix [fix N | ignore N | on | off]`: the mix assistant.
 fn mix(cx: &Cx, a: &Args) -> Result<Value, Fail> {
     let u = Fail::Usage;
     let list = || {
@@ -1796,9 +1799,9 @@ fn mix(cx: &Cx, a: &Args) -> Result<Value, Fail> {
     };
     let pick = |verb: &str| -> Result<Value, Fail> {
         let n: usize =
-            a.pos.get(2).and_then(|x| x.parse().ok()).ok_or_else(|| u(format!("mix {verb} N (N = a number from `synkopa mix`)")))?;
+            a.pos.get(2).and_then(|x| x.parse().ok()).ok_or_else(|| u(format!("mix {verb} N (N = a number from `gd-studio mix`)")))?;
         let found = list()?;
-        found["collisions"].get(n).cloned().ok_or_else(|| u(format!("no collision {n}: `synkopa mix` lists them from 0")))
+        found["collisions"].get(n).cloned().ok_or_else(|| u(format!("no collision {n}: `gd-studio mix` lists them from 0")))
     };
     match a.pos.get(1).map(String::as_str) {
         None | Some("list") => list(),
@@ -1816,7 +1819,7 @@ fn mix(cx: &Cx, a: &Args) -> Result<Value, Fail> {
     }
 }
 
-/// `synkopa fxchain list|save|load|rename|delete`: FX chain presets in the user's library.
+/// `gd-studio fxchain list|save|load|rename|delete`: FX chain presets in the user's library.
 fn fxchain(cx: &Cx, a: &Args) -> Result<Value, Fail> {
     let u = Fail::Usage;
     let name = || a.pos.get(2).cloned().ok_or_else(|| u("fxchain save|load|rename|delete NAME (quote a name with spaces)".into()));
@@ -1836,11 +1839,11 @@ fn fxchain(cx: &Cx, a: &Args) -> Result<Value, Fail> {
             send(cx, a, "fx_chain_rename", json!({ "name": name()?, "to": to }))
         }
         Some("delete") => send(cx, a, "fx_chain_delete", json!({ "name": name()? })),
-        _ => Err(u("fxchain list|save|load|rename|delete (see `synkopa help`)".into())),
+        _ => Err(u("fxchain list|save|load|rename|delete (see `gd-studio help`)".into())),
     }
 }
 
-/// `synkopa midi inspect|import|export`: standard MIDI files.
+/// `gd-studio midi inspect|import|export`: standard MIDI files.
 fn midi(cx: &Cx, a: &Args) -> Result<Value, Fail> {
     let u = Fail::Usage;
     let abs = |p: &str| std::fs::canonicalize(p).map(|x| x.display().to_string()).unwrap_or_else(|_| p.to_string());
@@ -1877,7 +1880,7 @@ fn midi(cx: &Cx, a: &Args) -> Result<Value, Fail> {
             }
             send(cx, a, "midi_export", args)
         }
-        _ => Err(u("midi inspect|import|export (see `synkopa help`)".into())),
+        _ => Err(u("midi inspect|import|export (see `gd-studio help`)".into())),
     }
 }
 
@@ -1911,11 +1914,11 @@ fn musicxml(cx: &Cx, a: &Args) -> Result<Value, Fail> {
             let pat = a.num("pattern").map_err(u)?.ok_or_else(|| u("musicxml export needs --pattern P".into()))?;
             send(cx, a, "musicxml_export", json!({ "out": out, "pattern": pat as u64 }))
         }
-        _ => Err(u("musicxml inspect|import|export (see `synkopa help`)".into())),
+        _ => Err(u("musicxml inspect|import|export (see `gd-studio help`)".into())),
     }
 }
 
-/// `synkopa pitch inspect|compare|suggest|edit|render`: the pitch editor for scripts and agents.
+/// `gd-studio pitch inspect|compare|suggest|edit|render`: the pitch editor for scripts and agents.
 fn pitch(cx: &Cx, a: &Args) -> Result<Value, Fail> {
     let u = Fail::Usage;
     let verb = a.pos.get(1).map(String::as_str).ok_or_else(|| u("pitch inspect|compare|suggest|edit|render --clip ID …".into()))?;
@@ -2012,7 +2015,7 @@ fn key_args(a: &Args) -> Result<(&'static str, Value), Fail> {
     Ok(("apply", json!({"ops": [{"op": "setKey", "key": key_id, "scale": scale.unwrap_or(1)}]})))
 }
 
-/// `synkopa bake-voice --clip ID [--bank NAME] [--language CODE]`: the request `render_voice` answers.
+/// `gd-studio bake-voice --clip ID [--bank NAME] [--language CODE]`: the request `render_voice` answers.
 fn bake_voice_args(a: &Args) -> Result<(&'static str, Value), Fail> {
     let u = Fail::Usage;
     let clip: u64 =
@@ -2518,7 +2521,7 @@ mod tests {
         let d = dir("missing");
         let missing = d.join("nope.wave").display().to_string();
         match file(&FakeFiles::default(), &["context", "--project", &missing]) {
-            Err(Fail::Usage(m)) => assert!(m.contains("synkopa new"), "{m}"),
+            Err(Fail::Usage(m)) => assert!(m.contains("gd-studio new"), "{m}"),
             other => panic!("{other:?}"),
         }
         let p = project(&d);
@@ -2532,12 +2535,15 @@ mod tests {
         let p = project(&d);
         let f = FakeFiles::default();
         let ok = d.join("ok.txt");
-        std::fs::write(&ok, "# tempo first\nsynkopa bpm 99\nwave bpm 100\napply --json '[{\"op\":\"setBpm\",\"bpm\":101}]'\ncontext\n")
-            .unwrap();
+        std::fs::write(
+            &ok,
+            "# tempo first\ngd-studio bpm 98\nsynkopa bpm 99\nwave bpm 100\napply --json '[{\"op\":\"setBpm\",\"bpm\":101}]'\ncontext\n",
+        )
+        .unwrap();
         let v = file(&f, &["script", &ok.display().to_string(), "--project", &p]).unwrap();
         let lines: Vec<_> = v["results"].as_array().unwrap().iter().map(|r| r["line"].as_u64().unwrap()).collect();
-        assert_eq!(lines, [2, 3, 4, 5]);
-        assert_eq!(v["results"][3]["result"]["bpm"], 101.0);
+        assert_eq!(lines, [2, 3, 4, 5, 6]);
+        assert_eq!(v["results"][4]["result"]["bpm"], 101.0);
         assert_eq!(f.saves().len(), 1, "one save for the whole script");
         assert_eq!(std::fs::read_to_string(&p).unwrap(), "bpm 101");
 
