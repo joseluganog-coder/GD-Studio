@@ -3166,6 +3166,12 @@ button.chip { color: var(--fg); }
 .sk-gen .sk-desc { display: block; margin-top: 2px; font: 400 11.5px var(--sans); opacity: 0.75; }
 /* the New project dialog: empty / factory genres / saved templates side by side */
 .npdlg { width: min(760px, 94vw); }
+.beatdlg { width: min(480px, 94vw); }
+.beatgen-genres { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+.beatgen-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; font: 500 13px var(--sans); }
+.beatgen-row > span { width: 110px; flex: none; }
+.beatgen-row input[type="range"] { flex: 1; }
+.beatgen-row select { flex: 1; }
 .np-grid { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(220px, 1.45fr) minmax(150px, 1fr); gap: 10px; align-items: start; }
 .np-gone { margin: 0 0 10px; padding: 6px 10px; border-radius: 0; background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--fg); font: 500 12px var(--sans); }
 .np-head { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6; margin-bottom: 6px; }
