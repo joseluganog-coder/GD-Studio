@@ -8,7 +8,7 @@ reviews:
       instructions: |-
         Flag additional persistent rows, icons, separators, badges, switches, or menu nesting when an existing slot, status area, or shared control can do the job. Keep frequent actions one step away; put rare or advanced actions in the existing contextual menu or progressive disclosure. Don't hide core workflows.
 
-        Preserve Synkopa's compact visual hierarchy: selected states should be subtle but legible, with consistent spacing, labels, and tokens. Reuse shared controls instead of styling another local variant. Don't shrink hit areas just to make a control look smaller.
+        Preserve GD Studio's compact visual hierarchy: selected states should be subtle but legible, with consistent spacing, labels, and tokens. Reuse shared controls instead of styling another local variant. Don't shrink hit areas just to make a control look smaller.
 
         Check narrow, detached, and phone layouts where affected, plus long labels, clipping, focus and keyboard/pointer behavior. Compare the same project and scale before/after; a desktop screenshot doesn't prove the other layouts.
 
@@ -19,7 +19,7 @@ reviews:
     enabled: true
     # The maintainer's own PRs are not reviewed.
     ignore_usernames:
-      - miskibin
+      - joseluganog-coder
     # Review once when the PR opens, not on every push, so the free
     # open-source quota lasts. Comment `@coderabbitai review` to re-run.
     auto_incremental_review: false

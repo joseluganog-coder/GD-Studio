@@ -24,7 +24,7 @@ Os instaladores do GD Studio serão publicados nas releases deste repositório. 
 > [!NOTE]
 > **First launch.** The macOS build is not notarized yet: open it once, then allow it in System Settings → Privacy & Security → **Open Anyway**, or run `xattr -dr com.apple.quarantine "/Applications/GD Studio.app"`. The AppImage needs `chmod +x`. If Windows SmartScreen appears, choose **More info → Run anyway**.
 
-A finished song ships with the app (**File → Open demo project**), so you can press Space before you write a note. The [user guide](https://miskibin.github.io/synkopa/docs/) covers setup, recording and sharing projects.
+A finished song ships with the app (**File → Open demo project**), so you can press Space before you write a note. The [user guide of the Synkopa base project](https://miskibin.github.io/synkopa/docs/) covers setup, recording and sharing projects (GD Studio has no guide site of its own yet; the in-app tutorial is in Portuguese).
 
 ## Por que o GD Studio
 
@@ -55,15 +55,15 @@ Not another general-purpose DAW: one built to shorten the way from an idea to a 
   </tr>
 </table>
 
-And one thing no screenshot shows: a [`synkopa` command](#scripting-and-ai-agents-optional) that lets a script or a coding agent edit the project you have open, with every change one `Ctrl+Z` away.
+And one thing no screenshot shows: a [`gd-studio` command](#scripting-and-ai-agents-optional) that lets a script or a coding agent edit the project you have open, with every change one `Ctrl+Z` away.
 
 **Nine of the 26 built-in effects:**
 
 <p align="center"><img src="site/img/readme-plugins.webp" width="100%" alt="Nine built-in effects: FET Compressor, Saturator, Master, Pitch Correct, Reverb, Half-Speed, Stereo, Pump and Delay"></p>
 
-In the box: a wavetable synth, 17 sampled instruments from open recordings, a slice-mode sampler and 26 effects. The full list is in [FEATURES.md](FEATURES.md); more instrument and effect windows are on the [website](https://miskibin.github.io/synkopa/#plugins).
+In the box: a wavetable synth, 17 sampled instruments from open recordings, a slice-mode sampler and 26 effects. The full list is in [FEATURES.md](FEATURES.md); more instrument and effect windows are on the [Synkopa base project's website](https://miskibin.github.io/synkopa/#plugins) (GD Studio has no website of its own yet).
 
-**Need more? Free plugins in one click.** **File ▸ Get free plugins…** installs free VST3 instruments and effects from [awesome-free-vst](https://github.com/miskibin/awesome-free-vst) ([browse it](https://miskibin.github.io/awesome-free-vst/)), an open catalog where every plugin is installed and played in Synkopa on Windows and Linux before it is listed. You see whether it works on your system, its editor and its GitHub stars before you click **Install**, and the download is checked against the catalog's SHA-256. Plugins are tested to work, not audited: they run with your permissions, so install only ones you trust. Know a plugin that is missing? [Submit it](https://github.com/miskibin/awesome-free-vst/issues/new?template=submit-plugin.yml); a bot tests it and opens the pull request.
+**Need more? Free plugins in one click.** **File ▸ Get free plugins…** installs free VST3 instruments and effects from [awesome-free-vst](https://github.com/miskibin/awesome-free-vst) ([browse it](https://miskibin.github.io/awesome-free-vst/)), an open catalog where every plugin is installed and played in Synkopa (the base project) on Windows and Linux before it is listed. You see whether it works on your system, its editor and its GitHub stars before you click **Install**, and the download is checked against the catalog's SHA-256. Plugins are tested to work, not audited: they run with your permissions, so install only ones you trust. Know a plugin that is missing? [Submit it](https://github.com/miskibin/awesome-free-vst/issues/new?template=submit-plugin.yml); a bot tests it and opens the pull request.
 
 <p align="center"><img src="site/img/readme/plugin-store.webp" width="100%" alt="The Free plugins window: free VST3 plugins with their editor screenshots and GitHub stars, OB-Xf selected with a Works in Synkopa result and an Install button"></p>
 
@@ -82,7 +82,7 @@ On a matched 89-channel project, Synkopa 0.9.64 opens it in 0.36 s and shows a 6
 
 ## Scripting and AI agents (optional)
 
-Synkopa installs a `synkopa` command that edits the project you have open, or a `.synkopa` file headless with `-p`. A script or a coding agent can read the project as JSON, write notes, route sidechains, bounce offline and read back peak, LUFS and clipping to check its own work. Every command is one step in your undo history. [This trap beat](https://miskibin.github.io/synkopa/#listen) was made that way.
+GD Studio installs a `gd-studio` command (with `synkopa` kept as a compatibility alias) that edits the project you have open, or a `.gd` file headless (`.synkopa`/`.wave` from the base still open) with `-p`. A script or a coding agent can read the project as JSON, write notes, route sidechains, bounce offline and read back peak, LUFS and clipping to check its own work. Every command is one step in your undo history. [This trap beat on the Synkopa base project's site](https://miskibin.github.io/synkopa/#listen) was made that way.
 
 ```sh
 synkopa context --pretty                                # tracks, inserts, patterns, channels
@@ -94,8 +94,8 @@ synkopa render --out check.wav --to 16                  # offline bounce + peak/
 The same commands are MCP tools for Claude Code, Codex, Cursor and VS Code:
 
 ```sh
-claude mcp add --scope user synkopa -- synkopa mcp
-codex mcp add synkopa -- synkopa mcp
+claude mcp add --scope user synkopa -- gd-studio mcp
+codex mcp add synkopa -- gd-studio mcp
 ```
 
 **Using Claude?** The Synkopa plugin is in Claude's plugin directory, for Claude Code, Cowork and the Claude apps: search for *Synkopa* there or [open its page](https://claude.ai/customize/plugins/id/af9ecf48-f74e-4f5b-9f05-04235c0bcd22%40anthropic-plugin-directory). It teaches Claude the workflow and drives Synkopa on your computer.
@@ -111,12 +111,12 @@ Version 0.9, with frequent releases. It covers a complete beat and vocal session
 - no Session view or clip launching, so it does not replace Ableton Live or Bitwig for that;
 - macOS is Apple Silicon only and not notarized yet.
 
-How it compares with FL Studio, LMMS, Nota and Ardour: [FEATURES.md](FEATURES.md#how-synkopa-fits-next-to-other-daws) and the [sourced table](https://miskibin.github.io/synkopa/compare.html). The [changelog](CHANGELOG.md) is written for musicians.
+How it compares with FL Studio, LMMS, Nota and Ardour: [FEATURES.md](FEATURES.md#how-synkopa-fits-next-to-other-daws) and the [sourced table from the Synkopa base project](https://miskibin.github.io/synkopa/compare.html). The [changelog](CHANGELOG.md) is written for musicians.
 
 ## FAQ
 
-**Can I release and sell music made in Synkopa?**
-Yes. AGPL-3.0 covers Synkopa's source code, not the audio, stems or MIDI you export. A few sampled instruments use CC-BY-3.0 recordings; the exact credit is shown in that instrument's window and in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+**Can I release and sell music made in GD Studio?**
+Yes. AGPL-3.0 covers GD Studio's source code, not the audio, stems or MIDI you export. A few sampled instruments use CC-BY-3.0 recordings; the exact credit is shown in that instrument's window and in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 <details>
 <summary><b>Can it replace FL Studio?</b></summary>
@@ -164,14 +164,12 @@ contributors, under AGPL-3.0.
 
 Special thanks to [@rebizu](https://github.com/rebizu) for architectural reviews, engine/mock parity tests, the Piano Roll tool refactor and ongoing plugin UX work. Thanks to everyone contributing code, reviews and bug reports: see the [contributors](https://github.com/miskibin/synkopa/graphs/contributors).
 
-Hosting sponsored by [Simafri](https://www.simafri.com/en/managed-vps/) (managed VPS)
-
-The VPS hosts [Synkopa’s public browser demo](https://synkopa.vps3.simafri.cloud).
+The Synkopa base project's hosting is sponsored by [Simafri](https://www.simafri.com/en/managed-vps/) (managed VPS); that VPS hosts [Synkopa’s public browser demo](https://synkopa.vps3.simafri.cloud). GD Studio has no sponsored hosting or public demo of its own yet.
 
 Third-party components and sample credits are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). FL Studio is a trademark of Image-Line; GD Studio is not affiliated with it.
 
 
 
-[![Synkopa MCP server on Glama](https://glama.ai/mcp/servers/miskibin/synkopa/badges/score.svg)](https://glama.ai/mcp/servers/miskibin/synkopa)
+The Synkopa base project's MCP server listing on Glama (GD Studio has no Glama listing of its own yet):
 
-GD Studio [release]
+[![Synkopa MCP server on Glama](https://glama.ai/mcp/servers/miskibin/synkopa/badges/score.svg)](https://glama.ai/mcp/servers/miskibin/synkopa)

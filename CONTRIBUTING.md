@@ -1,4 +1,6 @@
-# Contributing to Synkopa
+# Contributing to GD Studio
+
+GD Studio — criado por Gojeon. Baseado no Synkopa, de Michał Skibiński (miskibin), sob AGPL-3.0.
 
 Thanks for helping. Pull requests are welcome.
 
@@ -37,5 +39,5 @@ Tip: for a clean one-off full run, `CARGO_INCREMENTAL=0 cargo test --workspace` 
 
 ## License
 
-Synkopa is licensed under [AGPL-3.0-only](LICENSE). By opening a pull request, you agree that your
+GD Studio is licensed under [AGPL-3.0-only](LICENSE). By opening a pull request, you agree that your
 contribution is licensed under the same terms.

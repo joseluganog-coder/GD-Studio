@@ -4,9 +4,13 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## What is signed
 
-The Windows release of Synkopa: the application (`Synkopa.exe`) and its installer
-(`Synkopa_<version>_x64-setup.exe`), published on the
-[GitHub releases page](https://github.com/miskibin/synkopa/releases). Only binaries built by
+The Windows release of GD Studio (created by Gojeon, based on Synkopa by
+Michał Skibiński under AGPL-3.0): the application and its installer
+(`GD.Studio_<version>_x64-setup.exe`), published on the
+[GitHub releases page](https://github.com/joseluganog-coder/GD-Studio/releases).
+Signing is not active yet: it starts only once GD Studio has its own
+SignPath Foundation organization/project (see `docs/code-signing.md`);
+until then Windows builds are published unsigned. Only binaries built by
 the release workflow ([`.github/workflows/release.yml`](.github/workflows/release.yml)) from
 this repository's source, on GitHub-hosted runners, are submitted for signing. Third-party
 binaries are never signed with this certificate.
@@ -17,17 +21,17 @@ also carries a separate updater signature that the in-app updater checks (see
 
 ## Team and roles
 
-- Committers and reviewers: the [repository's maintainers](https://github.com/miskibin/synkopa/graphs/contributors)
-  with write access, currently [@miskibin](https://github.com/miskibin). Changes from anyone
+- Committers and reviewers: the [repository's maintainers](https://github.com/joseluganog-coder/GD-Studio/graphs/contributors)
+  with write access, currently the GD Studio maintainer (Gojeon). Changes from anyone
   without write access are reviewed in a pull request before they are merged.
-- Approvers: [@miskibin](https://github.com/miskibin). Every signing request is approved by hand
+- Approvers: the GD Studio maintainer (Gojeon). Every signing request is approved by hand
   in SignPath before anything is signed.
 
 All team members use multi-factor authentication for GitHub and SignPath.
 
 ## Privacy
 
-Synkopa does not collect telemetry and has no account. It connects to other systems only for:
+GD Studio does not collect telemetry and has no account. It connects to other systems only for:
 
 - **Update checks.** Installed copies fetch `latest.json` from this repository's GitHub releases
   and, when a newer version is published, download it from there. Turn this off with
@@ -41,5 +45,5 @@ Nothing about you, your projects or your audio is sent anywhere.
 ## Reporting
 
 Report a signed binary that you think was not built from this repository, or any other misuse
-of the certificate, in a [GitHub issue](https://github.com/miskibin/synkopa/issues) or to
+of the certificate, in a [GitHub issue](https://github.com/joseluganog-coder/GD-Studio/issues) or to
 [SignPath Foundation](https://signpath.org).

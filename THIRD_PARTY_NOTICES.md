@@ -1,6 +1,6 @@
 # Third-party notices
 
-Synkopa is licensed AGPL-3.0-only (see [`LICENSE`](LICENSE)). It links or bundles the following components whose licences differ.
+GD Studio — criado por Gojeon, baseado no Synkopa de Michał Skibiński — is licensed AGPL-3.0-only (see [`LICENSE`](LICENSE)). It links or bundles the following components whose licences differ.
 
 ## LAME (MP3 encoding)
 
@@ -13,7 +13,7 @@ GNU Lesser General Public License, version 2.0 (<https://www.gnu.org/licenses/ol
 The complete LAME source is available at <https://lame.sourceforge.io/> and, in the exact version
 used, in the `mp3lame-sys` crate on crates.io.
 
-LGPL relinking: Synkopa is open source and ships its full source, so you may rebuild the application
+LGPL relinking: GD Studio is open source and ships its full source, so you may rebuild the application
 against a modified LAME (`cargo build` with a patched `mp3lame-sys`). Patents on MP3 have expired.
 This notice is not legal advice; check the licence terms before redistributing a binary.
 
@@ -27,7 +27,7 @@ outlines stay under that licence (full text: `ui/src/views/score/OFL.txt`) and d
 
 ## Standard library samples
 
-The standard library that ships inside Synkopa (`crates/engine/library`) is made from
+The standard library that ships inside GD Studio (`crates/engine/library`) is made from
 recordings released to the public domain under
 [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/), except one under the
 [Unlicense](https://unlicense.org/) (listed below):
@@ -317,7 +317,7 @@ Music made with Synkopa Instruments contains these recordings: credit them as th
 
 ## Synkopa Instruments instruments downloaded on demand
 
-These are not in the installer; Synkopa downloads them when you ask, unmodified, and plays them
+These are not in the installer; GD Studio downloads them when you ask, unmodified, and plays them
 through its own SFZ mappings (`crates/engine/instruments`).
 
 * Wurlitzer EP200, Yamaha CP80 and Hohner Pianet T from
@@ -342,7 +342,7 @@ through its own SFZ mappings (`crates/engine/instruments`).
 musetric project (<https://huggingface.co/musetric/chordmini-onnx>), also MIT. The model is not
 shipped: the app downloads it the first time chords are detected. The export's constant-Q
 transform plan (`crates/chords/src/cqt-plan.bin`: a basis and filter computed with librosa, ISC
-licence) is built into Synkopa; it is © the musetric contributors under the MIT licence
+licence) is built into GD Studio; it is © the musetric contributors under the MIT licence
 (<https://github.com/popelenkow/musetric>), whose terms require this notice: permission is granted,
 free of charge, to deal in it without restriction, provided the copyright and permission notice
 are included; it is provided "as is", without warranty of any kind.

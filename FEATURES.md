@@ -1,6 +1,6 @@
-# What is in Synkopa
+# What is in GD Studio
 
-Everything below is in the single free build. Back to the [README](README.md).
+GD Studio — created by Gojeon, based on Synkopa by Michał Skibiński (miskibin) under AGPL-3.0. Everything below is in the single free build, including the GD native plugins (GD Glue, GD Vocal, GD Space, GD Master and GD Tune), the pt-BR interface and the interactive tutorial in Portuguese. Back to the [README](README.md).
 
 ## What is in the box
 
@@ -13,9 +13,9 @@ Everything below is in the single free build. Back to the [README](README.md).
 | **Mixing (27 effects)** | 24-band dynamic EQ, compressor, FET compressor, gate, resonant filter, [saturator](docs/saturator.md), delay, [reverb, limiter](docs/reverb-limiter-v2.md), de-esser, denoiser, pitch correction, Pitch & Formant, [Vocoder](docs/vocoder.md) (hybrid zero-latency ZDF-SVF channel bank and LPC talkbox with internal or sidechain carrier, V/UV consonants, Traces and mono-safe Odd/Even stereo), Vocal Leveler, halftime, warp, chorus, phaser, stereo imager with bass mono, OTT-style multiband, tempo-synced ducking (sidechain pump without kick routing), Chords (shows the chord now and next, on piano and guitar), [Patina](docs/patina.md) lo-fi character (vinyl and tape noise, wobble, drive, bit crushing, tape wear), [Bloom](docs/bloom.md) (a granular cloud, key-tuned resonators and a pitch-shifting shimmer that turn recorded chords into pads, drones, bells and patterns), a Master that listens to the whole song and masters it to a loudness target, loudness analyzer (LUFS, true peak); sidechain routing (`Sidechain to →` with ghost-kick option); saved mixer FX chains; dockable/floating/maximizable mixer (`F9`) with peak and RMS meters; insert-to-insert routing and plugin delay compensation |
 | **Recording & vocals** | Loop recording with takes and comping, measured latency compensation, live monitoring; note-level pitch editor, live pitch correction, Tune to Reference, Vocal Leveler, one-command Auto Vocal |
 | **Offline audio tools** | Local stem separation (HTDemucs, 90 MB MIT) extracting stems onto tracks below the clip; local chord detection (ChordMini, 17 MB MIT) sending voiced chords straight to a piano roll pattern; sung melody → piano roll notes (audio-to-MIDI); song sections (intro/verse/chorus) and tempo + key detection |
-| **Plugins & audio I/O** | VST3 and CLAP instruments and effects (Windows, macOS & Linux); LV2 effects (Linux); native plugin editor windows on Windows, macOS and Linux where supported, otherwise Synkopa's parameter UI; out-of-process plugin scanning; WASAPI and ASIO (Windows), ALSA and JACK / PipeWire JACK (Linux), Core Audio (macOS) |
+| **Plugins & audio I/O** | VST3 and CLAP instruments and effects (Windows, macOS & Linux); LV2 effects (Linux); native plugin editor windows on Windows, macOS and Linux where supported, otherwise GD Studio's parameter UI; out-of-process plugin scanning; WASAPI and ASIO (Windows), ALSA and JACK / PipeWire JACK (Linux), Core Audio (macOS) |
 | **Export & sharing** | Offline bounce of song, loop, or single pattern to 16-/24-bit PCM or 32-bit float WAV, lossless FLAC (16/24-bit), or MP3; mix and per-insert stem export; visualizer video export (WebM/MP4, 16:9 or 9:16, the mix as the soundtrack); project templates (`File → Save as template…`, picked again under `File → New project…` → `My templates`); portable project ZIP export (`File → Export project as ZIP`) |
-| **Languages** | English, Polish, German, Russian and Spanish |
+| **Languages** | Portuguese (pt-BR, default), English, Polish, German, Russian and Spanish |
 
 ## How Synkopa fits next to other DAWs
 
@@ -31,7 +31,7 @@ Synkopa borrows FL Studio's workflow, so that is the primary comparison. FL Stud
 | Stems & chord detection | Included offline (HTDemucs stems, ChordMini chords → piano roll) | Stem separation in Producer or higher; chord detection panel since FL Studio 2026 |
 | Built-in instruments & effects | Wavetable synth, 17 sampled instruments, Music Box, Resonator, Hybrid, sampler, 26 effects | More than a hundred across editions |
 | Third-party plugins | VST3 & CLAP instruments & effects (Win/macOS/Linux); LV2 effects (Linux) | VST/VST3/AU/CLAP and native formats |
-| Automation & AI agents | Local CLI (`synkopa`) edits the open project and measures renders; the same commands as MCP tools (`synkopa mcp`) | Python scripting (MIDI controllers, piano roll); Gopher, an in-app assistant (experimental); the command line only renders |
+| Automation & AI agents | Local CLI (`gd-studio`, `synkopa`/`wave` aliases) edits the open project and measures renders; the same commands as MCP tools (`gd-studio mcp`) | Python scripting (MIDI controllers, piano roll); Gopher, an in-app assistant (experimental); the command line only renders |
 | Maturity | Version 0.9, active development; expect rough edges | Since 1998, huge community, tutorials, sample packs |
 
 *FL Studio 2026, checked 26 November 2026; see Image-Line's edition comparison for current prices. A sourced table that also covers LMMS and Zrythm: [Synkopa vs FL Studio vs LMMS vs Zrythm](https://miskibin.github.io/synkopa/compare.html). FL Studio is a trademark of Image-Line, and Synkopa is not affiliated with it.*

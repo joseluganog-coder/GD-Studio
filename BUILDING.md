@@ -32,11 +32,11 @@ cd app; cargo tauri build --features asio
 | `crates/vst3-host`, `crates/plugin-windows`, `crates/plugin-scan` | VST3 effects and instruments, out-of-process plugin scanning, native editor windows |
 | `crates/lv2-host` | LV2 effects as engine processors on Linux (liblilv opened at run time): metadata scan, worker thread, state, latency |
 | `crates/audio-file` | WAV/AIFF/FLAC/OGG/MP3 decoding |
-| `crates/session`, `crates/cli` | the local socket the CLI uses, and the `synkopa` CLI itself |
+| `crates/session`, `crates/cli` | the local socket the CLI uses, and the `gd-studio` CLI itself (`synkopa` kept as a compatibility alias) |
 | `app` | Tauri shell: commands, library & model downloads, settings, CLI launcher |
 | `ui` | SolidJS + TypeScript frontend (also runs in a browser with a mock backend) |
 | `perf` | audio-thread benchmarks and real-world desktop timings vs FL Studio |
-| `site` | the landing page published to GitHub Pages |
+| `site` | still the Synkopa base project's landing page; not published for GD Studio (see the warning in `.github/workflows/pages.yml`) |
 
 ## Tests
 
