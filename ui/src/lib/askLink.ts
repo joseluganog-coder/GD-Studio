@@ -11,8 +11,8 @@ const CHATGPT_HOME = 'https://chatgpt.com/';
 export const DEEPWIKI_URL = 'https://deepwiki.com/miskibin/synkopa';
 /** The community server (Help ▸ Join the Discord); `links::DISCORD_URL` in the engine. */
 export const DISCORD_URL = 'https://discord.gg/zHMjE3fCY';
-/** The source repository (Help ▸ About Synkopa ▸ Source code); `links::REPO_URL` in the engine. */
-export const REPO_URL = 'https://github.com/miskibin/synkopa';
+/** The GD Studio source repository (Help ▸ About ▸ Source code); `links::REPO_URL` in the engine. */
+export const REPO_URL = 'https://github.com/joseluganog-coder/GD-Studio';
 
 /** Percent-encodes everything but RFC 3986 unreserved characters, like `links::encode_component`. */
 export function encodeComponent(s: string): string {

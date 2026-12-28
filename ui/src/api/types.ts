@@ -29,7 +29,7 @@ export interface Track {
 export interface Consolidated { track: Id; clips: Id[]; channels: Id[] }
 
 /** `plugin`: a hosted VST3 or LV2 effect (`Fx.plugin.format`); `community`: a sandboxed Wasm effect (`Fx.community`). */
-export type FxKind = 'eq' | 'comp' | 'sat' | 'delay' | 'reverb' | 'limit' | 'fet' | 'deess' | 'tune' | 'denoise' | 'voice' | 'vocoder' | 'rider' | 'half' | 'warp' | 'pump' | 'chorus' | 'phaser' | 'gate' | 'filter' | 'stereo' | 'multiband' | 'patina' | 'bloom' | 'master' | 'analyzer' | 'chords' | 'plugin' | 'community' | 'patcher';
+export type FxKind = 'eq' | 'comp' | 'sat' | 'delay' | 'reverb' | 'limit' | 'fet' | 'deess' | 'tune' | 'denoise' | 'voice' | 'vocoder' | 'rider' | 'half' | 'warp' | 'pump' | 'chorus' | 'phaser' | 'gate' | 'filter' | 'stereo' | 'multiband' | 'patina' | 'bloom' | 'master' | 'analyzer' | 'chords' | 'gdGlue' | 'gdVocal' | 'gdSpace' | 'gdMaster' | 'gdTune' | 'plugin' | 'community' | 'patcher';
 /** Built-in kinds the effect picker lists (the views keep a label and blurb per kind). */
 export type BuiltinKind = Exclude<FxKind, 'plugin' | 'community' | 'patcher'>;
 /** Every built-in kind, including ones the picker does not list yet ('rider': added by "Auto wokal"). The Patcher is not one: it holds effects. */

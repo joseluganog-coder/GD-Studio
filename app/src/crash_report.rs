@@ -35,7 +35,7 @@ pub fn build(f: &Facts) -> Option<String> {
     }
     let home = |p: &str| redact(p, f.home);
     let mut s = String::new();
-    let _ = writeln!(s, "- Synkopa {} ({} {})", f.version, f.os, f.arch);
+    let _ = writeln!(s, "- GD Studio {} ({} {})", f.version, f.os, f.arch);
     match f.record.filter(|r| r.crashed()) {
         Some(r) => {
             let _ = write!(s, "- Crash: {}", r.what.as_deref().unwrap_or("unknown"));
@@ -194,7 +194,7 @@ mod tests {
         let s = [suspect()];
         let info = |_: &str| Some((31_539_016, "2022-07-18".to_owned()));
         let text = build(&facts(Some(&r), &s, Some(r"C:\Users\Ann\Music\Song.synkopa"), &info)).unwrap();
-        assert!(text.contains("- Synkopa 0.9.60 (windows x86_64)"), "{text}");
+        assert!(text.contains("- GD Studio 0.9.60 (windows x86_64)"), "{text}");
         assert!(text.contains("- Crash: access violation on thread `audio`"), "{text}");
         assert!(text.contains(r"- Crashed in: `C:\Windows\System32\ntdll.dll`"), "{text}");
         assert!(text.contains(r"  - `D:\Producer\VST2\Analog Lab V\x64\Analog Lab V.vst3`"), "{text}");

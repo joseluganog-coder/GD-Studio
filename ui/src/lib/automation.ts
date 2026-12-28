@@ -354,7 +354,7 @@ export function automatedKeys(p: Project): Set<string> {
  * FX window's right-click menu says so).
  */
 export function setsLatency(type: string, param: string): boolean {
-  if (type === 'gate' || type === 'limit' || type === 'deess') return param === 'look';
+  if (type === 'gate' || type === 'limit' || type === 'deess' || type === 'gdMaster') return param === 'look';
   if (type === 'rider') return param === 'look' || param === 'speed';
   if (type === 'sat') return param === 'hq';
   if (type === 'vocoder') return param === 'engine';

@@ -14,7 +14,7 @@ it('links only the download phrase and preserves the surrounding error as text',
   const links = [...container.querySelectorAll('a')];
   expect(links.map(a => a.textContent)).toEqual(['Download Synkopa', 'download Synkopa']);
   for (const a of links) {
-    expect(a.href).toBe('https://github.com/miskibin/synkopa/releases/latest');
+    expect(a.href).toBe('https://github.com/joseluganog-coder/GD-Studio/releases/latest');
     expect(a.target).toBe('_blank');
     expect(a.rel).toBe('noopener');
   }

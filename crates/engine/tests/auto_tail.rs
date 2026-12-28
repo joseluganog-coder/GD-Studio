@@ -16,12 +16,13 @@ fn builtin_kinds() -> Vec<FxKind> {
     use FxKind::*;
     let all = [
         Eq, Comp, Sat, Delay, Reverb, Limit, Fet, Deess, Tune, Denoise, Voice, Rider, Half, Warp, Pump, Chorus, Phaser, Gate, Filter,
-        Stereo, Analyzer, Multiband, Patina, Bloom, Master, Chords, Vocoder,
+        Stereo, Analyzer, Multiband, Patina, Bloom, Master, Chords, Vocoder, GdGlue, GdVocal, GdSpace, GdMaster, GdTune,
     ];
     for k in all {
         match k {
             Eq | Comp | Sat | Delay | Reverb | Limit | Fet | Deess | Tune | Denoise | Voice | Rider | Half | Warp | Pump | Chorus
-            | Phaser | Gate | Filter | Stereo | Analyzer | Multiband | Patina | Bloom | Master | Chords | Vocoder | Plugin | Community => {}
+            | Phaser | Gate | Filter | Stereo | Analyzer | Multiband | Patina | Bloom | Master | Chords | Vocoder | GdGlue | GdVocal | GdSpace
+            | GdMaster | GdTune | Plugin | Community => {}
             // a container: its tail is its modules' (they are built-in effects checked here)
             Patcher => {}
         }
@@ -116,7 +117,7 @@ fn no_built_in_effect_keeps_the_export_running() {
         e.apply(&[Op::PutFx { insert_id: ins, fx: f, index: None }], false, None).unwrap();
         let t = auto_tail_s(&e);
         assert!(t <= AUTO_TAIL_MAX_S + 0.01, "{kind:?} '{name}': tail {t} past the limit");
-        let tail_fx = matches!(kind, FxKind::Reverb | FxKind::Delay | FxKind::Bloom);
+        let tail_fx = matches!(kind, FxKind::Reverb | FxKind::Delay | FxKind::Bloom | FxKind::GdSpace);
         if !tail_fx {
             // a few seconds at most: Patina's 'Rozmarzony pad' (noise into Wobble and Drive)
             // rings at about -89.5 dBFS for 4.4 s on Linux (0.2 s on Windows, float rounding),

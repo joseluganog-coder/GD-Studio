@@ -1,4 +1,4 @@
-// Help ▸ About Synkopa: what the dialog shows and the text "Copy version info" puts on the clipboard.
+// Help ▸ About GD Studio: what the dialog shows and the text "Copy version info" puts on the clipboard.
 
 /** The licence Synkopa ships under (Cargo.toml `license`, the repository's LICENSE file). */
 export const LICENSE_NAME = 'GNU AGPL-3.0';
@@ -21,7 +21,7 @@ export interface AboutInfo {
 
 /** Plain English lines for a bug report or a support question, whatever the UI language. */
 export function versionInfoText(i: AboutInfo): string {
-  const lines = [i.version ? `Synkopa ${i.version}${i.date ? ` (released ${i.date})` : ''}` : 'Synkopa (version unknown)'];
+  const lines = [i.version ? `GD Studio ${i.version}${i.date ? ` (released ${i.date})` : ''}` : 'GD Studio (version unknown)'];
   if (i.os) lines.push(`OS: ${i.os}`);
   return lines.join('\n');
 }

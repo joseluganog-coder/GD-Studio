@@ -70,16 +70,16 @@ pub fn install() -> CliStatus {
     let exe = match std::env::current_exe() {
         Ok(e) => e,
         Err(e) => {
-            return CliStatus { installed: false, command: "synkopa".into(), path: None, note: Some(format!("cannot locate the app: {e}")) }
+            return CliStatus { installed: false, command: "gd-studio".into(), path: None, note: Some(format!("cannot locate the app: {e}")) }
         }
     };
     let Some(dir) = target_dir() else {
-        return CliStatus { installed: false, command: "synkopa".into(), path: None, note: Some("no home folder to install into".into()) };
+        return CliStatus { installed: false, command: "gd-studio".into(), path: None, note: Some("no home folder to install into".into()) };
     };
     #[cfg(windows)]
-    let (file, alias, body) = (dir.join("synkopa.cmd"), dir.join("wave.cmd"), format!("@echo off\r\n\"{}\" --cli %*\r\n", exe.display()));
+    let (file, alias, body) = (dir.join("gd-studio.cmd"), dir.join("synkopa.cmd"), format!("@echo off\r\n\"{}\" --cli %*\r\n", exe.display()));
     #[cfg(not(windows))]
-    let (file, alias, body) = (dir.join("synkopa"), dir.join("wave"), format!("#!/bin/sh\nexec \"{}\" --cli \"$@\"\n", exe.display()));
+    let (file, alias, body) = (dir.join("gd-studio"), dir.join("synkopa"), format!("#!/bin/sh\nexec \"{}\" --cli \"$@\"\n", exe.display()));
     let unchanged = std::fs::read_to_string(&file).map(|t| t == body).unwrap_or(false);
     if !unchanged {
         if let Err(e) = std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(&file, &body)) {
@@ -99,6 +99,7 @@ pub fn install() -> CliStatus {
     #[cfg(windows)]
     {
         let sh = sh_launcher(&exe);
+        write_launcher(&dir.join("gd-studio"), &sh);
         write_launcher(&dir.join("synkopa"), &sh);
         write_launcher(&dir.join("wave"), &sh);
     }
@@ -107,7 +108,7 @@ pub fn install() -> CliStatus {
     } else {
         Some(format!("{} is not on PATH — add it, or call {} directly", dir.display(), file.display()))
     };
-    CliStatus { installed: true, command: "synkopa".into(), path: Some(file.display().to_string()), note }
+    CliStatus { installed: true, command: "gd-studio".into(), path: Some(file.display().to_string()), note }
 }
 
 #[cfg(test)]

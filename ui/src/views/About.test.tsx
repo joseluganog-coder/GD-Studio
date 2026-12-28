@@ -1,4 +1,4 @@
-// Help ▸ About Synkopa: the running version from the backend, its release date from the bundled
+// Help ▸ About GD Studio: the running version from the backend, its release date from the bundled
 // CHANGELOG, the links, Copy version info, and the modal contract (Esc, focus, a press outside).
 import { fireEvent, render, screen } from '@solidjs/testing-library';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -21,7 +21,7 @@ const breathe = async () => { for (let i = 0; i < 3; i++) { await nextTask(); se
 const dialog = () => document.querySelector<HTMLElement>('.aboutdlg');
 const open = async () => { openAbout(); await breathe(); };
 
-describe('About Synkopa', () => {
+describe('About GD Studio', () => {
   it('shows the running version, the date this version was released and the licence', async () => {
     await open();
     expect(dialog()).not.toBeNull();
@@ -52,7 +52,7 @@ describe('About Synkopa', () => {
     await open();
     fireEvent.click(screen.getByRole('button', { name: t('a.about.copy') }));
     await breathe();
-    expect(writeText).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^Synkopa ${MOCK_START.replace(/\./g, '\\.')} \\(released 2026-11-10\\)`)));
+    expect(writeText).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^GD Studio ${MOCK_START.replace(/\./g, '\\.')} \\(released 2026-11-10\\)`)));
     expect(screen.getByRole('button', { name: t('a.about.copied') })).toBeTruthy();
   });
 
@@ -66,7 +66,7 @@ describe('About Synkopa', () => {
     fireEvent.click(screen.getByRole('button', { name: t('a.about.source') }));
     expect(docs).toHaveBeenCalledOnce();
     expect(notes).toHaveBeenCalledWith(MOCK_START);
-    expect(openWindow).toHaveBeenCalledExactlyOnceWith('https://github.com/miskibin/synkopa', '_blank', 'noopener');
+    expect(openWindow).toHaveBeenCalledExactlyOnceWith('https://github.com/joseluganog-coder/GD-Studio', '_blank', 'noopener');
   });
 
   it('says so when the source code page cannot be opened', async () => {

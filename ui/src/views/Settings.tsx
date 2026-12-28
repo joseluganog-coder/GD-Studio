@@ -280,6 +280,7 @@ function GeneralSection() {
             <option value="de">Deutsch</option>
             <option value="ru">Русский</option>
             <option value="es">Español</option>
+            <option value="pt">Português (Brasil)</option>
           </select></div>
         </Row>
       </div>

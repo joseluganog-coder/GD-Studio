@@ -8,6 +8,7 @@ pub mod delay;
 pub mod ducker;
 pub mod filter;
 pub mod gate;
+pub mod gd;
 pub mod halftime;
 pub mod limiter_v2;
 pub mod loudness;
@@ -105,6 +106,11 @@ pub fn create(kind: FxKind) -> Option<Box<dyn Processor>> {
         FxKind::Voice => Box::new(crate::vocal::Voice::default()),
         FxKind::Rider => Box::new(crate::rider::Rider::default()),
         FxKind::Vocoder => Box::new(vocoder::Vocoder::default()),
+        FxKind::GdGlue => Box::new(gd::GdGlue::default()),
+        FxKind::GdVocal => Box::new(gd::GdVocal::default()),
+        FxKind::GdSpace => Box::new(gd::GdSpace::default()),
+        FxKind::GdMaster => Box::new(gd::GdMaster::default()),
+        FxKind::GdTune => Box::new(gd::GdTune::default()),
         FxKind::Plugin | FxKind::Community => return None,
     })
 }

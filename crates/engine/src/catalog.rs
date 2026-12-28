@@ -514,6 +514,60 @@ pub fn params(kind: FxKind) -> &'static [ParamDef] {
         p("mix", "Mix", 0.0, 100.0, 100.0, "%", false),
         p("out", "Output", -24.0, 12.0, 0.0, "dB", false),
     ];
+    // GD Studio native effects (created by Gojeon): order = dsp::gd::*_idx.
+    // Ids, labels and ranges follow the original GD design (Portuguese).
+    const GD_GLUE: &[ParamDef] = &[
+        p("threshold", "Limiar", -40.0, 0.0, -14.0, "dB", false),
+        p("ratio", "Razão", 1.0, 10.0, 2.0, ":1", true),
+        p("attack", "Ataque", 0.1, 100.0, 10.0, "ms", true),
+        p("release", "Release", 20.0, 1000.0, 180.0, "ms", true),
+        p("makeup", "Ganho", -6.0, 18.0, 2.0, "dB", false),
+        p("mix", "Mix (paralela)", 0.0, 100.0, 100.0, "%", false),
+        p("detectorHp", "Filtro do detector", 20.0, 400.0, 80.0, "Hz", true),
+    ];
+    const GD_VOCAL: &[ParamDef] = &[
+        p("highPass", "Corte de grave", 20.0, 300.0, 80.0, "Hz", true),
+        p("gate", "Gate", -70.0, -20.0, -48.0, "dB", false),
+        p("gateRelease", "Gate release", 20.0, 1000.0, 140.0, "ms", true),
+        p("eqLow", "EQ grave", -12.0, 12.0, 0.0, "dB", false),
+        p("eqMid", "EQ médio", -12.0, 12.0, 1.5, "dB", false),
+        p("eqHigh", "EQ agudo", -12.0, 12.0, 2.0, "dB", false),
+        p("deesser", "De-esser", 0.0, 100.0, 35.0, "%", false),
+        p("compThreshold", "Compressão", -40.0, 0.0, -18.0, "dB", false),
+        p("compRatio", "Força da compressão", 1.0, 10.0, 3.0, ":1", true),
+        p("compAttack", "Ataque do compressor", 0.1, 100.0, 8.0, "ms", true),
+        p("compRelease", "Release do compressor", 20.0, 1000.0, 160.0, "ms", true),
+        p("saturation", "Saturação", 0.0, 100.0, 15.0, "%", false),
+        p("air", "Ar (brilho)", 0.0, 100.0, 25.0, "%", false),
+        p("output", "Saída", -12.0, 12.0, 0.0, "dB", false),
+    ];
+    const GD_SPACE: &[ParamDef] = &[
+        p("reverbMix", "Reverb", 0.0, 100.0, 22.0, "%", false),
+        p("reverbSize", "Tamanho", 0.0, 100.0, 55.0, "%", false),
+        p("reverbDecay", "Decaimento", 0.0, 100.0, 50.0, "%", false),
+        p("delayMix", "Delay", 0.0, 100.0, 16.0, "%", false),
+        choice("delayDivision", "Tempo do delay", 2.0, &crate::dsp::gd::SPACE_DIVISIONS),
+        p("delayFeedback", "Repetições", 0.0, 85.0, 35.0, "%", false),
+        p("ducking", "Ducking (voz na frente)", 0.0, 100.0, 40.0, "%", false),
+        p("preDelay", "Pré-delay", 0.0, 150.0, 25.0, "ms", false),
+        p("tone", "Tom", -100.0, 100.0, 0.0, "%", false),
+        p("width", "Largura", 0.0, 200.0, 100.0, "%", false),
+    ];
+    const GD_MASTER: &[ParamDef] = &[
+        p("inputGain", "Ganho de entrada", -12.0, 24.0, 3.0, "dB", false),
+        p("ceiling", "Teto", -6.0, 0.0, -1.0, "dBTP", false),
+        p("release", "Release", 10.0, 1000.0, 80.0, "ms", true),
+        p("look", "Lookahead", 1.0, 5.0, 3.0, "ms", false),
+        choice("auto", "Release automático", 1.0, &["Desligado", "Ligado"]),
+        p("link", "Link estéreo", 0.0, 100.0, 100.0, "%", false),
+        p("output", "Saída", -12.0, 0.0, 0.0, "dB", false),
+    ];
+    const GD_TUNE: &[ParamDef] = &[
+        choice("rootNote", "Tom", 0.0, &["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]),
+        choice("scale", "Escala", 0.0, &crate::dsp::gd::TUNE_SCALES),
+        p("retuneSpeed", "Velocidade", 0.0, 100.0, 45.0, "%", false),
+        p("amount", "Quantidade", 0.0, 100.0, 90.0, "%", false),
+    ];
     match kind {
         FxKind::Pump => PUMP,
         FxKind::Master => MASTER,
@@ -542,6 +596,11 @@ pub fn params(kind: FxKind) -> &'static [ParamDef] {
         FxKind::Delay => DELAY,
         FxKind::Reverb => REVERB,
         FxKind::Limit => LIMIT,
+        FxKind::GdGlue => GD_GLUE,
+        FxKind::GdVocal => GD_VOCAL,
+        FxKind::GdSpace => GD_SPACE,
+        FxKind::GdMaster => GD_MASTER,
+        FxKind::GdTune => GD_TUNE,
         FxKind::Plugin | FxKind::Community | FxKind::Patcher => &[],
     }
 }
@@ -575,13 +634,23 @@ pub fn type_name(kind: FxKind) -> &'static str {
         FxKind::Bloom => "Bloom",
         FxKind::Vocoder => "Vocoder",
         FxKind::Master => "Master",
+        FxKind::GdGlue => "GD Glue",
+        FxKind::GdVocal => "GD Vocal",
+        FxKind::GdSpace => "GD Space",
+        FxKind::GdMaster => "GD Master",
+        FxKind::GdTune => "GD Tune",
         FxKind::Plugin => "Plugin",
         FxKind::Community => "Community",
         FxKind::Patcher => "Patcher",
     }
 }
 
-pub const BUILTIN: [FxKind; 27] = [
+pub const BUILTIN: [FxKind; 32] = [
+    FxKind::GdGlue,
+    FxKind::GdVocal,
+    FxKind::GdSpace,
+    FxKind::GdMaster,
+    FxKind::GdTune,
     FxKind::Denoise,
     FxKind::Tune,
     FxKind::Voice,
@@ -2475,6 +2544,75 @@ pub fn presets(kind: FxKind) -> Vec<Preset> {
                 ],
             ),
         ],
+        FxKind::GdGlue => vec![
+            pr("Cola leve", &[("threshold", -12.0), ("ratio", 2.0), ("attack", 15.0), ("release", 200.0), ("makeup", 1.5), ("mix", 100.0), ("detectorHp", 90.0)]),
+            pr("Cola forte", &[("threshold", -20.0), ("ratio", 4.0), ("attack", 5.0), ("release", 140.0), ("makeup", 4.0), ("mix", 100.0), ("detectorHp", 120.0)]),
+            pr("Paralela (New York)", &[("threshold", -26.0), ("ratio", 8.0), ("attack", 2.0), ("release", 120.0), ("makeup", 8.0), ("mix", 35.0), ("detectorHp", 100.0)]),
+            pr("Beat colado", &[("threshold", -16.0), ("ratio", 3.0), ("attack", 20.0), ("release", 160.0), ("makeup", 2.5), ("mix", 100.0), ("detectorHp", 110.0)]),
+        ],
+        FxKind::GdVocal => vec![
+            pr(
+                "Voz limpa",
+                &[
+                    ("highPass", 75.0), ("gate", -50.0), ("gateRelease", 160.0), ("eqLow", -1.0), ("eqMid", 1.0),
+                    ("eqHigh", 1.5), ("deesser", 25.0), ("compThreshold", -16.0), ("compRatio", 2.5),
+                    ("compAttack", 10.0), ("compRelease", 180.0), ("saturation", 8.0), ("air", 18.0), ("output", 0.0),
+                ],
+            ),
+            pr(
+                "Voz presente",
+                &[
+                    ("highPass", 90.0), ("gate", -46.0), ("gateRelease", 140.0), ("eqLow", -2.0), ("eqMid", 2.5),
+                    ("eqHigh", 3.0), ("deesser", 40.0), ("compThreshold", -20.0), ("compRatio", 4.0),
+                    ("compAttack", 6.0), ("compRelease", 150.0), ("saturation", 20.0), ("air", 35.0), ("output", 1.0),
+                ],
+            ),
+            pr(
+                "Voz colada no beat",
+                &[
+                    ("highPass", 100.0), ("gate", -44.0), ("gateRelease", 110.0), ("eqLow", -3.0), ("eqMid", 3.0),
+                    ("eqHigh", 2.5), ("deesser", 45.0), ("compThreshold", -24.0), ("compRatio", 6.0),
+                    ("compAttack", 3.0), ("compRelease", 120.0), ("saturation", 30.0), ("air", 30.0), ("output", 2.0),
+                ],
+            ),
+            pr(
+                "Voz de rádio",
+                &[
+                    ("highPass", 120.0), ("gate", -42.0), ("gateRelease", 90.0), ("eqLow", -4.0), ("eqMid", 4.0),
+                    ("eqHigh", 1.0), ("deesser", 50.0), ("compThreshold", -26.0), ("compRatio", 8.0),
+                    ("compAttack", 2.0), ("compRelease", 100.0), ("saturation", 45.0), ("air", 10.0), ("output", 2.0),
+                ],
+            ),
+        ],
+        FxKind::GdSpace => vec![
+            pr(
+                "Quarto pequeno",
+                &[("reverbMix", 14.0), ("reverbSize", 30.0), ("reverbDecay", 30.0), ("delayMix", 8.0), ("delayDivision", 1.0), ("delayFeedback", 22.0), ("ducking", 35.0), ("preDelay", 15.0)],
+            ),
+            pr(
+                "Voz de trap",
+                &[("reverbMix", 24.0), ("reverbSize", 60.0), ("reverbDecay", 55.0), ("delayMix", 20.0), ("delayDivision", 2.0), ("delayFeedback", 42.0), ("ducking", 55.0), ("preDelay", 30.0)],
+            ),
+            pr(
+                "Catedral",
+                &[("reverbMix", 38.0), ("reverbSize", 92.0), ("reverbDecay", 85.0), ("delayMix", 12.0), ("delayDivision", 0.0), ("delayFeedback", 30.0), ("ducking", 45.0), ("preDelay", 60.0), ("width", 130.0)],
+            ),
+            pr(
+                "Eco colado no beat",
+                &[("reverbMix", 10.0), ("reverbSize", 40.0), ("reverbDecay", 35.0), ("delayMix", 26.0), ("delayDivision", 3.0), ("delayFeedback", 48.0), ("ducking", 65.0), ("preDelay", 10.0), ("tone", -20.0)],
+            ),
+        ],
+        FxKind::GdMaster => vec![
+            pr("Seguro (-1 dB)", &[("inputGain", 2.0), ("ceiling", -1.0), ("release", 80.0), ("look", 3.0), ("auto", 1.0)]),
+            pr("Alto pra streaming", &[("inputGain", 6.0), ("ceiling", -1.0), ("release", 60.0), ("look", 3.0), ("auto", 1.0)]),
+            pr("Só o teto", &[("inputGain", 0.0), ("ceiling", -0.3), ("release", 100.0), ("look", 2.0), ("auto", 1.0)]),
+            pr("Alto sem esmagar", &[("inputGain", 4.0), ("ceiling", -1.0), ("release", 180.0), ("look", 5.0), ("auto", 1.0)]),
+        ],
+        FxKind::GdTune => vec![
+            pr("Natural", &[("retuneSpeed", 25.0), ("amount", 70.0)]),
+            pr("Colado", &[("retuneSpeed", 65.0), ("amount", 95.0)]),
+            pr("Efeito (T-Pain)", &[("retuneSpeed", 100.0), ("amount", 100.0)]),
+        ],
         FxKind::Master => vec![],
         FxKind::Chords | FxKind::Plugin | FxKind::Community | FxKind::Patcher => vec![],
     }
@@ -2484,7 +2622,7 @@ pub fn presets(kind: FxKind) -> Vec<Preset> {
 /// quality switches.
 pub fn latency_param_ids(kind: FxKind) -> &'static [&'static str] {
     match kind {
-        FxKind::Gate | FxKind::Limit | FxKind::Deess => &["look"],
+        FxKind::Gate | FxKind::Limit | FxKind::Deess | FxKind::GdMaster => &["look"],
         FxKind::Rider => &["look", "speed"],
         FxKind::Sat => &["hq"],
         FxKind::Vocoder => &["engine"],
@@ -2515,6 +2653,8 @@ pub fn latency_class(kind: FxKind, values: &[f32], sample_rate: f32) -> usize {
         FxKind::Rider => crate::rider::latency_samples(v("speed"), v("look"), sample_rate),
         // look-ahead delays the audio so the gain is already down when the "s" arrives
         FxKind::Limit => crate::dsp::limiter_v2::latency_samples(v("look").round(), sample_rate),
+        FxKind::GdMaster => crate::dsp::limiter_v2::latency_samples(v("look").round(), sample_rate),
+        FxKind::GdTune => crate::vocal::tune_latency(sample_rate),
         FxKind::Warp => crate::dsp::warp::LATENCY,
         FxKind::Patina => crate::dsp::patina::latency_samples(),
         FxKind::Master => crate::dsp::master::latency_samples(sample_rate),
@@ -2541,6 +2681,8 @@ pub fn latency(fx: &Fx, sample_rate: f32) -> usize {
         FxKind::Denoise => crate::denoise::latency(sample_rate),
         FxKind::Rider => crate::rider::latency_samples(fx.params.get("speed").copied().unwrap_or(0.0) as f32, look("look"), sample_rate),
         FxKind::Limit => crate::dsp::limiter_v2::latency_samples(fx.params.get("look").copied().unwrap_or(3.0) as f32, sample_rate),
+        FxKind::GdMaster => crate::dsp::limiter_v2::latency_samples(fx.params.get("look").copied().unwrap_or(3.0) as f32, sample_rate),
+        FxKind::GdTune => crate::vocal::tune_latency(sample_rate),
         FxKind::Warp => crate::dsp::warp::LATENCY,
         FxKind::Patina => crate::dsp::patina::latency_samples(),
         FxKind::Master => crate::dsp::master::latency_samples(sample_rate),
@@ -2637,7 +2779,7 @@ pub fn latency_write_quantum(kind: FxKind, id: &str) -> Option<f32> {
         return None;
     }
     match (kind, id) {
-        (FxKind::Limit, "look") | (FxKind::Deess, "look") => Some(1.0),
+        (FxKind::Limit, "look") | (FxKind::Deess, "look") | (FxKind::GdMaster, "look") => Some(1.0),
         _ => None,
     }
 }
@@ -2649,9 +2791,13 @@ pub fn load_preset(fx: &mut Fx, index: usize, _bpm: f64) -> bool {
     let list = presets(fx.kind);
     let Some(pr) = list.get(index) else { return false };
     let old = std::mem::replace(&mut fx.params, default_params(fx.kind));
-    if fx.kind == FxKind::Tune {
-        fx.params.extend(old.into_iter().filter(|(k, _)| matches!(k.as_str(), "key" | "scale" | "customScale")));
-    }
+    // a preset is a sound; the key/scale belong to the song
+    let keep: &[&str] = match fx.kind {
+        FxKind::Tune => &["key", "scale", "customScale"],
+        FxKind::GdTune => &["rootNote", "scale"],
+        _ => &[],
+    };
+    fx.params.extend(old.into_iter().filter(|(k, _)| keep.contains(&k.as_str())));
     for (k, v) in &pr.params {
         fx.params.insert((*k).to_owned(), *v);
     }
@@ -2834,7 +2980,7 @@ mod tests {
         assert!(!latency_automatable(FxKind::Rider, "look"), "the leveler's Look-ahead choice must stay manual");
         assert!(!latency_automatable(FxKind::Rider, "speed"), "the leveler's Speed must stay manual");
         for (kind, id) in
-            [(FxKind::Limit, "look"), (FxKind::Gate, "look"), (FxKind::Deess, "look"), (FxKind::Sat, "hq"), (FxKind::Vocoder, "engine")]
+            [(FxKind::Limit, "look"), (FxKind::Gate, "look"), (FxKind::Deess, "look"), (FxKind::Sat, "hq"), (FxKind::Vocoder, "engine"), (FxKind::GdMaster, "look")]
         {
             assert!(latency_automatable(kind, id), "{kind:?}.{id} has a bounded step and must be automatable");
         }
@@ -2860,6 +3006,54 @@ mod tests {
         assert_eq!(latency_class(FxKind::Limit, &param_block(&lim).values, sr), 216, "the automation class rounds to the whole ms");
         de.params.insert("look".to_string(), 5.4);
         assert_eq!(latency_class(FxKind::Deess, &param_block(&de).values, sr), 240, "the automation class rounds to the whole ms");
+    }
+
+    /// The GD kinds' signature: camelCase serde names, catalog entries with unique
+    /// parameter ids, Portuguese presets whose values all name real parameters in range.
+    #[test]
+    fn gd_kinds_have_a_complete_catalog_signature() {
+        let gd = [
+            (FxKind::GdGlue, "gdGlue", "GD Glue"),
+            (FxKind::GdVocal, "gdVocal", "GD Vocal"),
+            (FxKind::GdSpace, "gdSpace", "GD Space"),
+            (FxKind::GdMaster, "gdMaster", "GD Master"),
+            (FxKind::GdTune, "gdTune", "GD Tune"),
+        ];
+        for (kind, serde_name, name) in gd {
+            assert_eq!(serde_json::to_value(kind).unwrap(), serde_json::json!(serde_name));
+            assert_eq!(serde_json::from_value::<FxKind>(serde_json::json!(serde_name)).unwrap(), kind);
+            assert_eq!(type_name(kind), name);
+            assert!(BUILTIN.contains(&kind), "{name} missing from BUILTIN");
+            let defs = params(kind);
+            assert!(!defs.is_empty() && defs.len() <= crate::processor::MAX_PARAMS);
+            let mut ids: Vec<_> = defs.iter().map(|d| d.id).collect();
+            ids.sort();
+            ids.dedup();
+            assert_eq!(ids.len(), defs.len(), "{name} has duplicate parameter ids");
+            for d in defs {
+                assert!(d.min <= d.def && d.def <= d.max, "{name}.{} default out of range", d.id);
+            }
+            let list = presets(kind);
+            assert!(list.len() >= 3, "{name} needs Portuguese presets");
+            for pr in &list {
+                for (id, v) in &pr.params {
+                    let d = defs.iter().find(|d| d.id == *id).unwrap_or_else(|| panic!("{name} preset {} names unknown param {id}", pr.name));
+                    assert!((d.min..=d.max).contains(v), "{name} preset {} sets {id}={v} out of range", pr.name);
+                }
+            }
+            // a fresh instance loads its first preset and resolves to a param block
+            let fx = new_fx(1, kind, 120.0);
+            assert_eq!(fx.preset, Some(0));
+            let _ = param_block(&fx);
+        }
+        // GD Tune presets keep the song's key/scale, like Pitch Correct
+        let mut fx = new_fx(1, FxKind::GdTune, 120.0);
+        fx.params.insert("rootNote".into(), 9.0);
+        fx.params.insert("scale".into(), 1.0);
+        assert!(load_preset(&mut fx, 2, 120.0));
+        assert_eq!(fx.params["rootNote"], 9.0);
+        assert_eq!(fx.params["scale"], 1.0);
+        assert_eq!(fx.params["amount"], 100.0);
     }
 
     #[test]

@@ -1,4 +1,6 @@
-# Building Synkopa from source
+# Building GD Studio from source
+
+GD Studio — criado por Gojeon. Baseado no Synkopa, de Michał Skibiński (miskibin), sob AGPL-3.0.
 
 
 Prerequisites: Rust stable, Node 22 + pnpm, and on Linux the WebKitGTK, ALSA, JACK and D-Bus dev packages (`libwebkit2gtk-4.1-dev libasound2-dev libjack-jackd2-dev libdbus-1-dev`). JACK is loaded at run time, so the app still starts on a machine without it.

@@ -426,6 +426,22 @@ export async function starterCreate(id: StarterId, seed: number): Promise<boolea
 }
 /** `withoutPlugins`: the project's plugins stay unloaded, each slot offering Load anyway (a
  *  project that closed Synkopa while it was opening). */
+/** GD Studio: "Gravar voz no beat" — um beat pronto (trap), track Voz armada,
+ *  contagem e monitor ligados; apertar Gravar (R) e cantar por cima. */
+export async function vocalBeat(): Promise<boolean> {
+  if (!await starterCreate('trap', 7)) return false;
+  addTrack();
+  await new Promise(r => setTimeout(r, 50));
+  const i = S.project.tracks.length - 1;
+  if (i >= 0) {
+    setTrack(i, { name: 'Voz', arm: true }, 'Gravar voz no beat');
+  }
+  await setTransportFlag('countIn', true);
+  await setTransportFlag('monitor', true);
+  seek(0);
+  say('Beat pronto e track Voz armada. Aperte R, ouça a contagem e grave sua voz por cima do beat.');
+  return true;
+}
 export async function projectOpen(path?: string, draftId?: string, withoutPlugins = false) {
   if (path && samePath(path, S.path)) return;
   endWheelGestures();
@@ -1445,7 +1461,7 @@ export function stepPreset(fxId: Id, d: number) {
 
 // ---------- windows ----------
 /** Default window width per effect type (the window opens at it, narrower on a small screen). `null` = the generic 580 px on purpose. Exhaustive over `Fx['type']`, so a new effect has to decide this. */
-export const PLUG_W: Record<Fx['type'], number | null> = { eq: 780, comp: null, sat: 860, delay: 760, reverb: 700, limit: 760, fet: 700, deess: 680, tune: 800, denoise: 640, voice: 700, vocoder: 840, rider: null, half: 760, warp: 820, pump: 600, chorus: 700, phaser: 700, gate: 720, filter: 760, stereo: 660, multiband: 720, patina: 900, bloom: 1120, master: 860, analyzer: 900, chords: 900, plugin: 640, community: 640, patcher: 860 };
+export const PLUG_W: Record<Fx['type'], number | null> = { eq: 780, comp: null, sat: 860, delay: 760, reverb: 700, limit: 760, fet: 700, deess: 680, tune: 800, denoise: 640, voice: 700, vocoder: 840, rider: null, half: 760, warp: 820, pump: 600, chorus: 700, phaser: 700, gate: 720, filter: 760, stereo: 660, multiband: 720, patina: 900, bloom: 1120, master: 860, analyzer: 900, chords: 900, gdGlue: 700, gdVocal: 860, gdSpace: 760, gdMaster: 700, gdTune: 640, plugin: 640, community: 640, patcher: 860 };
 /** Open (or bring to front) an effect window. The newest/most recently focused window is always on top. */
 /** Playlist to the front: floating windows go behind it (they keep their place and state); docked panels stay. */
 /** F5 / a click on the Playlist: every floating window steps aside (effects, pattern windows, the sample, channel and pitch editors). */

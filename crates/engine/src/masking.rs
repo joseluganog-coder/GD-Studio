@@ -580,7 +580,7 @@ pub fn keyed_from(m: &crate::model::Insert, key: Id) -> bool {
         !f.bypass
             && f.key == Some(key)
             && match f.kind {
-                FxKind::Comp => true,
+                FxKind::Comp | FxKind::GdGlue => true,
                 FxKind::Eq => f.bands.as_ref().is_some_and(|bs| bs.iter().any(|b| b.on && b.dynamic.is_some())),
                 _ => false,
             }

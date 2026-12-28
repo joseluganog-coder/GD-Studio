@@ -440,7 +440,7 @@ describe('dialogs: a failed dialog says so, closes with Esc, and opens again wor
     await up.initUpdates();
     bomb.keys.add('d.welcome.body');
     up.offerWelcome(true); settle(); await ticks();
-    const dlg = screen.getByRole('alertdialog', { name: 'Welcome to Synkopa' });
+    const dlg = screen.getByRole('alertdialog', { name: 'Welcome to GD Studio' });
     fireEvent.click(dlg.querySelector('.acts .smallbtn:not(.primary)')!);
     settle();
     expect(screen.queryByRole('alertdialog')).toBeNull();
@@ -489,7 +489,7 @@ describe('the whole app', () => {
     ui.setU('openingProject', true); settle(); await ticks();
     const alert = document.querySelector('.apperr')!;
     expect(alert).not.toBeNull();
-    expect(alert.textContent).toContain('Synkopa’s window stopped because of an error');
+    expect(alert.textContent).toContain('GD Studio’s window stopped because of an error');
     expect(errs()).toContain('render bug: d.act.opening');
     ui.setU('openingProject', false); settle();
     await stillSaves();

@@ -265,7 +265,7 @@ pub(crate) fn opt_f64(a: &Value, k: &str) -> Option<f64> {
 
 pub fn parse_kind(s: &str) -> R<FxKind> {
     serde_json::from_value(json!(s)).map_err(|_| {
-        format!("unknown effect type `{s}` (eq, comp, gate, filter, sat, delay, half, warp, chorus, phaser, stereo, multiband, patina, bloom, vocoder, analyzer, chords, reverb, limit, master, fet, deess, tune, denoise, voice, rider, patcher)")
+        format!("unknown effect type `{s}` (gdGlue, gdVocal, gdSpace, gdMaster, gdTune, eq, comp, gate, filter, sat, delay, half, warp, chorus, phaser, stereo, multiband, patina, bloom, vocoder, analyzer, chords, reverb, limit, master, fet, deess, tune, denoise, voice, rider, patcher)")
     })
 }
 
@@ -285,6 +285,17 @@ pub fn add_fx(app: &dyn Host, insert_id: u64, kind: FxKind, preset: Option<usize
     {
         fx.params.insert("key".into(), f64::from(root) as _);
         fx.params.insert("scale".into(), f64::from(scale) as _);
+    }
+    // GD Tune starts in the song's key too (its scale choice: maior/menor/harmônica/cromática)
+    if let (FxKind::GdTune, Some((root, _, scale))) = (kind, wave_engine::project_key::current_key(&p)) {
+        fx.params.insert("rootNote".into(), f64::from(root) as _);
+        let gd_scale = match scale {
+            1 => 0.0,
+            2 => 1.0,
+            5 => 2.0,
+            _ => 3.0,
+        };
+        fx.params.insert("scale".into(), gd_scale);
     }
     if let Some(i) = preset {
         if !load_preset(&mut fx, i, p.bpm) {

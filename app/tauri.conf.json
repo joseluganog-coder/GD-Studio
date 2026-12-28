@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Synkopa",
+  "productName": "GD Studio",
   "version": "0.9.69",
-  "identifier": "studio.wave.app",
+  "identifier": "studio.gd.app",
   "build": {
     "devUrl": "http://localhost:1420",
     "frontendDist": "../ui/dist",
@@ -14,7 +14,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "Synkopa",
+        "title": "GD Studio",
         "width": 1440,
         "height": 900,
         "minWidth": 960,
@@ -22,7 +22,7 @@
         "resizable": true,
         "center": true,
         "dragDropEnabled": true,
-        "backgroundColor": "#0e1013",
+        "backgroundColor": "#101014",
         "decorations": false
       }
     ],
@@ -35,7 +35,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg0RUM3OTRGNjU4MTU4RUMKUldUc1dJRmxUM25zaElEa1crQXhYaUl2Q21mMUlwd05MWmNFYVFCSG1QanM5VXVzZzlycS9PQjYK",
       "endpoints": [
-        "https://github.com/miskibin/synkopa/releases/latest/download/latest.json"
+        "https://github.com/joseluganog-coder/GD-Studio/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"
@@ -73,6 +73,11 @@
           "libasound.so.2()(64bit)"
         ]
       }
-    }
+    },
+    "publisher": "Gojeon",
+    "copyright": "GD Studio — criado por Gojeon. Baseado no Synkopa, de Michał Skibiński (miskibin), sob AGPL-3.0.",
+    "category": "Music",
+    "shortDescription": "DAW gratuita com fluxo FL Studio, criada por Gojeon",
+    "longDescription": "GD Studio — criado por Gojeon. DAW gratuita e de código aberto com patterns, Channel Rack, Piano Roll, gravação de voz, mixer, VST3/CLAP e ASIO. Baseado no Synkopa, de Michał Skibiński (miskibin), sob AGPL-3.0."
   }
 }

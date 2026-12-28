@@ -69,6 +69,10 @@ function AboutDialog() {
           </dd>
           <Show when={info().date}>{d => <><dt>{t('a.about.released')}</dt><dd>{fmtDate(d())}</dd></>}</Show>
           <Show when={info().os}>{os => <><dt>{t('a.about.system')}</dt><dd>{os()}</dd></>}</Show>
+          <dt>Criador</dt>
+          <dd>GD Studio — criado por Gojeon</dd>
+          <dt>Base</dt>
+          <dd>Baseado no Synkopa, de Michał Skibiński (miskibin), sob AGPL-3.0</dd>
           <dt>{t('a.about.license')}</dt>
           <dd>{t('a.about.licenseText', { license: LICENSE_NAME })}</dd>
         </dl>

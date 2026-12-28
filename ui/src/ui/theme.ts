@@ -46,13 +46,13 @@ export interface Tokens {
 
 export const DARK: Tokens = {
   // three clear elevations: the grid well (bg2), panels (bg3–bg5), raised items (bg6–bg7), 1px lines between
-  bg0: '#101114', bg1: '#141619', bg2: '#17191d', bg3: '#1c1e23', bg4: '#1e2026', bg5: '#202329', bg6: '#292c33', bg7: '#30343c',
+  bg0: '#0b0b0f', bg1: '#101014', bg2: '#14141a', bg3: '#18181f', bg4: '#1c1c24', bg5: '#202029', bg6: '#282833', bg7: '#32323f',
   line: '#30343c', line2: '#3a3f48', line3: '#444a54',
   fg: '#dde1e8', fgHi: '#f4f6f9', fg2: '#c0c6cf', fg3: '#a8b0bb', fg4: '#9fa7b2', fg5: '#87909d', fg6: '#687282',
-  blue: '#4f8ef7', blueHi: '#8fb6ff', green: '#4ec08a', amber: '#e0a44a', pan: '#b18cf5', red: '#e05263', onBg: '#2c3a52',
+  blue: '#8657f5', blueHi: '#ac8bff', green: '#45d69a', amber: '#e0a44a', pan: '#b18cf5', red: '#ff5368', onBg: '#3a2d66',
   viz: '#0f1115', vizPanel: '#13161b', vizGrid: '#1a1e25', vizGrid2: '#242a33', vizAxis: '#303743', vizLabel: '#566070',
-  ink: '#f4f6f9', pre: '#a8b0bb', post: '#8fb6ff', playhead: '#eef1f5', onFill: '#0b1220',
-  grid: '#17191d', gridBar: '#30353e', gridBeat: '#21252b', laneAlt: '#1a1c21', rulerBg: '#1c1e23', rulerText: '#949da9', clipBody: '#12151a',
+  ink: '#f4f6f9', pre: '#a8b0bb', post: '#ac8bff', playhead: '#eef1f5', onFill: '#0b1220',
+  grid: '#14141a', gridBar: '#30353e', gridBeat: '#21252b', laneAlt: '#1a1c21', rulerBg: '#18181f', rulerText: '#949da9', clipBody: '#12151a',
   shade: 'rgba(0,0,0,.55)',
   keyW: '#9aa1ad', keyB: '#1d2128', keyWText: '#1a1e24', keyBText: '#e6e9ee', onBand: '#0b1220', tint: 1,
   clipBase: '#12151a', clipBodyPct: 18, clipHeadPct: 50, clipHeadSelPct: 75, clipHeadSelTo: '#ffffff',

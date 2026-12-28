@@ -38,6 +38,11 @@ export const FX_ALIASES: Record<BuiltinKind, readonly string[]> = {
   denoise: ['RX', 'iZotope RX', 'Voice De-noise', 'Dialogue Isolate', 'Clarity Vx', 'Goyo', 'NS1', 'X-Noise', 'Z-Noise', 'De-hum', 'Noise Reduction'],
   warp: ['Gross Beat', 'GrossBeat', 'Effectrix', 'Stutter Edit', 'Beat Repeat', 'BeatRepeat', 'dBlue Glitch', 'ShaperBox', 'Trance Gate', 'Tape Stop'],
   pump: ['Kickstart', 'Kickstart 2', 'VolumeShaper', 'LFOTool', 'Duck', 'Sidechain', 'Pump', 'Ducking'],
+  gdGlue: ['GD Glue', 'glue', 'cola', 'bus compressor', 'SSL glue', 'parallel compression'],
+  gdVocal: ['GD Vocal', 'vocal chain', 'cadeia vocal', 'voz', 'vocal strip'],
+  gdSpace: ['GD Space', 'reverb delay', 'espaco', 'espaço', 'vocal space'],
+  gdMaster: ['GD Master', 'limiter', 'master limiter', 'teto', 'loudness'],
+  gdTune: ['GD Tune', 'autotune', 'auto-tune', 'afinacao', 'afinação', 'pitch correction'],
   half: ['HalfTime', 'Cableguys HalfTime', 'Half Time', 'Time Stretch', 'Slowdown'],
 };
 

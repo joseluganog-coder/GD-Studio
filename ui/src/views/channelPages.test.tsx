@@ -153,14 +153,14 @@ describe('the sampler', () => {
     const win = document.querySelector('.smpwin')!;
     // the Sampler has pages of its own: Functions is one of its tabs, and its header has no gear
     expect(win.querySelector('.winhd [data-func-gear]')).toBeNull();
-    fireEvent.click(byText(win, '.smptabs [role=tab]', 'Functions')); settle();
+    fireEvent.click(byText(win, '.smptabs [role=tab]', 'Funções')); settle();
     expect(win.querySelector('.fnpage')).not.toBeNull();
-    fireEvent.click(byText(win, '.smptabs [role=tab]', 'Shape')); settle();
+    fireEvent.click(byText(win, '.smptabs [role=tab]', 'Forma')); settle();
     fireEvent.click(byText(win, '.shq', 'Pluck')); await sync();
     expect(sampler().sampler.filterType).toBe(1);
     expect(sampler().sampler.filterEnv?.on).toBe(true);
     expect(byText(win, '.shq', 'Pluck').getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(byText(win, '.shkinds [role=radio]', 'Thin')); await sync();
+    fireEvent.click(byText(win, '.shkinds [role=radio]', 'Fino')); await sync();
     expect(sampler().sampler.filterType).toBe(3);
     fireEvent.click(byText(win, '.shq', 'Vibrato')); await sync();
     expect(sampler().sampler.pitchLfo?.on).toBe(true);

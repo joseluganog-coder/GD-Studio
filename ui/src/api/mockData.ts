@@ -195,10 +195,33 @@ const PARAMS: Record<AnyBuiltinKind, ParamDef[]> = {
   half: [choice('speed', 'Speed', 1, ['1.5×', '2×', '4×']), choice('loop', 'Loop', 4, ['1/16', '1/8', '1/4', '1/2', '1 takt', '2 takty', '4 takty', '8 taktów']),
     p('smooth', 'Smooth', -100, 100, 10, '%'), p('lo', 'Band low', 20, 20000, 20, 'Hz', true), p('hi', 'Band high', 20, 20000, 20000, 'Hz', true),
     choice('solo', 'Band solo', 0, ['Off', 'On']), p('mix', 'Mix', 0, 100, 100, '%')],
+  gdGlue: [p('threshold', 'Limiar', -40, 0, -14, 'dB'), p('ratio', 'Razão', 1, 10, 2, ':1', true), p('attack', 'Ataque', 0.1, 100, 10, 'ms', true),
+    p('release', 'Release', 20, 1000, 180, 'ms', true), p('makeup', 'Ganho', -6, 18, 2, 'dB'), p('mix', 'Mix (paralela)', 0, 100, 100, '%'),
+    p('detectorHp', 'Filtro do detector', 20, 400, 80, 'Hz', true)],
+  gdVocal: [p('highPass', 'Corte de grave', 20, 300, 80, 'Hz', true), p('gate', 'Gate', -70, -20, -48, 'dB'),
+    p('gateRelease', 'Gate release', 20, 1000, 140, 'ms', true), p('eqLow', 'EQ grave', -12, 12, 0, 'dB'),
+    p('eqMid', 'EQ médio', -12, 12, 1.5, 'dB'), p('eqHigh', 'EQ agudo', -12, 12, 2, 'dB'),
+    p('deesser', 'De-esser', 0, 100, 35, '%'), p('compThreshold', 'Compressão', -40, 0, -18, 'dB'),
+    p('compRatio', 'Força da compressão', 1, 10, 3, ':1', true), p('compAttack', 'Ataque do compressor', 0.1, 100, 8, 'ms', true),
+    p('compRelease', 'Release do compressor', 20, 1000, 160, 'ms', true), p('saturation', 'Saturação', 0, 100, 15, '%'),
+    p('air', 'Ar (brilho)', 0, 100, 25, '%'), p('output', 'Saída', -12, 12, 0, 'dB')],
+  gdSpace: [p('reverbMix', 'Reverb', 0, 100, 22, '%'), p('reverbSize', 'Tamanho', 0, 100, 55, '%'),
+    p('reverbDecay', 'Decaimento', 0, 100, 50, '%'), p('delayMix', 'Delay', 0, 100, 16, '%'),
+    choice('delayDivision', 'Tempo do delay', 2, ['1/4', '1/8', '1/8 pontuado', '1/16', '1/2']),
+    p('delayFeedback', 'Repetições', 0, 85, 35, '%'), p('ducking', 'Ducking (voz na frente)', 0, 100, 40, '%'),
+    p('preDelay', 'Pré-delay', 0, 150, 25, 'ms'), p('tone', 'Tom', -100, 100, 0, '%'), p('width', 'Largura', 0, 200, 100, '%')],
+  gdMaster: [p('inputGain', 'Ganho de entrada', -12, 24, 3, 'dB'), p('ceiling', 'Teto', -6, 0, -1, 'dBTP'),
+    p('release', 'Release', 10, 1000, 80, 'ms', true), p('look', 'Lookahead', 1, 5, 3, 'ms'),
+    choice('auto', 'Release automático', 1, ['Desligado', 'Ligado']), p('link', 'Link estéreo', 0, 100, 100, '%'),
+    p('output', 'Saída', -12, 0, 0, 'dB')],
+  gdTune: [choice('rootNote', 'Tom', 0, ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']),
+    choice('scale', 'Escala', 0, ['Maior', 'Menor natural', 'Menor harmônica', 'Cromática']),
+    p('retuneSpeed', 'Velocidade', 0, 100, 45, '%'), p('amount', 'Quantidade', 0, 100, 90, '%')],
 };
 const NAMES: Record<AnyBuiltinKind, string> = { eq: 'Parametric EQ', comp: 'Compressor', sat: 'Saturator', delay: 'Delay', reverb: 'Reverb', limit: 'Limiter',
   fet: 'FET Compressor', deess: 'De-esser', tune: 'Pitch Correct', denoise: 'Denoiser', voice: 'Pitch & Formant', vocoder: 'Vocoder', rider: 'Vocal Leveler', half: 'Half-Speed', warp: 'Warp', pump: 'Pump', chorus: 'Chorus', phaser: 'Phaser', gate: 'Gate', filter: 'Filter',
-  stereo: 'Stereo', analyzer: 'Analyzer', multiband: 'Multiband', patina: 'Patina', bloom: 'Bloom', master: 'Master', chords: 'Chords' };
+  stereo: 'Stereo', analyzer: 'Analyzer', multiband: 'Multiband', patina: 'Patina', bloom: 'Bloom', master: 'Master', chords: 'Chords',
+  gdGlue: 'GD Glue', gdVocal: 'GD Vocal', gdSpace: 'GD Space', gdMaster: 'GD Master', gdTune: 'GD Tune' };
 
 type BandEdit = [number, boolean | null, number | null, number | null, number | null];
 function eqp(name: string, out: number, edits: BandEdit[]): Preset {
@@ -506,10 +529,26 @@ const PRESETS: Record<AnyBuiltinKind, Preset[]> = {
     ['Swell — od tyłu', 1, 3, 80, 20, 20000, 0, 100], ['FX — swoop', 1, 2, -70, 20, 20000, 0, 100],
     ['Tylko góra (sub zostaje)', 1, 4, 10, 150, 20000, 0, 100], ['Środek pasma — solo', 1, 2, 10, 300, 4000, 1, 100],
   ] as [string, ...number[]][]).map(([name, speed, loop, smooth, lo, hi, solo, mix]) => pr(name, { speed, loop, smooth, lo, hi, solo, mix })),
+  gdGlue: [pr('Cola leve', { threshold: -12, ratio: 2, attack: 15, release: 200, makeup: 1.5, mix: 100, detectorHp: 90 }),
+    pr('Cola forte', { threshold: -20, ratio: 4, attack: 5, release: 140, makeup: 4, mix: 100, detectorHp: 120 }),
+    pr('Paralela (New York)', { threshold: -26, ratio: 8, attack: 2, release: 120, makeup: 8, mix: 35, detectorHp: 100 }),
+    pr('Beat colado', { threshold: -16, ratio: 3, attack: 20, release: 160, makeup: 2.5, mix: 100, detectorHp: 110 })],
+  gdVocal: [pr('Voz limpa', { highPass: 75, gate: -50, deesser: 25, compThreshold: -16, saturation: 8, air: 18 }),
+    pr('Voz presente', { highPass: 90, gate: -46, deesser: 40, compThreshold: -20, saturation: 20, air: 35 }),
+    pr('Voz colada no beat', { highPass: 100, gate: -44, deesser: 45, compThreshold: -24, saturation: 30, air: 30 }),
+    pr('Voz de rádio', { highPass: 120, gate: -42, deesser: 50, compThreshold: -26, saturation: 45, air: 10 })],
+  gdSpace: [pr('Quarto pequeno', { reverbMix: 14, delayMix: 8, ducking: 35 }),
+    pr('Voz de trap', { reverbMix: 24, delayMix: 20, ducking: 55 }),
+    pr('Catedral', { reverbMix: 38, delayMix: 12, ducking: 45 }),
+    pr('Eco colado no beat', { reverbMix: 10, delayMix: 26, ducking: 65 })],
+  gdMaster: [pr('Seguro (-1 dB)', { inputGain: 2, ceiling: -1 }), pr('Alto pra streaming', { inputGain: 6, ceiling: -1 }),
+    pr('Só o teto', { inputGain: 0, ceiling: -0.3 }), pr('Alto sem esmagar', { inputGain: 4, ceiling: -1 })],
+  gdTune: [pr('Natural', { retuneSpeed: 25, amount: 70 }), pr('Colado', { retuneSpeed: 65, amount: 95 }),
+    pr('Efeito (T-Pain)', { retuneSpeed: 100, amount: 100 })],
 };
 
 /** catalog.rs `BUILTIN` (also the order of the "add effect" menu). */
-export const BUILTIN: AnyBuiltinKind[] = ['denoise', 'tune', 'voice', 'vocoder', 'gate', 'eq', 'filter', 'rider', 'deess', 'comp', 'fet', 'multiband', 'sat', 'delay', 'half', 'warp', 'pump', 'chorus', 'phaser', 'patina', 'bloom', 'stereo', 'reverb', 'limit', 'master', 'analyzer', 'chords'];
+export const BUILTIN: AnyBuiltinKind[] = ['gdGlue', 'gdVocal', 'gdSpace', 'gdMaster', 'gdTune', 'denoise', 'tune', 'voice', 'vocoder', 'gate', 'eq', 'filter', 'rider', 'deess', 'comp', 'fet', 'multiband', 'sat', 'delay', 'half', 'warp', 'pump', 'chorus', 'phaser', 'patina', 'bloom', 'stereo', 'reverb', 'limit', 'master', 'analyzer', 'chords'];
 
 export function mockCatalog(): Catalog {
   return {

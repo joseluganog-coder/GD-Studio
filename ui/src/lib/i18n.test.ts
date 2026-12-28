@@ -3,6 +3,7 @@ import { en } from '../i18n/en';
 import { de } from '../i18n/de';
 import { ru } from '../i18n/ru';
 import { es } from '../i18n/es';
+import { pt } from '../i18n/pt';
 import { pl } from '../i18n/pl';
 import { names as fxNames } from '../i18n/names-fx';
 import { names as synthNames, plNames } from '../i18n/names-synth';
@@ -18,7 +19,7 @@ vi.mock('../state/actions', () => ({ projectSave: vi.fn() }));
 afterEach(() => { setLang('en'); vi.unstubAllGlobals(); });
 
 describe('localization', () => {
-  it.each([de, ru, es, pl])('has matching dictionary keys', dictionary => {
+  it.each([de, ru, es, pl, pt])('has matching dictionary keys', dictionary => {
     expect(Object.keys(dictionary).sort()).toEqual(Object.keys(en).sort());
   });
   it.each([de, ru, es])('preserves interpolation tokens in every message', dictionary => {
@@ -58,7 +59,7 @@ describe('localization', () => {
   });
   it('defaults to English and interpolates values', () => {
     expect(lang()).toBe('en');
-    expect(t('startup.failed', { error: 'test' })).toBe('Synkopa: failed to start UI\ntest');
+    expect(t('startup.failed', { error: 'test' })).toBe('GD Studio: failed to start UI\ntest');
   });
   it('uses Russian count forms across units and teens', async () => {
     await loadLang('ru');
@@ -75,7 +76,7 @@ describe('localization', () => {
   it.each([deNames, ruNames, esNames])('covers every engine-owned display name', dictionary => {
     expect(Object.keys(dictionary).sort()).toEqual(Object.keys({ ...fxNames, ...synthNames, ...plNames }).sort());
   });
-  it.each(['en', 'pl', 'de', 'ru', 'es'] as const)('passes unknown names through in %s', async language => {
+  it.each(['en', 'pl', 'de', 'ru', 'es', 'pt'] as const)('passes unknown names through in %s', async language => {
     await loadLang(language);
     setLang(language);
     expect(tName('User preset')).toBe('User preset');

@@ -33,6 +33,7 @@ const DESC: Record<BuiltinKind, TranslationKey> = {
   filter: 'c.picker.desc.filter', fet: 'c.picker.desc.fet', sat: 'c.picker.desc.sat', delay: 'c.picker.desc.delay',
   half: 'c.picker.desc.half', warp: 'c.picker.desc.warp', pump: 'c.picker.desc.pump', chorus: 'c.picker.desc.chorus', phaser: 'c.picker.desc.phaser',
   stereo: 'c.picker.desc.stereo', multiband: 'c.picker.desc.multiband', patina: 'c.picker.desc.patina', bloom: 'c.picker.desc.bloom',
+  gdGlue: 'c.picker.desc.gdGlue', gdVocal: 'c.picker.desc.gdVocal', gdSpace: 'c.picker.desc.gdSpace', gdMaster: 'c.picker.desc.gdMaster', gdTune: 'c.picker.desc.gdTune',
   master: 'c.picker.desc.master', analyzer: 'c.picker.desc.analyzer', chords: 'c.picker.desc.chords', reverb: 'c.picker.desc.reverb', limit: 'c.picker.desc.limit',
 };
 
@@ -44,10 +45,12 @@ const KW: Record<BuiltinKind, TranslationKey> = {
   chorus: 'c.picker.kw.chorus', phaser: 'c.picker.kw.phaser',
   stereo: 'c.picker.kw.stereo', multiband: 'c.picker.kw.multiband', patina: 'c.picker.kw.patina', bloom: 'c.picker.kw.bloom', master: 'c.picker.kw.master', analyzer: 'c.picker.kw.analyzer', chords: 'c.picker.kw.chords',
   reverb: 'c.picker.kw.reverb', limit: 'c.picker.kw.limit',
+  gdGlue: 'c.picker.kw.gdGlue', gdVocal: 'c.picker.kw.gdVocal', gdSpace: 'c.picker.kw.gdSpace', gdMaster: 'c.picker.kw.gdMaster', gdTune: 'c.picker.kw.gdTune',
 };
 
 /** "All effects": each built-in once, in category columns (the FET compressor lives inside Compressor). */
 const GROUPS: { label: TranslationKey; types: BuiltinKind[] }[] = [
+  { label: 'c.picker.cat.gd', types: ['gdTune', 'gdVocal', 'gdSpace', 'gdGlue', 'gdMaster'] },
   { label: 'c.picker.cat.dyn', types: ['comp', 'gate', 'pump', 'multiband', 'limit', 'master'] },
   { label: 'c.picker.cat.tone', types: ['eq', 'filter', 'sat', 'patina'] },
   { label: 'c.picker.cat.space', types: ['reverb', 'delay', 'half', 'warp', 'bloom'] },

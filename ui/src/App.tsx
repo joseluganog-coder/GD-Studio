@@ -57,7 +57,7 @@ import { chanWin, closeChannelWindow, toggleChannelWindow } from './views/Channe
 import { channels } from './state/pattern';
 import { MusicDialog } from './views/MusicDialog';
 import { NewProjectDialog } from './views/NewProjectDialog';
-import { GuidePicker, GuideShell } from './views/Guide';
+import { GuidePicker, GuideShell, TutorialOverlay } from './views/Guide';
 import { WebDemoNotice } from './views/WebDemoNotice';
 import { G, guiding } from './state/guide';
 import { isMobile } from './state/mobile';
@@ -557,7 +557,7 @@ export function App() {
     }
     if (musicWin?.fxId != null && !findFx(musicWin.fxId)) setU('musicWin', null);
   });
-  effect(() => { be().setTitle((S.path ? baseName(S.path) : tl('a.tb.untitled')) + (S.dirty ? ' •' : '') + ' — Synkopa'); });
+  effect(() => { be().setTitle((S.path ? baseName(S.path) : tl('a.tb.untitled')) + (S.dirty ? ' •' : '') + ' — GD Studio'); });
 
   return (
     <>
@@ -565,6 +565,8 @@ export function App() {
       <Show when={G.open && !isMobile()}>
         <Show when={G.stage} fallback={<GuidePicker />}><GuideShell /></Show>
       </Show>
+      {/* o tutorial em português flutua sobre o guia e sobre o estúdio completo */}
+      <Show when={!isMobile()}><TutorialOverlay /></Show>
       <Show when={isMobile()}><MobileShell /><MobileWindows /></Show>
       <Show when={!guiding() && !isMobile()}>
       <Toolbar />

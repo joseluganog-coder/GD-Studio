@@ -1,45 +1,19 @@
-<p align="center"><img src="site/img/icon.png" width="96" alt="Synkopa logo"></p>
-<h1 align="center">Synkopa</h1>
+<p align="center"><img src="site/img/icon.png" width="96" alt="GD Studio logo"></p>
+<h1 align="center">GD Studio</h1>
 <p align="center">
-  <b>Make music. Skip the busywork.</b><br>
-  A free, open-source music studio with the FL Studio workflow, curated sounds<br>
-  and tools that take the tedious parts off your hands, so you finish tracks.
+  <b>GD Studio — criado por Gojeon.</b><br>
+  Uma DAW gratuita com o fluxo do FL Studio, feita para ser tão fácil<br>
+  que até uma porta faz música: beat, voz, mix e master num lugar só.
 </p>
-
 <p align="center">
-<a href="https://upstar.dev/t/audio/week/2026-11-30"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/miskibin/synkopa/award/audio-dark.svg"><img alt="Upstar: #3 Riser Of The Week in Audio, November 30 – December 6, 2026" src="https://upstar.dev/badge/miskibin/synkopa/award/audio.svg" width="250" height="55"></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/miskibin/synkopa/releases/latest"><img src="https://img.shields.io/badge/Download-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-E09600?style=for-the-badge" alt="Download for Windows, macOS and Linux"></a>
-  &nbsp;
-  <a href="https://www.youtube.com/watch?v=wtuHDyIQpYk"><img src="https://img.shields.io/badge/Watch%20the%20demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the demo on YouTube"></a>
-  &nbsp;
-  <a href="https://miskibin.github.io/synkopa/"><img src="https://img.shields.io/badge/Website-2B2D31?style=for-the-badge" alt="Website"></a>
-  &nbsp;
-  <a href="https://discord.gg/zHMjE3fCY"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Synkopa Discord"></a>
-</p>
-
-<p align="center">
-  <a href="https://miskibin.github.io/synkopa/docs/"><img src="https://img.shields.io/badge/docs-user%20guide" alt="User guide"></a>
-    <a href="https://github.com/miskibin/synkopa/releases/latest"><img src="https://img.shields.io/github/v/release/miskibin/synkopa?label=release" alt="Latest release"></a>
-  <a href="https://github.com/miskibin/synkopa/tree/stats"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmiskibin%2Fsynkopa%2Fstats%2Fhistory.json&amp;query=%24.release_asset_downloads&amp;label=release%20asset%20downloads&amp;color=blue" alt="Tracked release asset downloads"></a>
-</p>
-
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=wtuHDyIQpYk">
-    <img src="site/img/readme-hero.webp" width="100%" alt="Synkopa with the demo song open: patterns, the playlist with audio and automation clips, the mixer, and the Parametric EQ drawing the vocal's spectrum">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://synkopa.vps3.simafri.cloud"><b>Try Synkopa in your browser (Early Preview)</b></a><br>
-  Not all features work in the browser yet. For the full experience, download the desktop app.
+  Baseado no <a href="https://github.com/miskibin/synkopa">Synkopa</a>, de
+  Michał Skibiński (miskibin), sob AGPL-3.0 — tudo que o Synkopa tem,
+  o GD Studio mantém, com a identidade, o português e os diferenciais GD por cima.
 </p>
 
 ## Install
 
-Get the package for your system from the [latest release](https://github.com/miskibin/synkopa/releases/latest):
+Os instaladores do GD Studio serão publicados nas releases deste repositório. Enquanto isso, compile do código-fonte (ver [BUILDING.md](BUILDING.md)):
 
 | Platform | Package | Audio | Third-party plugins |
 | --- | --- | --- | --- |
@@ -48,11 +22,11 @@ Get the package for your system from the [latest release](https://github.com/mis
 | **macOS** | `.dmg` (Apple Silicon, macOS 13.4+) | Core Audio | VST3 & CLAP instruments & effects |
 
 > [!NOTE]
-> **First launch.** The macOS build is not notarized yet: open it once, then allow it in System Settings → Privacy & Security → **Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/Synkopa.app`. The AppImage needs `chmod +x`. If Windows SmartScreen appears, choose **More info → Run anyway**.
+> **First launch.** The macOS build is not notarized yet: open it once, then allow it in System Settings → Privacy & Security → **Open Anyway**, or run `xattr -dr com.apple.quarantine "/Applications/GD Studio.app"`. The AppImage needs `chmod +x`. If Windows SmartScreen appears, choose **More info → Run anyway**.
 
 A finished song ships with the app (**File → Open demo project**), so you can press Space before you write a note. The [user guide](https://miskibin.github.io/synkopa/docs/) covers setup, recording and sharing projects.
 
-## Why Synkopa
+## Por que o GD Studio
 
 Not another general-purpose DAW: one built to shorten the way from an idea to a finished track.
 
@@ -170,9 +144,23 @@ cargo install tauri-cli --version "^2"
 cd app && cargo tauri dev
 ```
 
-Prerequisites, ASIO, the repository layout and tests are in [BUILDING.md](BUILDING.md). Pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md) and [`docs/architecture.md`](docs/architecture.md). Found a bug or miss something from FL? [Open an issue](https://github.com/miskibin/synkopa/issues) or join the [Discord](https://discord.gg/zHMjE3fCY).
+Prerequisites, ASIO, the repository layout and tests are in [BUILDING.md](BUILDING.md). Pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md) and [`docs/architecture.md`](docs/architecture.md). Found a bug or miss something from FL? [Open an issue](https://github.com/joseluganog-coder/GD-Studio/issues).
+
+## License
+
+GD Studio is free and open-source software under the **GNU AGPL-3.0**
+(see [LICENSE](LICENSE)). It is a fork of
+[Synkopa](https://github.com/miskibin/synkopa) by Michał Skibiński
+(miskibin) and contributors; their copyright and licence notices are
+preserved. Music you make with GD Studio is yours.
 
 ## Credits
+
+**GD Studio — criado por Gojeon** (product, identity, direction,
+Portuguese experience and GD differentiators).
+
+Based on **Synkopa**, created by Michał Skibiński (miskibin) with its
+contributors, under AGPL-3.0.
 
 Special thanks to [@rebizu](https://github.com/rebizu) for architectural reviews, engine/mock parity tests, the Piano Roll tool refactor and ongoing plugin UX work. Thanks to everyone contributing code, reviews and bug reports: see the [contributors](https://github.com/miskibin/synkopa/graphs/contributors).
 
@@ -180,7 +168,7 @@ Hosting sponsored by [Simafri](https://www.simafri.com/en/managed-vps/) (managed
 
 The VPS hosts [Synkopa’s public browser demo](https://synkopa.vps3.simafri.cloud).
 
-Third-party components and sample credits are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). FL Studio is a trademark of Image-Line; Synkopa is not affiliated with it.
+Third-party components and sample credits are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). FL Studio is a trademark of Image-Line; GD Studio is not affiliated with it.
 
 
 

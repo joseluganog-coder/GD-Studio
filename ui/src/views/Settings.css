@@ -73,7 +73,7 @@
   content: '';
   width: 16px;
   height: 11px;
-  border-radius: 1px;
+  border-radius: 0;
 }
 [data-flag="de"]::before { background: linear-gradient(#181818 33.33%, #d00 33.33% 66.67%, #fc0 66.67%); }
 [data-flag="ru"]::before { background: linear-gradient(white 33.33%, #1644a2 33.33% 66.67%, #cf2534 66.67%); }
@@ -90,7 +90,7 @@
 .plugin-folders .smallbtn { flex: none; }
 .plugin-folders > button { margin-top: 8px; }
 
-.plugin-search { display: flex; align-items: center; gap: 8px; flex: 1 1 170px; min-width: 0; height: 32px; padding: 0 10px; color: var(--fg3); background: var(--bg1); border: 1px solid var(--line2); border-radius: 6px; }
+.plugin-search { display: flex; align-items: center; gap: 8px; flex: 1 1 170px; min-width: 0; height: 32px; padding: 0 10px; color: var(--fg3); background: var(--bg1); border: 1px solid var(--line2); border-radius: 0; }
 .plugin-search:focus-within { border-color: var(--blue); }
 .plugin-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--fg); font: 13px var(--sans); }
 .setdlg .plugin-scan-actions { margin-bottom: 4px; gap: 8px; }
@@ -113,7 +113,7 @@
 .setkeys .sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .setkeyname { font: 13px var(--sans); color: var(--fg); display: flex; align-items: baseline; gap: 8px; }
 .setkeyname small { font: 11px var(--sans); color: var(--blue); }
-.setkeybtn { height: 28px; min-width: 150px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line2); background: var(--bg1); color: var(--fg-hi); font: 12px var(--mono); cursor: pointer; text-align: center; }
+.setkeybtn { height: 28px; min-width: 150px; padding: 0 12px; border-radius: 0; border: 1px solid var(--line2); background: var(--bg1); color: var(--fg-hi); font: 12px var(--mono); cursor: pointer; text-align: center; }
 .setkeybtn:hover { border-color: var(--line3); }
 .setkeybtn.none { color: var(--fg4); font-family: var(--sans); }
 .setkeybtn.listen { border-color: var(--blue); color: var(--blue-hi); box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 30%, transparent); font-family: var(--sans); }
@@ -125,3 +125,5 @@
 .paletteItem { position: relative; min-width: 0; }
 .paletteItem .themecard { width: 100%; }
 .paletteItem .xbtn { position: absolute; right: 7px; top: 7px; background: var(--bg4); }
+
+[data-flag="pt"]::before { content: '🇧🇷' / ''; }

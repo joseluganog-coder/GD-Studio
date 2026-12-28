@@ -1,5 +1,6 @@
 {
   "latencyParams": [
+    "gdMaster.look",
     "vocoder.engine",
     "gate.look",
     "rider.speed",
@@ -13,6 +14,11 @@
     "rider.look"
   ],
   "order": [
+    "gdGlue",
+    "gdVocal",
+    "gdSpace",
+    "gdMaster",
+    "gdTune",
     "denoise",
     "tune",
     "voice",
@@ -2328,6 +2334,255 @@
           "schp": 20.0,
           "sclp": 20000.0,
           "thr": -18.0
+        }
+      }
+    ],
+    "gdGlue": [
+      {
+        "name": "Cola leve",
+        "params": {
+          "attack": 15.0,
+          "detectorHp": 90.0,
+          "makeup": 1.5,
+          "mix": 100.0,
+          "ratio": 2.0,
+          "release": 200.0,
+          "threshold": -12.0
+        }
+      },
+      {
+        "name": "Cola forte",
+        "params": {
+          "attack": 5.0,
+          "detectorHp": 120.0,
+          "makeup": 4.0,
+          "mix": 100.0,
+          "ratio": 4.0,
+          "release": 140.0,
+          "threshold": -20.0
+        }
+      },
+      {
+        "name": "Paralela (New York)",
+        "params": {
+          "attack": 2.0,
+          "detectorHp": 100.0,
+          "makeup": 8.0,
+          "mix": 35.0,
+          "ratio": 8.0,
+          "release": 120.0,
+          "threshold": -26.0
+        }
+      },
+      {
+        "name": "Beat colado",
+        "params": {
+          "attack": 20.0,
+          "detectorHp": 110.0,
+          "makeup": 2.5,
+          "mix": 100.0,
+          "ratio": 3.0,
+          "release": 160.0,
+          "threshold": -16.0
+        }
+      }
+    ],
+    "gdMaster": [
+      {
+        "name": "Seguro (-1 dB)",
+        "params": {
+          "auto": 1.0,
+          "ceiling": -1.0,
+          "inputGain": 2.0,
+          "look": 3.0,
+          "release": 80.0
+        }
+      },
+      {
+        "name": "Alto pra streaming",
+        "params": {
+          "auto": 1.0,
+          "ceiling": -1.0,
+          "inputGain": 6.0,
+          "look": 3.0,
+          "release": 60.0
+        }
+      },
+      {
+        "name": "Só o teto",
+        "params": {
+          "auto": 1.0,
+          "ceiling": -0.3,
+          "inputGain": 0.0,
+          "look": 2.0,
+          "release": 100.0
+        }
+      },
+      {
+        "name": "Alto sem esmagar",
+        "params": {
+          "auto": 1.0,
+          "ceiling": -1.0,
+          "inputGain": 4.0,
+          "look": 5.0,
+          "release": 180.0
+        }
+      }
+    ],
+    "gdSpace": [
+      {
+        "name": "Quarto pequeno",
+        "params": {
+          "delayDivision": 1.0,
+          "delayFeedback": 22.0,
+          "delayMix": 8.0,
+          "ducking": 35.0,
+          "preDelay": 15.0,
+          "reverbDecay": 30.0,
+          "reverbMix": 14.0,
+          "reverbSize": 30.0
+        }
+      },
+      {
+        "name": "Voz de trap",
+        "params": {
+          "delayDivision": 2.0,
+          "delayFeedback": 42.0,
+          "delayMix": 20.0,
+          "ducking": 55.0,
+          "preDelay": 30.0,
+          "reverbDecay": 55.0,
+          "reverbMix": 24.0,
+          "reverbSize": 60.0
+        }
+      },
+      {
+        "name": "Catedral",
+        "params": {
+          "delayDivision": 0.0,
+          "delayFeedback": 30.0,
+          "delayMix": 12.0,
+          "ducking": 45.0,
+          "preDelay": 60.0,
+          "reverbDecay": 85.0,
+          "reverbMix": 38.0,
+          "reverbSize": 92.0,
+          "width": 130.0
+        }
+      },
+      {
+        "name": "Eco colado no beat",
+        "params": {
+          "delayDivision": 3.0,
+          "delayFeedback": 48.0,
+          "delayMix": 26.0,
+          "ducking": 65.0,
+          "preDelay": 10.0,
+          "reverbDecay": 35.0,
+          "reverbMix": 10.0,
+          "reverbSize": 40.0,
+          "tone": -20.0
+        }
+      }
+    ],
+    "gdTune": [
+      {
+        "name": "Natural",
+        "params": {
+          "amount": 70.0,
+          "retuneSpeed": 25.0
+        }
+      },
+      {
+        "name": "Colado",
+        "params": {
+          "amount": 95.0,
+          "retuneSpeed": 65.0
+        }
+      },
+      {
+        "name": "Efeito (T-Pain)",
+        "params": {
+          "amount": 100.0,
+          "retuneSpeed": 100.0
+        }
+      }
+    ],
+    "gdVocal": [
+      {
+        "name": "Voz limpa",
+        "params": {
+          "air": 18.0,
+          "compAttack": 10.0,
+          "compRatio": 2.5,
+          "compRelease": 180.0,
+          "compThreshold": -16.0,
+          "deesser": 25.0,
+          "eqHigh": 1.5,
+          "eqLow": -1.0,
+          "eqMid": 1.0,
+          "gate": -50.0,
+          "gateRelease": 160.0,
+          "highPass": 75.0,
+          "output": 0.0,
+          "saturation": 8.0
+        }
+      },
+      {
+        "name": "Voz presente",
+        "params": {
+          "air": 35.0,
+          "compAttack": 6.0,
+          "compRatio": 4.0,
+          "compRelease": 150.0,
+          "compThreshold": -20.0,
+          "deesser": 40.0,
+          "eqHigh": 3.0,
+          "eqLow": -2.0,
+          "eqMid": 2.5,
+          "gate": -46.0,
+          "gateRelease": 140.0,
+          "highPass": 90.0,
+          "output": 1.0,
+          "saturation": 20.0
+        }
+      },
+      {
+        "name": "Voz colada no beat",
+        "params": {
+          "air": 30.0,
+          "compAttack": 3.0,
+          "compRatio": 6.0,
+          "compRelease": 120.0,
+          "compThreshold": -24.0,
+          "deesser": 45.0,
+          "eqHigh": 2.5,
+          "eqLow": -3.0,
+          "eqMid": 3.0,
+          "gate": -44.0,
+          "gateRelease": 110.0,
+          "highPass": 100.0,
+          "output": 2.0,
+          "saturation": 30.0
+        }
+      },
+      {
+        "name": "Voz de rádio",
+        "params": {
+          "air": 10.0,
+          "compAttack": 2.0,
+          "compRatio": 8.0,
+          "compRelease": 100.0,
+          "compThreshold": -26.0,
+          "deesser": 50.0,
+          "eqHigh": 1.0,
+          "eqLow": -4.0,
+          "eqMid": 4.0,
+          "gate": -42.0,
+          "gateRelease": 90.0,
+          "highPass": 120.0,
+          "output": 2.0,
+          "saturation": 45.0
         }
       }
     ],
@@ -5669,6 +5924,440 @@
             "On"
           ],
           "unit": ""
+        }
+      ]
+    },
+    "gdGlue": {
+      "name": "GD Glue",
+      "params": [
+        {
+          "def": -14.0,
+          "id": "threshold",
+          "label": "Limiar",
+          "log": false,
+          "max": 0.0,
+          "min": -40.0,
+          "unit": "dB"
+        },
+        {
+          "def": 2.0,
+          "id": "ratio",
+          "label": "Razão",
+          "log": true,
+          "max": 10.0,
+          "min": 1.0,
+          "unit": ":1"
+        },
+        {
+          "def": 10.0,
+          "id": "attack",
+          "label": "Ataque",
+          "log": true,
+          "max": 100.0,
+          "min": 0.1,
+          "unit": "ms"
+        },
+        {
+          "def": 180.0,
+          "id": "release",
+          "label": "Release",
+          "log": true,
+          "max": 1000.0,
+          "min": 20.0,
+          "unit": "ms"
+        },
+        {
+          "def": 2.0,
+          "id": "makeup",
+          "label": "Ganho",
+          "log": false,
+          "max": 18.0,
+          "min": -6.0,
+          "unit": "dB"
+        },
+        {
+          "def": 100.0,
+          "id": "mix",
+          "label": "Mix (paralela)",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 80.0,
+          "id": "detectorHp",
+          "label": "Filtro do detector",
+          "log": true,
+          "max": 400.0,
+          "min": 20.0,
+          "unit": "Hz"
+        }
+      ]
+    },
+    "gdMaster": {
+      "name": "GD Master",
+      "params": [
+        {
+          "def": 3.0,
+          "id": "inputGain",
+          "label": "Ganho de entrada",
+          "log": false,
+          "max": 24.0,
+          "min": -12.0,
+          "unit": "dB"
+        },
+        {
+          "def": -1.0,
+          "id": "ceiling",
+          "label": "Teto",
+          "log": false,
+          "max": 0.0,
+          "min": -6.0,
+          "unit": "dBTP"
+        },
+        {
+          "def": 80.0,
+          "id": "release",
+          "label": "Release",
+          "log": true,
+          "max": 1000.0,
+          "min": 10.0,
+          "unit": "ms"
+        },
+        {
+          "def": 3.0,
+          "id": "look",
+          "label": "Lookahead",
+          "log": false,
+          "max": 5.0,
+          "min": 1.0,
+          "unit": "ms"
+        },
+        {
+          "def": 1.0,
+          "id": "auto",
+          "label": "Release automático",
+          "log": false,
+          "max": 1.0,
+          "min": 0.0,
+          "options": [
+            "Desligado",
+            "Ligado"
+          ],
+          "unit": ""
+        },
+        {
+          "def": 100.0,
+          "id": "link",
+          "label": "Link estéreo",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 0.0,
+          "id": "output",
+          "label": "Saída",
+          "log": false,
+          "max": 0.0,
+          "min": -12.0,
+          "unit": "dB"
+        }
+      ]
+    },
+    "gdSpace": {
+      "name": "GD Space",
+      "params": [
+        {
+          "def": 22.0,
+          "id": "reverbMix",
+          "label": "Reverb",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 55.0,
+          "id": "reverbSize",
+          "label": "Tamanho",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 50.0,
+          "id": "reverbDecay",
+          "label": "Decaimento",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 16.0,
+          "id": "delayMix",
+          "label": "Delay",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 2.0,
+          "id": "delayDivision",
+          "label": "Tempo do delay",
+          "log": false,
+          "max": 4.0,
+          "min": 0.0,
+          "options": [
+            "1/4",
+            "1/8",
+            "1/8 pontuado",
+            "1/16",
+            "1/2"
+          ],
+          "unit": ""
+        },
+        {
+          "def": 35.0,
+          "id": "delayFeedback",
+          "label": "Repetições",
+          "log": false,
+          "max": 85.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 40.0,
+          "id": "ducking",
+          "label": "Ducking (voz na frente)",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 25.0,
+          "id": "preDelay",
+          "label": "Pré-delay",
+          "log": false,
+          "max": 150.0,
+          "min": 0.0,
+          "unit": "ms"
+        },
+        {
+          "def": 0.0,
+          "id": "tone",
+          "label": "Tom",
+          "log": false,
+          "max": 100.0,
+          "min": -100.0,
+          "unit": "%"
+        },
+        {
+          "def": 100.0,
+          "id": "width",
+          "label": "Largura",
+          "log": false,
+          "max": 200.0,
+          "min": 0.0,
+          "unit": "%"
+        }
+      ]
+    },
+    "gdTune": {
+      "name": "GD Tune",
+      "params": [
+        {
+          "def": 0.0,
+          "id": "rootNote",
+          "label": "Tom",
+          "log": false,
+          "max": 11.0,
+          "min": 0.0,
+          "options": [
+            "C",
+            "C#",
+            "D",
+            "D#",
+            "E",
+            "F",
+            "F#",
+            "G",
+            "G#",
+            "A",
+            "A#",
+            "B"
+          ],
+          "unit": ""
+        },
+        {
+          "def": 0.0,
+          "id": "scale",
+          "label": "Escala",
+          "log": false,
+          "max": 3.0,
+          "min": 0.0,
+          "options": [
+            "Maior",
+            "Menor natural",
+            "Menor harmônica",
+            "Cromática"
+          ],
+          "unit": ""
+        },
+        {
+          "def": 45.0,
+          "id": "retuneSpeed",
+          "label": "Velocidade",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 90.0,
+          "id": "amount",
+          "label": "Quantidade",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        }
+      ]
+    },
+    "gdVocal": {
+      "name": "GD Vocal",
+      "params": [
+        {
+          "def": 80.0,
+          "id": "highPass",
+          "label": "Corte de grave",
+          "log": true,
+          "max": 300.0,
+          "min": 20.0,
+          "unit": "Hz"
+        },
+        {
+          "def": -48.0,
+          "id": "gate",
+          "label": "Gate",
+          "log": false,
+          "max": -20.0,
+          "min": -70.0,
+          "unit": "dB"
+        },
+        {
+          "def": 140.0,
+          "id": "gateRelease",
+          "label": "Gate release",
+          "log": true,
+          "max": 1000.0,
+          "min": 20.0,
+          "unit": "ms"
+        },
+        {
+          "def": 0.0,
+          "id": "eqLow",
+          "label": "EQ grave",
+          "log": false,
+          "max": 12.0,
+          "min": -12.0,
+          "unit": "dB"
+        },
+        {
+          "def": 1.5,
+          "id": "eqMid",
+          "label": "EQ médio",
+          "log": false,
+          "max": 12.0,
+          "min": -12.0,
+          "unit": "dB"
+        },
+        {
+          "def": 2.0,
+          "id": "eqHigh",
+          "label": "EQ agudo",
+          "log": false,
+          "max": 12.0,
+          "min": -12.0,
+          "unit": "dB"
+        },
+        {
+          "def": 35.0,
+          "id": "deesser",
+          "label": "De-esser",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": -18.0,
+          "id": "compThreshold",
+          "label": "Compressão",
+          "log": false,
+          "max": 0.0,
+          "min": -40.0,
+          "unit": "dB"
+        },
+        {
+          "def": 3.0,
+          "id": "compRatio",
+          "label": "Força da compressão",
+          "log": true,
+          "max": 10.0,
+          "min": 1.0,
+          "unit": ":1"
+        },
+        {
+          "def": 8.0,
+          "id": "compAttack",
+          "label": "Ataque do compressor",
+          "log": true,
+          "max": 100.0,
+          "min": 0.1,
+          "unit": "ms"
+        },
+        {
+          "def": 160.0,
+          "id": "compRelease",
+          "label": "Release do compressor",
+          "log": true,
+          "max": 1000.0,
+          "min": 20.0,
+          "unit": "ms"
+        },
+        {
+          "def": 15.0,
+          "id": "saturation",
+          "label": "Saturação",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 25.0,
+          "id": "air",
+          "label": "Ar (brilho)",
+          "log": false,
+          "max": 100.0,
+          "min": 0.0,
+          "unit": "%"
+        },
+        {
+          "def": 0.0,
+          "id": "output",
+          "label": "Saída",
+          "log": false,
+          "max": 12.0,
+          "min": -12.0,
+          "unit": "dB"
         }
       ]
     },

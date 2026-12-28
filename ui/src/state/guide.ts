@@ -99,6 +99,13 @@ const patOf = (p: Project, id: Id | undefined): Pattern | undefined => p.pattern
 export function openGuide() {
   setG({ ...fresh(), open: true });
 }
+/** Back into the guide's own project after leaving for the full studio (the tutorial's
+ *  "continue where I stopped"): the stage, patterns and tasks are still there. */
+export function reopenGuide(): boolean {
+  if (!G.pat || !ours()) return false;
+  setG('open', true);
+  return true;
+}
 /** To the full studio, keeping whatever project is open. */
 export function closeGuide() {
   startToken++;

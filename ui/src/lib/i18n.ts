@@ -4,8 +4,8 @@ import { pl } from '../i18n/pl';
 import { names as fxNames } from '../i18n/names-fx';
 import { names as synthNames, plNames } from '../i18n/names-synth';
 
-export type Lang = 'en' | 'pl' | 'de' | 'ru' | 'es';
-const LANGS: Record<Lang, true> = { en: true, pl: true, de: true, ru: true, es: true };
+export type Lang = 'en' | 'pl' | 'de' | 'ru' | 'es' | 'pt';
+const LANGS: Record<Lang, true> = { en: true, pl: true, de: true, ru: true, es: true, pt: true };
 type Dict = Record<keyof typeof en, string>;
 
 const dictionaries: Partial<Record<Lang, Dict>> = { en, pl };
@@ -25,7 +25,9 @@ export function loadLang(value: Lang): Promise<void> {
       ? Promise.all([import('../i18n/de'), import('../i18n/names-de')]).then(([d, n]) => { dictionaries.de = d.de; names.de = n.names; })
       : value === 'ru'
         ? Promise.all([import('../i18n/ru'), import('../i18n/names-ru')]).then(([d, n]) => { dictionaries.ru = d.ru; names.ru = n.names; })
-        : Promise.all([import('../i18n/es'), import('../i18n/names-es')]).then(([d, n]) => { dictionaries.es = d.es; names.es = n.names; });
+        : value === 'pt'
+          ? Promise.all([import('../i18n/pt'), import('../i18n/names-pt')]).then(([d, n]) => { dictionaries.pt = d.pt; names.pt = n.names; })
+          : Promise.all([import('../i18n/es'), import('../i18n/names-es')]).then(([d, n]) => { dictionaries.es = d.es; names.es = n.names; });
     p = load.then(
       () => { pending.delete(value); setDictEpoch(v => v + 1); },
       err => { pending.delete(value); console.warn('[wave] failed to load locale', value, err); },
@@ -39,7 +41,7 @@ export function parseLang(value: unknown): Lang {
   return typeof value === 'string' && Object.hasOwn(LANGS, value) ? value as Lang : 'en';
 }
 
-export const dateLocale = () => lang() === 'en' ? 'en-GB' : lang();
+export const dateLocale = () => lang() === 'en' ? 'en-GB' : lang() === 'pt' ? 'pt-BR' : lang();
 const pluralRules: Partial<Record<Lang, Intl.PluralRules>> = {};
 export const pluralForm = (n: number) => {
   const l = lang();

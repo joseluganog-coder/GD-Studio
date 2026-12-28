@@ -480,6 +480,18 @@ pub enum FxKind {
     Chords,
     /// Hybrid ZDF-SVF channel vocoder and LPC vocal-tract engine (`dsp::vocoder`).
     Vocoder,
+    /// GD Studio native effects (created by Gojeon), built on the processors above
+    /// (`dsp::gd`). Serialized camelCase, unlike the older lowercase kinds.
+    #[serde(rename = "gdGlue", alias = "gd-glue")]
+    GdGlue,
+    #[serde(rename = "gdVocal", alias = "gd-vocal")]
+    GdVocal,
+    #[serde(rename = "gdSpace", alias = "gd-space")]
+    GdSpace,
+    #[serde(rename = "gdMaster", alias = "gd-master")]
+    GdMaster,
+    #[serde(rename = "gdTune", alias = "gd-tune")]
+    GdTune,
     /// A hosted plugin (VST3 or LV2, see [`PluginRef::format`]). Written as `"plugin"`;
     /// projects from before LV2 support say `"vst3"`, which still loads.
     #[serde(alias = "vst3")]
@@ -598,7 +610,7 @@ impl FxKind {
     /// own band-pass: a band ducks while the key is loud *there*), Pump's trigger, and the
     /// Vocoder's carrier or modulator sidechain.
     pub fn takes_key(self) -> bool {
-        matches!(self, FxKind::Comp | FxKind::Gate | FxKind::Filter | FxKind::Eq | FxKind::Pump | FxKind::Vocoder)
+        matches!(self, FxKind::Comp | FxKind::Gate | FxKind::Filter | FxKind::Eq | FxKind::Pump | FxKind::Vocoder | FxKind::GdGlue)
     }
 }
 
