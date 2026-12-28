@@ -68535,7 +68535,7 @@
     },
     {
       "base": "main",
-      "error": "cable 991 starts at To Synkopa: a cable leaves From Synkopa or a module",
+      "error": "cable 991 starts at To GD Studio: a cable leaves From GD Studio or a module",
       "name": "putFx refuses a Patcher whose graph is broken",
       "ops": [
         {
@@ -75854,7 +75854,7 @@
     },
     {
       "base": "patcher",
-      "error": "cables 973 and 980 both connect From Synkopa to module 971",
+      "error": "cables 973 and 980 both connect From GD Studio to module 971",
       "name": "editPatch refuses a second cable on one route",
       "ops": [
         {
@@ -75882,8 +75882,8 @@
     },
     {
       "base": "patcher",
-      "error": "cable 980 starts at To Synkopa: a cable leaves From Synkopa or a module",
-      "name": "editPatch refuses a cable out of To Synkopa",
+      "error": "cable 980 starts at To GD Studio: a cable leaves From GD Studio or a module",
+      "name": "editPatch refuses a cable out of To GD Studio",
       "ops": [
         {
           "changes": [
@@ -75910,8 +75910,8 @@
     },
     {
       "base": "patcher",
-      "error": "cable 980 ends at From Synkopa: a cable reaches To Synkopa or a module",
-      "name": "editPatch refuses a cable into From Synkopa",
+      "error": "cable 980 ends at From GD Studio: a cable reaches To GD Studio or a module",
+      "name": "editPatch refuses a cable into From GD Studio",
       "ops": [
         {
           "changes": [
