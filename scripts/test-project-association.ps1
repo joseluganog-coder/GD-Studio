@@ -40,6 +40,11 @@ try {
     Run-Installer $installer.FullName "/S /D=$installDir"
     & (Join-Path $PSScriptRoot 'check-windows-startup-imports.ps1') -Executable $exe -CrtDirectory $installDir
     if ((Get-Item -LiteralPath $extension).GetValue('') -ne 'GDStudio.Project') { throw 'Missing .wave association' }
+    foreach ($ext in '.gd', '.synkopa') {
+        if ((Get-Item -LiteralPath "HKCU:\Software\Classes\$ext").GetValue('') -ne 'GDStudio.Project') {
+            throw "Missing $ext association"
+        }
+    }
     $icon = Join-Path $installDir 'wave-project.ico'
     if (!(Test-Path -LiteralPath $icon) -or (Get-Item -LiteralPath "$progId\DefaultIcon").GetValue('') -ne "`"$icon`",0") {
         throw 'Missing project icon registration'

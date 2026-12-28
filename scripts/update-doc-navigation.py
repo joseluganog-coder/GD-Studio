@@ -38,6 +38,10 @@ GROUPS = {
     ],
 }
 NAV_PATTERN = re.compile(r'<nav aria-label="Guides">.*?</nav>', flags=re.S)
+# GD Studio: site/ is still the Synkopa base project's site and SITE_URL
+# still points at it. Do not run this for GD Studio until site/ is
+# rebranded (Gojeon's decision) — it would rewrite the base project's
+# guide pages as if they were the GD Studio guide.
 SITE_URL = "https://miskibin.github.io/synkopa/"
 
 

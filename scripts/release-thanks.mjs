@@ -10,7 +10,9 @@
 
 import { fileURLToPath } from 'node:url';
 
-export const MAINTAINERS = new Set(['miskibin']);
+// GD Studio maintainer (Gojeon) plus the Synkopa base author, whose upstream
+// commits can arrive through merges and are credited in the About screen.
+export const MAINTAINERS = new Set(['joseluganog-coder', 'miskibin']);
 
 const loginLink = login => `[${login}](https://github.com/${login})`;
 

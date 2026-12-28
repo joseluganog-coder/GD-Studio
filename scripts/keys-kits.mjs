@@ -24,6 +24,10 @@ const KBC = { repo: 'sfzinstruments/karoryfer-bigcat.cello', commit: '6fd75fbfc1
 const GROWLY = { repo: 'sfzinstruments/karoryfer.growlybass', commit: '4f483268fc66b5a6d5781d421c0d11b8d08d3fc6', author: 'Karoryfer Lecolds', ...CC0 };
 /** Recordings mirrored as assets of a Synkopa pre-release (their original host needs a login):
  *  downloaded from `releases/download/<tag>/<file>`, never from a commit. */
+// GD Studio: like the AI models (stems/structure/cleanup), these recordings
+// still download from the Synkopa base project's releases; mirroring them
+// into GD Studio releases (same bytes/SHA-256) is Gojeon's decision/upload.
+// Until then the URL stays, or the celesta kit download breaks.
 const CELESTA = { repo: 'miskibin/synkopa', release: 'samples-celesta-v1', author: 'stamperadam', ...CC0 };
 const SAL = { repo: 'sfzinstruments/SalamanderGrandPiano', commit: '3382bf9496bba2486f5ab0de55a264d1dfc38404', author: 'Alexander Holm', ...CCBY3 };
 

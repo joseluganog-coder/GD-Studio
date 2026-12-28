@@ -7,6 +7,10 @@ import re
 from urllib.parse import quote
 import xml.etree.ElementTree as ET
 
+# GD Studio: site/ is still the Synkopa base project's site and BASE still
+# points at it. Do not run this for GD Studio until site/ is rebranded and
+# BASE is the GD Studio site (Gojeon's decision) — otherwise the sitemap
+# would publish the base project's URLs under the GD repository.
 BASE = "https://miskibin.github.io/synkopa/"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 

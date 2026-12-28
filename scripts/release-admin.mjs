@@ -37,7 +37,7 @@ import {
   withWindowsInstaller,
 } from './release-tools.mjs';
 
-const STATS_README = `# Synkopa release statistics
+const STATS_README = `# GD Studio release statistics
 
 Written once a day by \`.github/workflows/release-stats.yml\` on \`main\` from GitHub's public
 counters (nothing is collected from the app). Counts are cumulative; a day's change is the
@@ -59,7 +59,7 @@ check (its counter restarts when a release re-uploads it); \`signature\` \`.sig\
 A manual download is not a unique installation, and an update download is not a finished update.
 `;
 
-const REPO =process.env.GITHUB_REPOSITORY || 'miskibin/synkopa';
+const REPO =process.env.GITHUB_REPOSITORY || 'joseluganog-coder/GD-Studio';
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
 async function api(path, init = {}) {
