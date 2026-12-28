@@ -32,14 +32,14 @@ function Get-WaveProcess {
 }
 
 $extension = 'HKCU:\Software\Classes\.wave'
-$progId = 'HKCU:\Software\Classes\WAVE.Project'
+$progId = 'HKCU:\Software\Classes\GDStudio.Project'
 $originalProgId = 'WAVE.AssociationTest.Previous'
 New-Item -Path $extension -Force | Out-Null
 Set-Item -LiteralPath $extension -Value $originalProgId
 try {
     Run-Installer $installer.FullName "/S /D=$installDir"
     & (Join-Path $PSScriptRoot 'check-windows-startup-imports.ps1') -Executable $exe -CrtDirectory $installDir
-    if ((Get-Item -LiteralPath $extension).GetValue('') -ne 'WAVE.Project') { throw 'Missing .wave association' }
+    if ((Get-Item -LiteralPath $extension).GetValue('') -ne 'GDStudio.Project') { throw 'Missing .wave association' }
     $icon = Join-Path $installDir 'wave-project.ico'
     if (!(Test-Path -LiteralPath $icon) -or (Get-Item -LiteralPath "$progId\DefaultIcon").GetValue('') -ne "`"$icon`",0") {
         throw 'Missing project icon registration'
@@ -73,7 +73,7 @@ try {
     Stop-Process -Id $pidBefore
     Wait-Process -Id $pidBefore -Timeout 15 -ErrorAction SilentlyContinue
     Run-Installer $installer.FullName "/S /UPDATE /D=$installDir"
-    if ((Get-Item -LiteralPath $extension).GetValue('WAVE.Project_backup') -ne $originalProgId) {
+    if ((Get-Item -LiteralPath $extension).GetValue('GDStudio.Project_backup') -ne $originalProgId) {
         throw 'Updating lost the previous file association'
     }
     Run-Installer (Join-Path $installDir 'uninstall.exe') "/S _?=$installDir"
