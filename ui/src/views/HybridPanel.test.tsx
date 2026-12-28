@@ -148,7 +148,7 @@ describe('Hybrid window', () => {
       settle();
       const link = $<HTMLAnchorElement>('.hyb-hint a');
       expect(link.textContent).toBe('download Synkopa');
-      expect(link.href).toBe('https://github.com/miskibin/synkopa/releases/latest');
+      expect(link.href).toBe('https://github.com/joseluganog-coder/GD-Studio/releases/latest');
     } finally { keysStatus.mockRestore(); }
   });
 
