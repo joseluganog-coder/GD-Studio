@@ -1,4 +1,7 @@
-# Real-world timings: Synkopa vs FL Studio
+# Real-world timings: GD Studio vs FL Studio
+
+The dated runs recorded below were measured on the Synkopa base project and stay
+attributed to it; new runs of `bench.py`/`table.py` measure GD Studio.
 
 `bench.py` drives the real apps on a Windows desktop and times what a musician waits for. Both
 apps go through the same code: input goes in through `SendInput`, results are read off the
