@@ -1,9 +1,9 @@
 {
   "name": "synkopa",
-  "description": "Make and edit music in Synkopa, the open-source DAW: tools to read the project, write patterns and notes, mix, and render, plus a skill that teaches the workflow",
-  "author": { "name": "miskibin", "url": "https://github.com/miskibin" },
-  "homepage": "https://miskibin.github.io/synkopa/",
-  "repository": "https://github.com/miskibin/synkopa",
+  "description": "Make and edit music in GD Studio (created by Gojeon, based on Synkopa), the open-source DAW: tools to read the project, write patterns and notes, mix, and render, plus a skill that teaches the workflow",
+  "author": { "name": "Gojeon", "url": "https://github.com/joseluganog-coder/GD-Studio" },
+  "homepage": "https://github.com/joseluganog-coder/GD-Studio",
+  "repository": "https://github.com/joseluganog-coder/GD-Studio",
   "license": "AGPL-3.0-only",
   "keywords": ["daw", "music", "audio", "midi", "beat"]
 }
