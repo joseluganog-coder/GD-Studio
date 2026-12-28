@@ -56,7 +56,7 @@ pub fn build(f: &Facts) -> Option<String> {
                 }
             }
         }
-        None => s.push_str("- Crash: not recorded (Synkopa did not exit cleanly)\n"),
+        None => s.push_str("- Crash: not recorded (GD Studio did not exit cleanly)\n"),
     }
     if let Some(p) = f.opening {
         // either separator: a report reads the same whichever system wrote the path

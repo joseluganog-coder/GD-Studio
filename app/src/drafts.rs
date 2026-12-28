@@ -35,7 +35,15 @@ impl Drafts {
         if id.is_empty() || !id.bytes().all(|b| b.is_ascii_digit() || b == b'-') {
             return Err("invalid draft id".into());
         }
-        Ok(self.dir.join(id).with_extension("synkopa"))
+        // `.gd` is what GD Studio writes now; a draft left as `.synkopa`/`.wave`
+        // by an older build is still the same draft, found and replaced in place.
+        for ext in ["gd", "synkopa", "wave"] {
+            let candidate = self.dir.join(id).with_extension(ext);
+            if candidate.is_file() {
+                return Ok(candidate);
+            }
+        }
+        Ok(self.dir.join(id).with_extension("gd"))
     }
 
     pub fn list(&self) -> std::io::Result<Vec<Draft>> {
@@ -54,7 +62,7 @@ impl Drafts {
         let mut rows = Vec::new();
         for entry in entries {
             let path = entry?.path();
-            if path.extension().and_then(|s| s.to_str()) != Some("synkopa") {
+            if !matches!(path.extension().and_then(|s| s.to_str()), Some("gd" | "synkopa" | "wave")) {
                 continue;
             }
             let Some(id) = path.file_stem().and_then(|s| s.to_str()).filter(|id| self.path(id).is_ok()) else { continue };
@@ -64,6 +72,7 @@ impl Drafts {
             rows.push(Draft { id: id.into(), saved_ms, details });
         }
         rows.sort_by(|a, b| b.saved_ms.cmp(&a.saved_ms).then_with(|| b.id.cmp(&a.id)));
+        rows.dedup_by(|a, b| a.id == b.id);
         Ok(rows)
     }
 
@@ -141,9 +150,11 @@ impl Drafts {
 
     fn remove(&self, id: &str) -> Result<(), String> {
         let path = self.path(id)?;
-        match fs::remove_file(&path) {
-            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.to_string()),
-            _ => {}
+        for ext in ["gd", "synkopa", "wave"] {
+            match fs::remove_file(path.with_extension(ext)) {
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.to_string()),
+                _ => {}
+            }
         }
         let _ = fs::remove_file(path.with_extension("json"));
         Ok(())

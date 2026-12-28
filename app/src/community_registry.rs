@@ -400,7 +400,7 @@ impl CommunityRegistry {
                 out.push((
                     *id,
                     format!(
-                        "{}: {marker}stopped because {}. Synkopa plays the slot dry (unprocessed) until you reload it.",
+                        "{}: {marker}stopped because {}. GD Studio plays the slot dry (unprocessed) until you reload it.",
                         slot.label,
                         code.describe()
                     ),

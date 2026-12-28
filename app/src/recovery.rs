@@ -2,7 +2,7 @@
 //!
 //! The autosave never writes over the project's own file, so the last save the user made stays
 //! as it was (FL Studio, Ableton Live and Logic keep their autosaves apart too). Instead, every
-//! tick with unsaved changes writes this session's snapshot to `<data>/WAVE/Recovery/<session>.synkopa`,
+//! tick with unsaved changes writes this session's snapshot to `<data>/WAVE/Recovery/<session>.gd`,
 //! with `<session>.json` naming the project file the changes belong to (none for a project that
 //! was never saved). The snapshot is removed when nothing is unsaved any more (Save), the project
 //! is replaced (New/Open), or Synkopa exits normally; a snapshot that is still there at the next
@@ -78,7 +78,7 @@ impl Recovery {
         static SEQ: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
         let seq = SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let id = format!("{}-{}-{seq}", std::process::id(), now_ms(SystemTime::now()));
-        let file = dir.join(format!("{id}.synkopa"));
+        let file = dir.join(format!("{id}.gd"));
         let me = Self { dir, file, lock: Mutex::new(None) };
         me.reopen();
         me
@@ -150,7 +150,7 @@ impl Recovery {
         let mut out = vec![];
         for e in rd.flatten() {
             let p = e.path();
-            if !matches!(p.extension().and_then(|x| x.to_str()), Some("synkopa" | "wave")) || p == self.file {
+            if !matches!(p.extension().and_then(|x| x.to_str()), Some("gd" | "synkopa" | "wave")) || p == self.file {
                 continue;
             }
             let Some(id) = p.file_stem().and_then(|s| s.to_str()).filter(|s| valid_id(s)).map(str::to_owned) else {
@@ -163,6 +163,7 @@ impl Recovery {
             out.push(Orphan { id, saved_ms, project: read_meta(&p) });
         }
         out.sort_by_key(|o| std::cmp::Reverse(o.saved_ms));
+        out.dedup_by(|a, b| a.id == b.id);
         out
     }
 
@@ -178,8 +179,8 @@ impl Recovery {
         if !valid_id(id) || !self.owner_gone(id) {
             return Err(format!("no recovered project `{id}`"));
         }
-        // `.wave`: a copy left by a version from before the rename
-        ["synkopa", "wave"]
+        // `.synkopa`/`.wave`: a copy left by a version from before the rename
+        ["gd", "synkopa", "wave"]
             .iter()
             .map(|ext| self.dir.join(format!("{id}.{ext}")))
             .find(|p| p.is_file())
@@ -276,7 +277,7 @@ mod tests {
         let dir = tmp("legacy");
         let a = Recovery::start(dir.clone());
         assert!(a.write(&edited()).unwrap());
-        assert_eq!(a.file.extension().and_then(|x| x.to_str()), Some("synkopa"));
+        assert_eq!(a.file.extension().and_then(|x| x.to_str()), Some("gd"));
         // that version wrote `<session>.wave`
         let legacy = a.file.with_extension("wave");
         std::fs::rename(&a.file, &legacy).unwrap();

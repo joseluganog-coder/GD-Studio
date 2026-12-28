@@ -123,7 +123,7 @@ fn open(spec: &OpenSpec, state: Option<&[u8]>) -> Result<Loaded, String> {
             let (p, h) = wave_lv2::instantiate(&spec.cid, state, sr, max_block).map_err(named)?;
             Ok(Loaded { audio: Audio::Effect(p), control: Box::new(Lv2(h)) })
         }
-        (f, inst) => Err(named(format!("Synkopa does not host `{f}` {}", if inst { "instruments" } else { "plugins" }))),
+        (f, inst) => Err(named(format!("GD Studio does not host `{f}` {}", if inst { "instruments" } else { "plugins" }))),
     }
 }
 

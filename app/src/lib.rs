@@ -1639,7 +1639,7 @@ async fn project_open(
         None => handle
             .dialog()
             .file()
-            .add_filter("Synkopa project", &["synkopa", "wave", "zip"])
+            .add_filter("GD Studio project", &["gd", "synkopa", "wave", "zip"])
             .blocking_pick_file()
             .and_then(|p| p.into_path().ok()),
     };
@@ -1717,9 +1717,9 @@ async fn project_save(app: St<'_>, handle: AppHandle, save_as: Option<bool>, ver
         (Some(p), false) => Some(p),
         (cur, _) => {
             // start from the project's own name and folder, not a fixed "Song"
-            let mut dialog = handle.dialog().file().add_filter("Synkopa project", &["synkopa", "wave"]);
+            let mut dialog = handle.dialog().file().add_filter("GD Studio project", &["gd", "synkopa", "wave"]);
             let name = cur.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned());
-            dialog = dialog.set_file_name(name.unwrap_or_else(|| "Song.synkopa".into()));
+            dialog = dialog.set_file_name(name.unwrap_or_else(|| "Song.gd".into()));
             if let Some(dir) = cur.as_ref().and_then(|p| p.parent()).filter(|d| d.is_dir()) {
                 dialog = dialog.set_directory(dir);
             }
@@ -1728,7 +1728,7 @@ async fn project_save(app: St<'_>, handle: AppHandle, save_as: Option<bool>, ver
     };
     let Some(mut path) = path else { return Ok(json!({ "cancelled": true })) };
     if path.extension().is_none() {
-        path.set_extension("synkopa");
+        path.set_extension("gd");
     }
     let e = app.engine.clone();
     let p2 = path.clone();
@@ -2790,7 +2790,7 @@ pub fn run_community_viz_qualify(out_path: Option<&str>) -> std::process::ExitCo
         .manage(qstate)
         .setup(move |tapp| {
             let _win = tauri::WebviewWindowBuilder::new(tapp.handle(), "qualify-viz", tauri::WebviewUrl::App(PathBuf::from(&url_str)))
-                .title("Synkopa Community Viz Qualification")
+                .title("GD Studio Community Viz Qualification")
                 .inner_size(640.0, 480.0)
                 .visible(true)
                 .build()?;
@@ -2837,7 +2837,7 @@ pub fn run(project_arg: Option<&str>) {
     } else {
         builder
     };
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     let builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
         if let Some(window) = app.get_webview_window("main") {
             let _ = window.unminimize();
@@ -3093,14 +3093,36 @@ pub fn run(project_arg: Option<&str>) {
             open_source_code
         ])
         .build(tauri_context())
-        .expect("error while building Synkopa");
+        .expect("error while building GD Studio");
     boot.mark("tauri built, entering the event loop");
-    tapp.run(|h, ev| {
-        if let tauri::RunEvent::Exit = ev {
+    tapp.run(|h, ev| match ev {
+        tauri::RunEvent::Exit => {
             if let Some(app) = h.try_state::<Arc<App>>() {
                 shutdown(h, &app);
             }
         }
+        // Finder delivers a double-clicked project to the running app as file URLs,
+        // not as a command-line argument (that is the Windows/Linux route above).
+        #[cfg(target_os = "macos")]
+        tauri::RunEvent::Opened { urls } => {
+            let mut opened = false;
+            for url in &urls {
+                if let Ok(path) = url.to_file_path() {
+                    if let Some(path) = path.to_str().and_then(|p| project_launch::project_path(p, None)) {
+                        h.state::<ProjectOpenRequests>().0.lock().push(path);
+                        opened = true;
+                    }
+                }
+            }
+            if opened {
+                if let Some(window) = h.get_webview_window("main") {
+                    let _ = window.unminimize();
+                    let _ = window.set_focus();
+                }
+                let _ = h.emit("project-open-requested", ());
+            }
+        }
+        _ => {}
     });
 }
 
@@ -3380,7 +3402,7 @@ fn start_app(tapp: &mut tauri::App, boot: Arc<boot::Boot>, reopen_last: bool) {
         }
     });
     if let Some(w) = tapp.get_webview_window("main") {
-        let _ = w.set_title("Synkopa");
+        let _ = w.set_title("GD Studio");
     }
     app.boot.mark("tauri setup done");
     // the last project and the CLI session come in off the critical path: the UI's first

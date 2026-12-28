@@ -367,7 +367,7 @@ pub fn export(app: &dyn Host, a: &Value) -> R<Value> {
         .path
         .as_deref()
         .and_then(|s| Path::new(s).file_stem().map(|x| x.to_string_lossy().into_owned()))
-        .unwrap_or_else(|| "Synkopa".into());
+        .unwrap_or_else(|| "GD Studio".into());
     let bytes = musicxml::write_parts(&parts, Some(&title), Some(p.bpm));
     if let Some(d) = out.parent().filter(|d| !d.as_os_str().is_empty()) {
         std::fs::create_dir_all(d).map_err(|e| format!("{}: {e}", d.display()))?;

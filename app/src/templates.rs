@@ -31,8 +31,8 @@ impl Templates {
         Self { dir }
     }
 
-    /// The template's file: its name made a safe stem with `.synkopa` appended whole, so
-    /// `Kick.v2` stays `Kick.v2.synkopa` (`with_extension` would strip the user's own dot),
+    /// The template's file: its name made a safe stem with `.gd` appended whole, so
+    /// `Kick.v2` stays `Kick.v2.gd` (`with_extension` would strip the user's own dot),
     /// a duplicate name (any casing) replaces the existing file, and `My Track/` cannot
     /// escape the folder.
     fn path_for(&self, name: &str) -> Result<PathBuf, String> {
@@ -45,13 +45,44 @@ impl Templates {
             // safe_file_stem makes every unusable character an underscore: nothing left is a name
             return Err("template name is empty".into());
         }
-        Ok(self.existing(&stem).unwrap_or_else(|| self.dir.join(format!("{stem}.synkopa"))))
+        Ok(self.existing(&stem).unwrap_or_else(|| self.dir.join(format!("{stem}.gd"))))
     }
 
     /// The file of an existing template named `stem` (any casing), if there is one. The
     /// match keeps its existing filename, so a second save never splits into two files.
     fn existing(&self, stem: &str) -> Option<PathBuf> {
-        self.list().ok()?.into_iter().find(|t| same_name(&t.name, stem)).map(|t| self.dir.join(format!("{}.synkopa", t.name)))
+        self.files().ok()?.into_iter().find(|(name, _)| same_name(name, stem)).map(|(_, path)| path)
+    }
+
+    /// Every template file as (name, path), one per name: `.gd` is what GD Studio
+    /// writes now; `.synkopa`/`.wave` templates from before the rename still list
+    /// and open, and a same-name save keeps replacing that file instead of
+    /// splitting the template in two.
+    fn files(&self) -> std::io::Result<Vec<(String, PathBuf)>> {
+        let entries = match fs::read_dir(&self.dir) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(vec![]),
+            result => result?,
+        };
+        let rank = |path: &std::path::Path| match path.extension().and_then(|s| s.to_str()).map(str::to_ascii_lowercase).as_deref() {
+            Some("gd") => 0,
+            Some("synkopa") => 1,
+            Some("wave") => 2,
+            _ => 3,
+        };
+        let mut rows: Vec<(String, PathBuf)> = Vec::new();
+        for entry in entries {
+            let path = entry?.path();
+            if rank(&path) == 3 {
+                continue;
+            }
+            let Some(name) = path.file_stem().and_then(|s| s.to_str()) else { continue };
+            match rows.iter_mut().find(|(n, _)| same_name(n, name)) {
+                Some(row) if rank(&path) < rank(&row.1) => *row = (name.into(), path),
+                Some(_) => {}
+                None => rows.push((name.into(), path)),
+            }
+        }
+        Ok(rows)
     }
 
     /// The template's metadata, read from the saved project file — the one source that
@@ -66,21 +97,12 @@ impl Templates {
     }
 
     pub fn list(&self) -> std::io::Result<Vec<Template>> {
-        let entries = match fs::read_dir(&self.dir) {
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(vec![]),
-            result => result?,
-        };
         let mut rows = Vec::new();
-        for entry in entries {
-            let path = entry?.path();
-            if path.extension().and_then(|s| s.to_str()) != Some("synkopa") {
-                continue;
-            }
-            let Some(name) = path.file_stem().and_then(|s| s.to_str()) else { continue };
+        for (name, path) in self.files()? {
             let Ok(time) = path.metadata().and_then(|m| m.modified()) else { continue };
             let saved_ms = time.duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
             let (bpm, tracks) = Self::details(&path);
-            rows.push(Template { name: name.into(), saved_ms, bpm, tracks });
+            rows.push(Template { name, saved_ms, bpm, tracks });
         }
         rows.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()).then_with(|| a.name.cmp(&b.name)));
         Ok(rows)
@@ -145,7 +167,7 @@ mod tests {
 
     #[test]
     fn dotted_template_names_stay_distinct() {
-        // `with_extension` would turn Kick.v2 into Kick.synkopa and fold the two together
+        // `with_extension` would turn Kick.v2 into Kick.gd and fold the two together
         let dir = tempfile::tempdir().unwrap();
         let t = Templates::new(dir.path().into());
         t.save(&engine_with(96.0), "Kick.v2").unwrap();
@@ -163,6 +185,26 @@ mod tests {
         let rows = t.list().unwrap();
         assert_eq!(rows.len(), 2);
         assert_eq!(rows.iter().find(|r| r.name == "Kick.v2").unwrap().bpm, Some(150.0));
+    }
+
+    #[test]
+    fn a_template_from_before_the_rename_still_lists_opens_and_is_replaced() {
+        let dir = tempfile::tempdir().unwrap();
+        let t = Templates::new(dir.path().into());
+        // written by the Synkopa-era build as `<name>.synkopa`
+        engine_with(96.0).save_copy(&dir.path().join("Old Beat.synkopa")).unwrap();
+        let rows = t.list().unwrap();
+        assert_eq!(rows.iter().map(|r| r.name.as_str()).collect::<Vec<_>>(), ["Old Beat"]);
+        let e = engine_with(88.0);
+        t.open(&e, "old beat", e.revision()).unwrap();
+        assert_eq!(e.project().bpm, 96.0);
+        // a same-name save replaces that file; a new template is written as `.gd`
+        t.save(&engine_with(140.0), "Old Beat").unwrap();
+        t.save(&engine_with(120.0), "New Beat").unwrap();
+        assert_eq!(t.list().unwrap().len(), 2);
+        assert!(dir.path().join("Old Beat.synkopa").is_file());
+        assert!(!dir.path().join("Old Beat.gd").exists());
+        assert!(dir.path().join("New Beat.gd").is_file());
     }
 
     #[test]

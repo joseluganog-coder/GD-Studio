@@ -17,6 +17,10 @@ use wave_engine::model::{FxKind, Project};
 
 use crate::community_registry::{CommunityDescriptor, CommunityRegistry};
 
+/// GD Studio: still the upstream Synkopa index. Nothing is fetched while
+/// `catalog.pub` is the pilot key (see [`store_disabled_reason`]); before
+/// replacing that key with a GD Studio key, point this at a GD-published
+/// index too, or the store would fetch the original project's catalog.
 pub const COMMUNITY_INDEX_URL: &str = "https://miskibin.github.io/synkopa/community/v1/index.json";
 pub const COMMUNITY_CATALOG_PUBKEY: &str = include_str!("../resources/community/catalog.pub");
 const CACHE_FILE: &str = "community-index-cache.json";
@@ -37,7 +41,7 @@ pub fn store_disabled_reason(pubkey: &str) -> Option<String> {
 }
 
 /// The sentence the Plugin Store shows while the online store is off.
-pub const STORE_OFF: &str = "The online Community Store is not open yet: its signing key is still being set up, so this build does not download store packages. Community effects you install locally (synkopa community install-local) keep working.";
+pub const STORE_OFF: &str = "The online Community Store is not open yet: its signing key is still being set up, so this build does not download store packages. Community effects you install locally (gd-studio community install-local) keep working.";
 
 /// The revocations of the verified, cached store index (no network): what the registry
 /// enforces from the moment it opens. Empty when there is no cache or it does not verify.

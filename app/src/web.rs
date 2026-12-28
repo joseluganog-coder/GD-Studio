@@ -192,7 +192,7 @@ impl Session {
         if total > MAX_SESSION_BYTES {
             self.uploaded.fetch_sub(bytes.len() as u64, Ordering::SeqCst);
             return Err(format!(
-                "the browser demo keeps at most {} MB of your files: download Synkopa for bigger projects",
+                "the browser demo keeps at most {} MB of your files: download GD Studio for bigger projects",
                 MAX_SESSION_BYTES >> 20
             ));
         }
@@ -681,7 +681,7 @@ fn dispatch(ss: &Session, cmd: &str, a: &Value) -> R<Reply> {
             let _h = heavy(ss)?;
             match crate::harmonize_actions::control(host, cmd, a, None) {
                 Some(r) => return to_json(r?),
-                None => return Err(format!("{cmd} is not available in the browser demo: download Synkopa for it")),
+                None => return Err(format!("{cmd} is not available in the browser demo: download GD Studio for it")),
             }
         }
         "melody_channels" => actions::melody_channels(e, u(a, "clipId")?)?,
@@ -725,7 +725,7 @@ fn dispatch(ss: &Session, cmd: &str, a: &Value) -> R<Reply> {
             "inputChannel": null, "recOffsetMs": 0, "running": true, "actualRate": SR, "actualBuffer": BLOCK,
             "latencyMs": 100, "inputChannels": 0, "error": null, "asioCompiled": false, "unavailableOutput": null,
             "inputUnderruns": 0, "inputOverruns": 0, "inputDriftPpm": 0, "restarts": 0, "inputError": null,
-            "note": "Sound streams from the Synkopa engine on the server. The browser demo has no microphone input."
+            "note": "Sound streams from the GD Studio engine on the server. The browser demo has no microphone input."
         }),
         // the sample library: the server's shared copy of the downloadable kits, read only
         "library_list" => json!({ "kits": crate::library::kits(), "folders": [] }),
@@ -739,7 +739,7 @@ fn dispatch(ss: &Session, cmd: &str, a: &Value) -> R<Reply> {
             Value::Null
         }
         "library_files" => {
-            return to_json(crate::library::kit_files(s(a, "kit").ok_or("only the Synkopa library is available in the browser demo")?)?)
+            return to_json(crate::library::kit_files(s(a, "kit").ok_or("only the GD Studio library is available in the browser demo")?)?)
         }
         "preview_file" => return to_json(e.preview_file(Path::new(&ss.readable(s(a, "path").unwrap_or(""))?)).map_err(es)?),
         "import_audio" => {
@@ -779,7 +779,7 @@ fn dispatch(ss: &Session, cmd: &str, a: &Value) -> R<Reply> {
         }
         c => {
             eprintln!("synkopa-web: refused `{c}`");
-            return Err(format!("{c} is not available in the browser demo: download Synkopa for it"));
+            return Err(format!("{c} is not available in the browser demo: download GD Studio for it"));
         }
     }))
 }
@@ -810,7 +810,7 @@ fn readable_in(roots: &[PathBuf], path: &Path) -> R<PathBuf> {
     if roots.iter().any(|r| p.starts_with(r)) {
         Ok(p)
     } else {
-        Err("only your own files and the Synkopa library can be opened in the browser demo".into())
+        Err("only your own files and the GD Studio library can be opened in the browser demo".into())
     }
 }
 
@@ -827,7 +827,7 @@ fn sanitize(name: &str) -> String {
 /// files). Library sounds (`lib:`) and files that do not exist are fine: nothing is read.
 fn vet_sources(project_file: &Path, roots: &[PathBuf]) -> R<()> {
     let text = std::fs::read_to_string(project_file).map_err(es)?;
-    let doc: Value = serde_json::from_str(&text).map_err(|e| format!("not a Synkopa project: {e}"))?;
+    let doc: Value = serde_json::from_str(&text).map_err(|e| format!("not a GD Studio project: {e}"))?;
     let pj = doc.get("project").unwrap_or(&doc);
     let dir = project_file.parent().unwrap_or(Path::new("."));
     for src in pj.get("sources").and_then(Value::as_array).into_iter().flatten() {
@@ -861,7 +861,7 @@ fn check_zip(path: &Path) -> R<()> {
 }
 
 fn open(ss: &Session, a: &Value) -> R<Value> {
-    let name = s(a, "name").unwrap_or("song.synkopa");
+    let name = s(a, "name").unwrap_or("song.gd");
     let file = ss.store(name, &upload(a)?)?;
     let project = if file.extension().is_some_and(|e| e.eq_ignore_ascii_case("zip")) {
         check_zip(&file)?;
@@ -875,14 +875,14 @@ fn open(ss: &Session, a: &Value) -> R<Value> {
     Ok(json!({ "state": e.state(), "warnings": warnings }))
 }
 
-/// `[kind u8][file]`: kind 0 = a `.synkopa` (every sound is from the library), 1 = a project
+/// `[kind u8][file]`: kind 0 = a `.gd` (every sound is from the library), 1 = a project
 /// ZIP that carries the visitor's own audio with it. The project is then saved, as `name`.
 fn save(ss: &Session, name: &str) -> R<Reply> {
     let e = ss.host.engine();
     let own_audio = e.state().project.sources.iter().any(|s| !s.path.starts_with(wave_engine::factory::SCHEME));
     let folder = ss.dir.path().join(format!("saved-{}", ss.next_file.fetch_add(1, Ordering::SeqCst)));
     std::fs::create_dir(&folder).map_err(es)?;
-    let project = folder.join(format!("{}.synkopa", sanitize(name)));
+    let project = folder.join(format!("{}.gd", sanitize(name)));
     let dir = tempfile::tempdir_in(ss.dir.path()).map_err(es)?;
     let zip = dir.path().join("Song.zip");
     // one step: the song counts as saved only when the visitor's file was written, at that revision
@@ -984,7 +984,7 @@ mod tests {
         assert!(before.dirty && before.path.is_none());
         let tmp = tempfile::tempdir().unwrap();
         let out = snapshot_in(e, tmp.path()).unwrap();
-        assert_eq!(out[0], 0, "only library sounds: a .synkopa");
+        assert_eq!(out[0], 0, "only library sounds: a .gd");
         let after = e.state();
         assert_eq!((after.path, after.dirty), (None, true), "the title and the dirty flag stay");
         let file = tmp.path().join("back.synkopa");

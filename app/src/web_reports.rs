@@ -1,5 +1,5 @@
 //! `POST /report` of the demo server: Help ▸ Report a bug, from the desktop app and the browser
-//! demo, becomes an issue on Synkopa's GitHub repository.
+//! demo, becomes an issue on the GD Studio GitHub repository.
 //!
 //! The GitHub token lives only here (`SYNKOPA_GITHUB_TOKEN`), never in the app: anything shipped
 //! in a public program can be read out of it. The app sends the title, the user's words, the
@@ -61,9 +61,12 @@ impl Config {
         Self {
             addr: var("SYNKOPA_REPORT_ADDR").unwrap_or_else(|| "127.0.0.1:8788".into()),
             token: var("SYNKOPA_GITHUB_TOKEN"),
-            api: "https://api.github.com/repos/miskibin/synkopa".into(),
+            api: "https://api.github.com/repos/joseluganog-coder/GD-Studio".into(),
             dir: var("SYNKOPA_REPORTS_DIR").map_or_else(|| std::env::temp_dir().join("synkopa-reports"), PathBuf::from),
-            public: var("SYNKOPA_REPORTS_URL").unwrap_or_else(|| "https://synkopa.vps3.simafri.cloud/reports".into()),
+            // No default: GD Studio has no reports server of its own yet, and a
+            // screenshot link must never point at the upstream Synkopa server.
+            // Set SYNKOPA_REPORTS_URL to where this server's reports folder is served.
+            public: var("SYNKOPA_REPORTS_URL").unwrap_or_default(),
         }
     }
 }
@@ -222,7 +225,7 @@ fn issue_body(text: &str, details: &str, picture: Option<&str>) -> String {
     if !details.is_empty() {
         b += &format!("\n\n<details><summary>System and project</summary>\n\n{details}\n\n</details>");
     }
-    b + "\n\n<sub>Sent from Synkopa with Help → Report a bug.</sub>"
+    b + "\n\n<sub>Sent from GD Studio with Help → Report a bug.</sub>"
 }
 
 /// The picture's pixels as a new JPEG in `dir`; its file name.
@@ -271,7 +274,8 @@ impl Server {
             if let Some(b64) = r.image.as_deref().filter(|i| !i.is_empty()) {
                 kept = Some(keep_picture(&self.cfg.dir, b64)?);
             }
-            let url = kept.as_ref().map(|n| format!("{}/{n}", self.cfg.public));
+            let public = self.cfg.public.trim_end_matches('/');
+            let url = kept.as_ref().filter(|_| !public.is_empty()).map(|n| format!("{public}/{n}"));
             self.open_issue(token, &title, &issue_body(&text, &tame(&r.details, MAX_DETAILS), url.as_deref()))
         })();
         if sent.is_err() {

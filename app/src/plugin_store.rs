@@ -39,6 +39,9 @@ const MAX_CATALOG: u64 = 8 << 20;
 const MAX_ARCHIVE: u64 = 1 << 30;
 const MAX_UNPACKED: u64 = 4 << 30;
 /// The folder under the per-user VST3 folder that holds what the store installed.
+// GD Studio note: the folder name is inherited from Synkopa. Renaming it would
+// orphan plugins installed by earlier GD Studio releases (uninstall and the
+// installed list look only here), so a rename must look in both folders.
 pub const STORE_DIR: &str = "Synkopa Store";
 /// What [`install`] returns when its `cancel` flag was raised.
 pub const CANCELLED: &str = "install cancelled";
@@ -408,7 +411,7 @@ fn load_installed() -> Installed {
 }
 
 fn save_installed(list: &Installed) -> Result<(), String> {
-    let f = installed_file().ok_or("no folder for Synkopa's plugin data")?;
+    let f = installed_file().ok_or("no folder for GD Studio's plugin data")?;
     if let Some(dir) = f.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
@@ -423,7 +426,7 @@ static BUSY: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// Where installs are unpacked and removals wait to be deleted: Synkopa's data folder, which
 /// no plugin scan reads.
 fn work_dir() -> Result<PathBuf, String> {
-    let dir = wave_plugin_scan::data_file("store-work").ok_or("no folder for Synkopa's plugin data")?;
+    let dir = wave_plugin_scan::data_file("store-work").ok_or("no folder for GD Studio's plugin data")?;
     std::fs::create_dir_all(dir.join("trash")).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
     Ok(dir)
 }
@@ -447,7 +450,7 @@ fn hold() -> Result<Held, String> {
     match file.try_lock() {
         Ok(()) => {}
         Err(std::fs::TryLockError::WouldBlock) => {
-            return Err("another Synkopa is installing or removing a plugin: try again when it is done".into())
+            return Err("another GD Studio is installing or removing a plugin: try again when it is done".into())
         }
         Err(std::fs::TryLockError::Error(e)) => return Err(format!("cannot lock the store: {e}")),
     }
@@ -593,7 +596,7 @@ pub fn install(id: &str, cancel: &AtomicBool, progress: &dyn Fn(u64, u64)) -> Re
 }
 
 fn in_use(name: &str, e: std::io::Error) -> String {
-    format!("{name} is in use ({e}): remove it from the project, or restart Synkopa, and try again")
+    format!("{name} is in use ({e}): remove it from the project, or restart GD Studio, and try again")
 }
 
 /// Removes a plugin the store installed (and nothing else), then returns the new view.

@@ -1,10 +1,10 @@
-//! Local developer tooling for Community effects (`synkopa community ...`).
+//! Local developer tooling for Community effects (`gd-studio community ...`).
 //!
 //! Subcommands:
-//! - `synkopa community check <package-or-dir> [--strict-viz]`
-//! - `synkopa community dev <dir> [--once]`
-//! - `synkopa community dev stop`
-//! - `synkopa community install-local <package-or-dir>`
+//! - `gd-studio community check <package-or-dir> [--strict-viz]`
+//! - `gd-studio community dev <dir> [--once]`
+//! - `gd-studio community dev stop`
+//! - `gd-studio community install-local <package-or-dir>`
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -46,10 +46,10 @@ fn dir_fingerprint(dir: &Path) -> Vec<(String, Option<SystemTime>, u64)> {
         .collect()
 }
 
-/// Entry point for `synkopa community <subcommand> ...`.
+/// Entry point for `gd-studio community <subcommand> ...`.
 pub fn run_community_cli(args: &[String]) -> ExitCode {
     let Some(sub) = args.first().map(|s| s.as_str()) else {
-        eprintln!("usage: synkopa community <check|dev|install-local> ...");
+        eprintln!("usage: gd-studio community <check|dev|install-local> ...");
         return ExitCode::from(1);
     };
     match sub {
@@ -58,13 +58,13 @@ pub fn run_community_cli(args: &[String]) -> ExitCode {
         "install-local" => cmd_install_local(&args[1..]),
         "-h" | "--help" | "help" => {
             eprintln!(
-                "synkopa community — local authoring tools for native Community effects\n\
+                "gd-studio community — local authoring tools for native Community effects\n\
                  \n\
                  USAGE:\n\
-                   synkopa community check <package-or-dir> [--strict-viz]\n\
-                   synkopa community dev <dir> [--once]\n\
-                   synkopa community dev stop\n\
-                   synkopa community install-local <package-or-dir>"
+                   gd-studio community check <package-or-dir> [--strict-viz]\n\
+                   gd-studio community dev <dir> [--once]\n\
+                   gd-studio community dev stop\n\
+                   gd-studio community install-local <package-or-dir>"
             );
             ExitCode::SUCCESS
         }
@@ -95,7 +95,7 @@ fn cmd_check(args: &[String]) -> ExitCode {
         }
     }
     let Some(path) = target else {
-        eprintln!("usage: synkopa community check <package-or-dir> [--strict-viz]");
+        eprintln!("usage: gd-studio community check <package-or-dir> [--strict-viz]");
         return ExitCode::from(1);
     };
     let report = check_target(Path::new(path), strict_viz);
@@ -145,7 +145,7 @@ fn cmd_dev(args: &[String]) -> ExitCode {
         }
     }
     let Some(dir_str) = dir else {
-        eprintln!("usage: synkopa community dev <dir> [--once] | synkopa community dev stop");
+        eprintln!("usage: gd-studio community dev <dir> [--once] | gd-studio community dev stop");
         return ExitCode::from(1);
     };
     let dir_path = Path::new(dir_str);
@@ -189,7 +189,7 @@ fn cmd_dev(args: &[String]) -> ExitCode {
 
 fn cmd_install_local(args: &[String]) -> ExitCode {
     let Some(path) = args.first().map(|s| s.as_str()) else {
-        eprintln!("usage: synkopa community install-local <package-or-dir>");
+        eprintln!("usage: gd-studio community install-local <package-or-dir>");
         return ExitCode::from(1);
     };
     if args.len() > 1 {

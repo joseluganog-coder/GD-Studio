@@ -158,16 +158,16 @@ pub struct ScanRetry {
     pub path: std::path::PathBuf,
 }
 
-/// Tells the VST3 scan where the plugins that ship with Synkopa are (`plugins/` among the app's
+/// Tells the VST3 scan where the plugins that ship with GD Studio are (`plugins/` among the app's
 /// resources: Synkopa Amber). `resource_dir`: the app's, when a Tauri app runs; otherwise
-/// (the CLI on a file) next to the executable, or the Linux packages' `/usr/lib/Synkopa`.
+/// (the CLI on a file) next to the executable, or the Linux packages' `/usr/lib/GD Studio` (the `/usr/lib/Synkopa` of older packages is checked too).
 pub fn register_bundled(resource_dir: Option<std::path::PathBuf>) {
     let dirs: Vec<std::path::PathBuf> = match resource_dir {
         Some(dir) => vec![dir],
         None => std::env::current_exe()
             .ok()
             .and_then(|exe| exe.parent().map(std::path::Path::to_path_buf))
-            .map(|dir| vec![dir.clone(), dir.join("..").join("lib").join("Synkopa")])
+            .map(|dir| vec![dir.clone(), dir.join("..").join("lib").join("GD Studio"), dir.join("..").join("lib").join("Synkopa")])
             .unwrap_or_default(),
     };
     for dir in dirs {
@@ -461,7 +461,7 @@ impl PluginFactory for Factory {
                     .map_err(|e| format!("{} (CLAP): {e}", p.name))?;
                 (proc, Handle::Clap(h))
             }
-            other => return Err(format!("{}: Synkopa does not host `{other}` plugins", p.name)),
+            other => return Err(format!("{}: GD Studio does not host `{other}` plugins", p.name)),
         };
         if live {
             self.0.handles.lock().insert(fx_id, handle);
@@ -564,7 +564,7 @@ impl PluginFactory for Factory {
             .filter(|(id, _)| reported.insert(*id))
             .map(|(id, msg)| {
                 log::warn!("plugin {id} stopped: {msg}");
-                (id, format!("{msg} in its separate process. Synkopa kept running; the slot is silent until you reload the plugin."))
+                (id, format!("{msg} in its separate process. GD Studio kept running; the slot is silent until you reload the plugin."))
             })
             .collect();
         // Community effects whose guest code faulted (the slot plays dry meanwhile)
@@ -845,7 +845,7 @@ impl Plugins {
             PluginRef::VST3 => wave_vst3::block_module(path),
             PluginRef::CLAP => wave_clap::block_module(path),
             PluginRef::LV2 => {
-                let file = wave_plugin_scan::data_file("lv2-blocklist.txt").ok_or("Synkopa has no data folder for the block list")?;
+                let file = wave_plugin_scan::data_file("lv2-blocklist.txt").ok_or("GD Studio has no data folder for the block list")?;
                 wave_plugin_scan::BlockList::with_file(file).block(path);
             }
             _ => return Err("Unknown plugin format.".into()),

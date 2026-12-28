@@ -1,13 +1,13 @@
-//! Makes `synkopa` a command in every new terminal, with no installer step.
+//! Makes `gd-studio` a command in every new terminal, with no installer step.
 //!
 //! The app binary doubles as the CLI (`wave-app --cli …`). On start we drop a
 //! tiny launcher into a folder that is already on the user's PATH:
-//! * Windows: `%LOCALAPPDATA%\Microsoft\WindowsApps\synkopa.cmd` (on PATH by default
+//! * Windows: `%LOCALAPPDATA%\Microsoft\WindowsApps\gd-studio.cmd` (on PATH by default
 //!   since Windows 10, no admin rights, survives app updates because we rewrite it);
-//! * macOS/Linux: `~/.local/bin/synkopa` (a `sh` script).
+//! * macOS/Linux: `~/.local/bin/gd-studio` (a `sh` script).
 //!
-//! The command was called `wave` before the rename, so a second launcher with that name is
-//! written next to it: scripts and agents that call `wave` keep working.
+//! The base project's command was `synkopa` (and `wave` before that), so launchers with
+//! both names are written next to it: scripts and agents that call them keep working.
 
 use std::path::PathBuf;
 
@@ -48,7 +48,7 @@ fn mark_executable(_file: &std::path::Path) {
     }
 }
 
-/// The old `wave` name: best effort, the status reports only the `synkopa` launcher.
+/// The compatibility names (`synkopa`, `wave`): best effort, the status reports only `gd-studio`.
 fn write_launcher(file: &std::path::Path, body: &str) {
     if std::fs::read_to_string(file).is_ok_and(|t| t == body) {
         return;
@@ -87,10 +87,15 @@ pub fn install() -> CliStatus {
         };
     };
     #[cfg(windows)]
-    let (file, alias, body) =
-        (dir.join("gd-studio.cmd"), dir.join("synkopa.cmd"), format!("@echo off\r\n\"{}\" --cli %*\r\n", exe.display()));
+    let (file, alias, wave_alias, body) = (
+        dir.join("gd-studio.cmd"),
+        dir.join("synkopa.cmd"),
+        dir.join("wave.cmd"),
+        format!("@echo off\r\n\"{}\" --cli %*\r\n", exe.display()),
+    );
     #[cfg(not(windows))]
-    let (file, alias, body) = (dir.join("gd-studio"), dir.join("synkopa"), format!("#!/bin/sh\nexec \"{}\" --cli \"$@\"\n", exe.display()));
+    let (file, alias, wave_alias, body) =
+        (dir.join("gd-studio"), dir.join("synkopa"), dir.join("wave"), format!("#!/bin/sh\nexec \"{}\" --cli \"$@\"\n", exe.display()));
     let unchanged = std::fs::read_to_string(&file).map(|t| t == body).unwrap_or(false);
     if !unchanged {
         if let Err(e) = std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(&file, &body)) {
@@ -104,8 +109,9 @@ pub fn install() -> CliStatus {
         mark_executable(&file);
     }
     write_launcher(&alias, &body);
+    write_launcher(&wave_alias, &body);
     // Git Bash / MSYS (the shell coding agents run on Windows) does not run a `.cmd` without its
-    // extension, so `synkopa` was "command not found" there. An extensionless sh script beside it
+    // extension, so `gd-studio` was "command not found" there. An extensionless sh script beside it
     // fixes that; cmd and PowerShell ignore it (not in PATHEXT) — npm's shims do the same.
     #[cfg(windows)]
     {

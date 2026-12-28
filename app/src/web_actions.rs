@@ -180,7 +180,7 @@ fn dir_size(dir: &Path) -> u64 {
 fn bounce(ss: &Session, run: impl FnOnce() -> R<Value>) -> R<Reply> {
     let _h = heavy(ss)?;
     if dir_size(ss.dir.path()) > MAX_SESSION_DISK {
-        return Err("the browser demo has no more room for rendered audio: download Synkopa for bigger projects".into());
+        return Err("the browser demo has no more room for rendered audio: download GD Studio for bigger projects".into());
     }
     ss.cancel.store(false, Ordering::Relaxed);
     match run() {
@@ -265,7 +265,7 @@ fn export_stems(ss: &Session, a: &Value) -> R<Reply> {
         _ => u64::from(bounce.rate) * 2 * arg(a, "wavBits").and_then(Value::as_u64).unwrap_or(24) / 8,
     };
     if files as f64 * secs.max(0.0) * per_sec as f64 > MAX_DOWNLOAD as f64 {
-        return Err("these stems are too big for the browser demo: export them as MP3, or download Synkopa".into());
+        return Err("these stems are too big for the browser demo: export them as MP3, or download GD Studio".into());
     }
     let dir = tempfile::tempdir_in(ss.dir.path()).map_err(es)?;
     let folder = dir.path().join("stems");

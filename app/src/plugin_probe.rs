@@ -148,7 +148,7 @@ impl Safety {
             .map(|(k, e)| (k.clone(), Entry { fp: e.fp, verdict: Verdict::Crashed { why: DIED_IN_WAVE.into() } }))
             .collect();
         for (k, e) in died {
-            log::warn!("plugin {k}: Synkopa closed while it was being loaded anyway; it is not loaded again");
+            log::warn!("plugin {k}: GD Studio closed while it was being loaded anyway; it is not loaded again");
             s.known.lock().insert(k.clone(), e.clone());
             s.save(&k, &e);
         }
@@ -293,7 +293,7 @@ impl Safety {
             .map(|(k, e)| (k.clone(), Entry { fp: e.fp, verdict: Verdict::Crashed { why: DIED_IN_WAVE.into() } }))
             .collect();
         for (k, e) in &hit {
-            log::warn!("plugin {k}: loaded anyway and live when Synkopa crashed; it is not loaded again");
+            log::warn!("plugin {k}: loaded anyway and live when GD Studio crashed; it is not loaded again");
             self.known.lock().insert(k.clone(), e.clone());
             self.save(k, e);
         }
@@ -388,7 +388,7 @@ fn process_alive(pid: u32) -> bool {
 /// The slot's sentence while the project is open without plugins.
 fn held() -> String {
     format!(
-        "{UNSAFE}not loaded: Synkopa closed while it was opening this project, so it was opened without plugins. \
+        "{UNSAFE}not loaded: GD Studio closed while it was opening this project, so it was opened without plugins. \
          Load anyway to try this one."
     )
 }
@@ -400,15 +400,15 @@ fn refusal(v: &Verdict) -> Result<(), String> {
     match v {
         Verdict::Passed | Verdict::Trusted | Verdict::Trying { .. } => Ok(()),
         Verdict::Crashed { why } if why == DIED_IN_WAVE => Err(format!(
-            "{UNSAFE}it crashed Synkopa when it was loaded anyway, so it is not loaded again.              Update the plugin, or load it anyway once more at your own risk."
+            "{UNSAFE}it crashed GD Studio when it was loaded anyway, so it is not loaded again.              Update the plugin, or load it anyway once more at your own risk."
         )),
         Verdict::Crashed { why } => Err(format!(
-            "{UNSAFE}it crashed in Synkopa's safety check ({}), so it was not loaded: loaded here it would close Synkopa. \
+            "{UNSAFE}it crashed in GD Studio's safety check ({}), so it was not loaded: loaded here it would close GD Studio. \
              Update the plugin, or load it anyway at your own risk.",
             how_it_died(why)
         )),
         Verdict::Hung => Err(format!(
-            "{UNSAFE}it did not finish loading within {} s in Synkopa's safety check (it may be waiting for a licence \
+            "{UNSAFE}it did not finish loading within {} s in GD Studio's safety check (it may be waiting for a licence \
              window), so it was not loaded. Load it anyway if you expect it to take that long.",
             TIMEOUT.as_secs()
         )),
@@ -460,7 +460,7 @@ pub fn exercise(req: &Request) -> Result<(), String> {
                     let (i, h) = wave_clap::instantiate_instrument(&req.path, &req.cid, state, SR, BLOCK).map_err(|e| e.to_string())?;
                     Ok((i, Box::new(move || h.get_state().map_err(|e| e.to_string()))))
                 }
-                f => Err(format!("Synkopa does not host `{f}` instruments")),
+                f => Err(format!("GD Studio does not host `{f}` instruments")),
             }
         };
         let (mut a, state_a) = make_inst(None)?;
@@ -486,7 +486,7 @@ pub fn exercise(req: &Request) -> Result<(), String> {
                 let (p, h) = wave_clap::instantiate(&req.path, &req.cid, state, SR, BLOCK).map_err(|e| e.to_string())?;
                 Ok((p, Box::new(move || h.get_state().map_err(|e| e.to_string()))))
             }
-            f => Err(format!("Synkopa does not host `{f}` plugins")),
+            f => Err(format!("GD Studio does not host `{f}` plugins")),
         }
     };
     let (mut a, state_a) = make(None)?;
@@ -627,7 +627,7 @@ mod tests {
         s.remember(&r, Verdict::Trying { pid: dead });
         let next = Safety::with(Some(file.clone()), child(PASS));
         let e = next.check(&r).unwrap_err();
-        assert!(e.contains("crashed Synkopa when it was loaded anyway"), "{e}");
+        assert!(e.contains("crashed GD Studio when it was loaded anyway"), "{e}");
         assert!(Safety::with(Some(file.clone()), child(PASS)).check(&r).is_err(), "kept as crashed");
         // a trial in a Synkopa that then exits normally is trusted
         s.trust(1, &r);
@@ -690,7 +690,7 @@ mod tests {
         assert!(next.distrust_after_crash(&rb.format, &rb.cid, &rb.path));
         assert!(!next.distrust_after_crash(&rg.format, &rg.cid, &rg.path), "a plugin that passed the check is not blamed");
         let e = next.check(&rb).unwrap_err();
-        assert!(e.contains("crashed Synkopa when it was loaded anyway"), "{e}");
+        assert!(e.contains("crashed GD Studio when it was loaded anyway"), "{e}");
         assert!(next.check(&rg).is_ok());
         let after = Safety::with(Some(file), child(PASS));
         assert!(after.check(&rb).is_err(), "kept across starts until loaded anyway again");
