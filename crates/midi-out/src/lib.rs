@@ -269,9 +269,9 @@ impl OutBackend for MidirOutBackend {
     }
 
     fn connect(&self, id: &str) -> Result<Box<dyn OutPort>, String> {
-        let out = midir::MidiOutput::new("Synkopa").map_err(|e| e.to_string())?;
+        let out = midir::MidiOutput::new("GD Studio").map_err(|e| e.to_string())?;
         let port = out.find_port_by_id(id).ok_or("the port is gone")?;
-        let conn = out.connect(&port, "Synkopa out").map_err(|e| e.to_string())?;
+        let conn = out.connect(&port, "GD Studio out").map_err(|e| e.to_string())?;
         Ok(Box::new(MidirPort(conn)))
     }
 }
