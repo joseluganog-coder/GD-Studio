@@ -179,7 +179,7 @@ jobs:
           * Linux: `.AppImage` (any distribution), `.deb` (Ubuntu, Debian, Mint) or `.rpm` (Fedora, openSUSE).
           * macOS (Apple Silicon, 13.4 or newer): the `.dmg`. It is not notarized yet: the first time, open it, then System Settings → Privacy & Security → Open Anyway. VST3 plugins need an Apple Silicon or Universal build.
           * A interface é em português (pt-BR) por padrão; outros idiomas em Configurações.
-          * The `synkopa` command line works after the first start (open a new terminal): `synkopa status`, `synkopa context` (the old `wave` name still works), see docs/cli.md.
+          * The `gd-studio` command line works after the first start (open a new terminal): `gd-studio status`, `gd-studio context` (the base project's `synkopa` name and the old `wave` still work as aliases), see docs/cli.md.
           * VST3 effects: Add effect → VST3… (the first scan may take a while).
           * [Code signing policy](https://github.com/joseluganog-coder/GD-Studio/blob/main/CODE_SIGNING_POLICY.md)
           TIPS_EOF
