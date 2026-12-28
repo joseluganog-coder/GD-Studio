@@ -83,7 +83,11 @@ impl Bank {
         // by the wrong speaker.
         let speakers = root.block("speakers").ok_or("dsconfig.yaml is missing `speakers`")?;
         if speakers.len() != 1 {
-            return Err(format!("voicebank {} declares {} speakers; Synkopa renders single-speaker banks", dir.display(), speakers.len()));
+            return Err(format!(
+                "voicebank {} declares {} speakers; GD Studio renders single-speaker banks",
+                dir.display(),
+                speakers.len()
+            ));
         }
         let hidden_size: usize =
             need(&root, "hidden_size", "dsconfig.yaml")?.trim().parse::<usize>().map_err(|e| fail("hidden_size", e.to_string()))?;
@@ -93,7 +97,7 @@ impl Bank {
             if let Some(list) = cfg.and_then(|c| c.block("speakers")) {
                 if list.len() > 1 {
                     return Err(format!(
-                        "voicebank {}: {pkg} declares {} speakers; Synkopa renders single-speaker banks",
+                        "voicebank {}: {pkg} declares {} speakers; GD Studio renders single-speaker banks",
                         dir.display(),
                         list.len()
                     ));
