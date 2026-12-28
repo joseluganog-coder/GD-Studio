@@ -1,6 +1,6 @@
 name: macOS
 
-# Builds Synkopa on macOS (Apple Silicon) and uploads the .dmg as a workflow artifact.
+# Builds GD Studio on macOS (Apple Silicon) and uploads the .dmg as a workflow artifact.
 on:
   push:
     branches: [macos-build]
@@ -126,7 +126,7 @@ jobs:
       # the app must start and stay up (a missing library or a crash at start fails here)
       - name: Smoke test (starts and keeps running)
         run: |
-          app=target/release/bundle/macos/Synkopa.app
+          app="target/release/bundle/macos/GD Studio.app"
           codesign --verify --deep --strict "$app"
           # the runner has Homebrew, users mostly do not: only system and bundled libraries may load
           otool -L "$app/Contents/MacOS/wave-app"
@@ -148,5 +148,5 @@ jobs:
           tail -20 smoke.log
       - uses: actions/upload-artifact@v4
         with:
-          name: synkopa-macos
+          name: gd-studio-macos
           path: target/release/bundle/dmg/*.dmg
