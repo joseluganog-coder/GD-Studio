@@ -1,5 +1,8 @@
 # The browser demo: the UI as static files, the engine server behind /engine (WebSocket).
-{$DEMO_DOMAIN:synkopa.vps3.simafri.cloud} {
+# GD Studio has no demo server or domain of its own yet (Gojeon's decision); the default
+# used to be the Synkopa base project's domain, so DEMO_DOMAIN is now required and an
+# unset value fails validation instead of claiming the original project's domain.
+{$DEMO_DOMAIN} {
 	encode zstd gzip
 	handle /engine {
 		reverse_proxy 127.0.0.1:8787

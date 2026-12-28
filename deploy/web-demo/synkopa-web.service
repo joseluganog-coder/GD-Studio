@@ -1,5 +1,5 @@
 [Unit]
-Description=Synkopa browser demo engine server
+Description=GD Studio browser demo engine server (not deployed yet; see setup.sh)
 After=network.target
 
 [Service]

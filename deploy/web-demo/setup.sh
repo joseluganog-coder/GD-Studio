@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # One-time server setup for the browser demo (Ubuntu 24.04, run as root). Idempotent.
+# WARNING: do not run this yet. GD Studio has no demo server/domain of its own
+# (Gojeon's decision); paths, the system user and the service name below are still
+# the Synkopa base project's. Rename them together with the Caddyfile domain when
+# the GD Studio demo gets its own server.
 set -euo pipefail
 if ! command -v caddy >/dev/null; then
   apt-get update -q
