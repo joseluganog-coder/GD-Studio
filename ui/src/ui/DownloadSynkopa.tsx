@@ -15,7 +15,7 @@ export function DownloadSynkopaLink(props: { class?: string; label?: string }) {
 // another message (including before the backend connects). Keep the rest as text.
 export function DemoMessage(props: { text: string | null | undefined }) {
   // the English of the server's messages, or the visitor's language
-  const link = () => new RegExp(`(download Synkopa|${t('d.web.download').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  const link = () => new RegExp(`(download (?:Synkopa|GD Studio)|${t('d.web.download').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
   return <>{props.text?.split(link()).map((part, i) =>
     i % 2 === 0 ? part : <DownloadSynkopaLink label={part} />
   )}</>;
