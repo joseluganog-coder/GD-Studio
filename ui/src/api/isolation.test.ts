@@ -38,7 +38,7 @@ describe('plugins in a separate process', () => {
     expect(stoppedReason('Amp (LV2): the LV2 plugin x is not installed')).toBeNull();
     expect(stoppedReason(undefined)).toBeNull();
     // inside a sentence that goes on, the reason drops its own full stop (not "plugin.. The")
-    expect(loadErrorClause(`Amp: ${PLUGIN_STOPPED}it crashed in its separate process. Synkopa kept running.`)).toBe('Amp: it crashed in its separate process. Synkopa kept running');
+    expect(loadErrorClause(`Amp: ${PLUGIN_STOPPED}it crashed in its separate process. GD Studio kept running.`)).toBe('Amp: it crashed in its separate process. GD Studio kept running');
     expect(loadErrorClause('Amp: not installed')).toBe('Amp: not installed');
   });
 
@@ -65,7 +65,7 @@ describe('plugins in a separate process', () => {
     await be.pluginIsolation({ fxId: a }, true);
     be.mockPluginStop(a);
     const s = await be.getState();
-    expect(stoppedReason(s.fxErrors?.[a])).toContain('Synkopa kept running');
+    expect(stoppedReason(s.fxErrors?.[a])).toContain('GD Studio kept running');
     expect(s.fxErrors?.[b]).toBeUndefined();
     await be.pluginReload(a);
     expect((await be.getState()).fxErrors?.[a]).toBeUndefined();

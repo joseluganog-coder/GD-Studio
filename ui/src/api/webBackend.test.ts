@@ -40,6 +40,8 @@ describe('web download names', () => {
     ['Song.synkopa — Synkopa', 'Song'],
     ['ビート.v2 — Synkopa', 'ビート.v2'],
     ['...?.zip — Synkopa', 'Song'],
+    ['Meu beat.gd • — GD Studio', 'Meu beat'],
+    ['Voz no beat — GD Studio', 'Voz no beat'],
   ])('uses the project name from %s only once', async (title, stem) => {
     const { downloadStem } = await import('./webBackend');
     expect(downloadStem(title)).toBe(stem);

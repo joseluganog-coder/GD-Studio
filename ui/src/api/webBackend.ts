@@ -2,6 +2,7 @@ import type { Backend } from './backend';
 import { trackCommand } from './analytics';
 import { createCommandBackend, type BackendPlatform } from './commandBackend';
 import { t } from '../lib/i18n';
+import { REPO_URL } from '../lib/askLink';
 import type { ExportResult, ExportStemsResult, MidiExportResult, MusicXmlExportResult, OpenResult, ProjectMeta, RelinkSearch, SaveResult } from './types';
 
 /**
@@ -82,8 +83,8 @@ class Player {
 
 // App.tsx sets the title to the project basename, an optional dirty marker and the app name.
 export function downloadStem(title: string): string {
-  return title.replace(/(?: •)? — Synkopa$/, '')
-    .replace(/\.(?:synkopa|zip)$/i, '')
+  return title.replace(/(?: •)? — (?:GD Studio|Synkopa)$/, '')
+    .replace(/\.(?:gd|synkopa|zip)$/i, '')
     .replace(/[^\p{L}\p{M}\p{N}_ —.-]+/gu, '')
     .trim().replace(/[. ]+$/, '') || 'Song';
 }
@@ -301,7 +302,7 @@ export async function webBackend(url: string): Promise<Backend> {
   };
   const closed = new Promise<never>((_, rej) => {
     ws.onclose = () => {
-      const e = new Error('the connection to the Synkopa engine was lost: reload the page to start again');
+      const e = new Error('the connection to the GD Studio engine was lost: reload the page to start again');
       pending.forEach(p => p.err(e)); pending.clear();
       emit('engine-lost', null);
       rej(e);
@@ -314,15 +315,15 @@ export async function webBackend(url: string): Promise<Backend> {
     (listeners.get('ready') ?? listeners.set('ready', new Set()).get('ready')!).add(() => { offReady(); res(); });
     (listeners.get('busy') ?? listeners.set('busy', new Set()).get('busy')!).add(n => {
       offReady();
-      rej(new Error(`The browser demo is full right now (${n} people are using it). Try again in a few minutes, or download Synkopa.`));
+      rej(new Error(`The browser demo is full right now (${n} people are using it). Try again in a few minutes, or download GD Studio.`));
     });
-    ws.onerror = () => rej(new Error(`cannot reach the Synkopa engine at ${url}`));
+    ws.onerror = () => rej(new Error(`cannot reach the GD Studio engine at ${url}`));
     closed.catch(rej);
   });
 
   const run = webJobs();
   const invoke = <T>(command: string, args?: Record<string, unknown>): Promise<T> => run<T>(command, () => {
-    if (ws.readyState !== WebSocket.OPEN) return Promise.reject(new Error('the connection to the Synkopa engine was lost: reload the page'));
+    if (ws.readyState !== WebSocket.OPEN) return Promise.reject(new Error('the connection to the GD Studio engine was lost: reload the page'));
     trackCommand(command, args);
     const id = next++;
     return new Promise<T>((ok, err) => {
@@ -369,7 +370,7 @@ export async function webBackend(url: string): Promise<Backend> {
     async subscribeTelemetry(onFrame) { telemetry = onFrame; await invoke('telemetry_subscribe'); },
     async onOsDrop(cb) {
       // files dragged in from the desktop: kept here, uploaded when the UI imports them
-      const known = (f: File) => /^audio\/(?!.*midi)/.test(f.type) || /\.(wav|mp3|ogg|flac|m4a|aif+|synkopa|wave|zip)$/i.test(f.name);
+      const known = (f: File) => /^audio\/(?!.*midi)/.test(f.type) || /\.(wav|mp3|ogg|flac|m4a|aif+|gd|synkopa|wave|zip)$/i.test(f.name);
       const over = (e: DragEvent) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); cb({ type: 'over', paths: [], x: e.clientX, y: e.clientY }); } };
       const leave = (e: DragEvent) => { if (!e.relatedTarget) cb({ type: 'leave', paths: [], x: 0, y: 0 }); };
       const drop = (e: DragEvent) => {
@@ -404,16 +405,16 @@ export async function webBackend(url: string): Promise<Backend> {
     pickCoverArt: () => pickOne('image/png,image/jpeg'),
     async projectOpen(path) {
       if (path) { const f = picked.get(path); return f ? openFile(f) : unavailable(); }
-      const files = await pickFiles('.synkopa,.zip,application/json,application/zip', false);
+      const files = await pickFiles('.gd,.synkopa,.wave,.zip,application/json,application/zip', false);
       if (!files) return { cancelled: true } as OpenResult;
       return openFile(files[0]);
     },
     async projectSave() {
-      // [kind][file]: 0 = a .synkopa, 1 = a project ZIP carrying the audio you imported
+      // [kind][file]: 0 = a .gd, 1 = a project ZIP carrying the audio you imported
       const stem = downloadStem(document.title);
       const buf = await invoke<ArrayBuffer>('web_project_save', { name: stem });
       const zip = new Uint8Array(buf, 0, 1)[0] === 1;
-      const name = `${stem}.${zip ? 'zip' : 'synkopa'}`;
+      const name = `${stem}.${zip ? 'zip' : 'gd'}`;
       download(new Uint8Array(buf.slice(1)), name, zip ? 'application/zip' : 'application/json');
       return { path: name } as SaveResult;
     },
@@ -470,9 +471,9 @@ export async function webBackend(url: string): Promise<Backend> {
       return meta;
     },
     async openNewIssue(title, body) {
-      window.open(`https://github.com/miskibin/synkopa/issues/new?${new URLSearchParams({ title, body })}`, '_blank', 'noopener');
+      window.open(`${REPO_URL}/issues/new?${new URLSearchParams({ title, body })}`, '_blank', 'noopener');
     },
-    async openIssue(number) { window.open(`https://github.com/miskibin/synkopa/issues/${number}`, '_blank', 'noopener'); },
+    async openIssue(number) { window.open(`${REPO_URL}/issues/${number}`, '_blank', 'noopener'); },
     // a page cannot photograph itself: the visitor pastes or picks a picture
     async captureWindow() { return null; },
     async midiInspect(path) { return engine.midiInspect(await enginePath(path)); },
@@ -497,7 +498,7 @@ export async function webBackend(url: string): Promise<Backend> {
       const buf = await invoke<ArrayBuffer>('web_project_snapshot');
       if (!buf.byteLength) { await keptForget(); return false; }
       const zip = new Uint8Array(buf, 0, 1)[0] === 1;
-      await keptSave({ name: `${downloadStem(document.title)}.${zip ? 'zip' : 'synkopa'}`, data: new Uint8Array(buf.slice(1)) });
+      await keptSave({ name: `${downloadStem(document.title)}.${zip ? 'zip' : 'gd'}`, data: new Uint8Array(buf.slice(1)) });
       return true;
     },
     async browserRestore() {

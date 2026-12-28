@@ -509,7 +509,7 @@ export class MockBackend implements Backend {
   private srcMeta = new Map<Id, MockSource>();
   private takeN = 0;
   private kits = [
-    { id: FACTORY_KIT, name: 'Standard library', description: 'Drums, percussion and tonal one-shots that ship with Synkopa', bytes: FACTORY_FILES.reduce((n, f) => n + f.bytes, 0), count: FACTORY_LISTED_FILES.length, installed: true },
+    { id: FACTORY_KIT, name: 'Standard library', description: 'Drums, percussion and tonal one-shots that ship with GD Studio', bytes: FACTORY_FILES.reduce((n, f) => n + f.bytes, 0), count: FACTORY_LISTED_FILES.length, installed: true },
     { id: 'wave-drums', name: 'Synkopa Drums', description: 'Stopy, werble, hi-haty i pętle perkusyjne', bytes: 86e6, count: 240, installed: false },
     { id: 'wave-keys', name: 'Synkopa Instruments & Pads', description: 'Akordy, pady i tekstury', bytes: 142e6, count: 96, installed: true },
     { id: 'wave-fx', name: 'Synkopa FX', description: 'Uplightery, impakty, szumy', bytes: 38e6, count: 64, installed: false },
@@ -621,23 +621,23 @@ export class MockBackend implements Backend {
       const p = MOCK_LV2[f.plugin.cid];
       if (!p) out[f.id] = `${f.plugin.name} (LV2): the LV2 plugin ${f.plugin.cid} is not installed`;
       else if (p.unsupported) out[f.id] = `${f.plugin.name} (LV2): ${p.name} cannot be used: ${p.unsupported}`;
-      else if (p.crashes && !this.trusted.has(f.plugin.cid) && !this.isolated.has(this.isoKey(f.plugin))) out[f.id] = `${f.plugin.name}: ${UNSAFE_PLUGIN}it crashed in Synkopa's safety check (the test process was killed by signal 11), so it was not loaded: loaded here it would close WAVE. Update the plugin, or load it anyway at your own risk.`;
+      else if (p.crashes && !this.trusted.has(f.plugin.cid) && !this.isolated.has(this.isoKey(f.plugin))) out[f.id] = `${f.plugin.name}: ${UNSAFE_PLUGIN}it crashed in GD Studio's safety check (the test process was killed by signal 11), so it was not loaded: loaded here it would close WAVE. Update the plugin, or load it anyway at your own risk.`;
     }
     // the engine refuses a held plugin before anything else is tried, so its reason wins
-    const heldMsg = (name: string) => `${name}: ${UNSAFE_PLUGIN}not loaded: Synkopa closed while it was opening this project, so it was opened without plugins. Load anyway to try this one.`;
+    const heldMsg = (name: string) => `${name}: ${UNSAFE_PLUGIN}not loaded: GD Studio closed while it was opening this project, so it was opened without plugins. Load anyway to try this one.`;
     // held in a separate process too ("Open without plugins" leaves every saved plugin unloaded)
     for (const c of this.p.channels ?? []) if (c.kind === 'plugin' && this.held.has(this.heldKey(c.id, c.plugin, true))) out[c.id] = heldMsg(c.plugin.name);
     for (const f of this.p.inserts.flatMap(m => m.fx)) if (f.type === 'plugin' && f.plugin && this.held.has(this.heldKey(f.id, f.plugin, false))) out[f.id] = heldMsg(f.plugin.name);
     // a separate process that stopped: the engine reports it on the slot until it is reloaded
     const slots = new Set<Id>([...this.p.inserts.flatMap(m => m.fx).map(f => f.id), ...(this.p.channels ?? []).map(c => c.id)]);
-    for (const [id, name] of this.stopped) if (slots.has(id)) out[id] = `${name}: ${PLUGIN_STOPPED}it crashed (segmentation fault, signal 11) in its separate process. Synkopa kept running; the slot is silent until you reload the plugin.`;
+    for (const [id, name] of this.stopped) if (slots.has(id)) out[id] = `${name}: ${PLUGIN_STOPPED}it crashed (segmentation fault, signal 11) in its separate process. GD Studio kept running; the slot is silent until you reload the plugin.`;
     // Community effects: a package that is not installed (or revoked) does not load; a guest
     // fault latches the slot dry until it is reloaded (`CommunityRegistry::failures`)
     for (const f of this.p.inserts.flatMap(m => m.fx)) {
       if (f.type !== 'community' || !f.community) continue;
       const sha = f.community.sha256;
       if (!this.communityInstalled.has(sha) || this.communityRevoked.has(sha)) out[f.id] = this.communityRevoked.has(sha) ? `package ${sha} has been revoked` : `package ${sha} is not installed`;
-      else if (this.communityFaulted.has(f.id)) out[f.id] = `${f.community.label}: ${PLUGIN_STOPPED}stopped because its code crashed (a WebAssembly trap). Synkopa plays the slot dry (unprocessed) until you reload it.`;
+      else if (this.communityFaulted.has(f.id)) out[f.id] = `${f.community.label}: ${PLUGIN_STOPPED}stopped because its code crashed (a WebAssembly trap). GD Studio plays the slot dry (unprocessed) until you reload it.`;
     }
     return out;
   }
@@ -1517,7 +1517,7 @@ export class MockBackend implements Backend {
     };
     // Mirrors the real app: the online store is off until the maintainer's signing key ships
     // (no releases, nothing downloadable); the one installed package is a developer's
-    // `synkopa community install-local` of the reference effect.
+    // `gd-studio community install-local` of the reference effect.
     return { allDescs: [{ ...warmDrive100, devLocal: true }], releases: [] as CommunityReleaseView[] };
   }
   async communityList() {
@@ -1529,7 +1529,7 @@ export class MockBackend implements Backend {
     return list.find(d => d.sha256 === sha256) ?? null;
   }
   /** The sentence `community_store::STORE_OFF` sends while the online store is off. */
-  static readonly COMMUNITY_STORE_OFF = 'The online Community Store is not open yet: its signing key is still being set up, so this build does not download store packages. Community effects you install locally (synkopa community install-local) keep working.';
+  static readonly COMMUNITY_STORE_OFF = 'The online Community Store is not open yet: its signing key is still being set up, so this build does not download store packages. Community effects you install locally (gd-studio community install-local) keep working.';
   async communityStoreCatalog(_refresh: boolean): Promise<CommunityStoreCatalogView> {
     await delay();
     const { allDescs, releases } = this.communityCatalogData();
@@ -1737,7 +1737,7 @@ export class MockBackend implements Backend {
   async noteModelStatus(): Promise<F0ModelStatus> {
     return {
       id: 'game', name: 'GAME singing note model', bytes: 45_676_364, installed: this.noteBackend === 'game', backend: this.noteBackend,
-      licenseNote: 'GAME by Team OpenVPI: the code is MIT, the model weights are licensed CC BY-NC-SA 4.0 (non-commercial). Downloading is your decision; without the model Synkopa finds notes with its built-in note tracker.',
+      licenseNote: 'GAME by Team OpenVPI: the code is MIT, the model weights are licensed CC BY-NC-SA 4.0 (non-commercial). Downloading is your decision; without the model GD Studio finds notes with its built-in note tracker.',
       licenseUrl: 'https://github.com/openvpi/GAME/releases/tag/v1.0.0',
       path: 'C:\\Users\\michal\\AppData\\Local\\WAVE\\Models\\game-small', error: null,
     };
@@ -4191,8 +4191,8 @@ export class MockBackend implements Backend {
     this.activeDraft = undefined;
     // a shared project (.zip) unpacks into a folder of its name beside it (engine project_zip::extract)
     const zip = path && /^(.*[\\/])?([^\\/]+)\.zip$/i.exec(path);
-    if (zip) path = `${zip[1] ?? ''}${zip[2]}\\${zip[2]}.synkopa`;
-    this.resetTo(sketchProject(this.cat), path ?? 'C:\\Users\\michal\\Music\\Demo.synkopa');
+    if (zip) path = `${zip[1] ?? ''}${zip[2]}\\${zip[2]}.gd`;
+    this.resetTo(sketchProject(this.cat), path ?? 'C:\\Users\\michal\\Music\\Demo.gd');
     if (withoutPlugins) this.holdProject();
     this.remember(this.path!);
     this.recovery = null;
@@ -4201,8 +4201,8 @@ export class MockBackend implements Backend {
   async takeProjectOpenRequests(): Promise<string[]> { return []; }
   // ---------- File → Open recent (app/src/settings.rs `remember` / `forget`) ----------
   /** Newest first, at most 10. The mock pretends a user who has worked on a few songs, one since deleted. */
-  private recent: string[] = ['C:\\Users\\michal\\Music\\Demo.synkopa', 'C:\\Users\\michal\\Music\\Night drive.synkopa',
-    'D:\\Beats\\2026\\Beat.synkopa', 'C:\\Users\\michal\\Music\\Beat.synkopa', 'E:\\Old\\idea 3.synkopa'];
+  private recent: string[] = ['C:\\Users\\michal\\Music\\Demo.gd', 'C:\\Users\\michal\\Music\\Night drive.gd',
+    'D:\\Beats\\2026\\Beat.gd', 'C:\\Users\\michal\\Music\\Beat.synkopa', 'E:\\Old\\idea 3.synkopa'];
   /** Files the mock's pretend disk no longer has. */
   private gone = new Set(['E:\\Old\\idea 3.synkopa']);
   private remember(path: string) {
@@ -4224,11 +4224,11 @@ export class MockBackend implements Backend {
     // save new version: Name → Name_2 → Name_3 beside the current file (actions.rs next_version_path)
     if (this.path && !saveAs && version) {
       const m = /^(.*[\\/])?(.+?)(\.[^.\\/]+)?$/.exec(this.path)!, v = /^(.+)_(\d{1,6})$/.exec(m[2]);
-      this.path = (m[1] ?? '') + (v ? v[1] + '_' + Math.max(2, +v[2] + 1) : m[2] + '_2') + (m[3] ?? '.synkopa');
+      this.path = (m[1] ?? '') + (v ? v[1] + '_' + Math.max(2, +v[2] + 1) : m[2] + '_2') + (m[3] ?? '.gd');
     }
     if (!this.path || saveAs) {
       if (!this.dialog()) return { cancelled: true };
-      this.path = 'C:\\Users\\michal\\Music\\Projekt ' + (1 + (this.revision % 9)) + '.synkopa';
+      this.path = 'C:\\Users\\michal\\Music\\Projekt ' + (1 + (this.revision % 9)) + '.gd';
     }
     if (this.activeDraft) this.drafts.delete(this.activeDraft);
     this.activeDraft = undefined;
@@ -4240,7 +4240,7 @@ export class MockBackend implements Backend {
     if (!this.dialog()) return { cancelled: true };
     if (this.rec || this.patRec) throw new Error('recording: stop it first');
     if (ifRevision !== this.revision) throw new Error(`${ERR_REVISION_CONFLICT} project changed`);
-    return { path: this.path?.replace(/\.(synkopa|wave)$/i, '.zip') ?? 'Song.zip' };
+    return { path: this.path?.replace(/\.(gd|synkopa|wave)$/i, '.zip') ?? 'Song.zip' };
   }
 
   // ---------- crash recovery (app/src/recovery.rs) ----------
@@ -4292,7 +4292,7 @@ export class MockBackend implements Backend {
     const tail = mockTail(opts);
     // a pattern bounce plays at one constant tempo (the base BPM, like PAT mode)
     const secs = exportSeconds(from, to, this.p.bpm, tail, opts.pattern != null ? undefined : this.p.tempoPoints);
-    const name = (this.path ? this.path.replace(/\.(synkopa|wave)$/i, '') : 'C:\\Users\\michal\\Music\\Song') + (opts.format === 'mp3' ? '.mp3' : opts.format === 'flac' ? '.flac' : '.wav');
+    const name = (this.path ? this.path.replace(/\.(gd|synkopa|wave)$/i, '') : 'C:\\Users\\michal\\Music\\Song') + (opts.format === 'mp3' ? '.mp3' : opts.format === 'flac' ? '.flac' : '.wav');
     // a short offline bounce with the engine's progress reports, so the dialog's readout and cancel work
     if (!(await this.mockBounce(0, 1, name.split(/[\\/]/).pop()!, from, to, 12))) return { cancelled: true };
     this.emit('export-progress', { done: 1, total: 1, name: '', stage: 'done', frac: 1, beat: to, peak: 0, wave: [] });
@@ -4356,7 +4356,7 @@ export class MockBackend implements Backend {
     if (opts.style != null && !(VIDEO_STYLES as readonly string[]).includes(opts.style)) throw new Error(`\`style\` is "horizon", "songmap", "keys", "stage", "glyphs", "schematic", "train" or "lighthouse", not \`${opts.style}\``);
     if (opts.colors != null && opts.colors !== 'project' && opts.colors !== 'accent') throw new Error(`\`colors\` is "project" or "accent", not \`${opts.colors}\``);
     const container = opts.container ?? 'webm';
-    const name = (this.path ? this.path.replace(/\.(synkopa|wave)$/i, '') : 'C:\\Users\\michal\\Music\\Song') + '.' + container;
+    const name = (this.path ? this.path.replace(/\.(gd|synkopa|wave)$/i, '') : 'C:\\Users\\michal\\Music\\Song') + '.' + container;
     if (!(await this.mockBounce(0, 1, name.split(/[\\/]/).pop()!, from, to, 12))) return { cancelled: true };
     const short = name.split(/[\\/]/).pop()!;
     for (let i = 1; i <= 6; i++) {
@@ -4623,7 +4623,7 @@ export class MockBackend implements Backend {
   async crashReport() {
     const s = this.crashReportSuspects, o = this.openingCrashPath;
     if (!s.length && !o) return null;
-    const lines = ['- Synkopa 0.0.0-mock (browser)', '- Crash: not recorded (Synkopa did not exit cleanly)'];
+    const lines = ['- GD Studio 0.0.0-mock (browser)', '- Crash: not recorded (GD Studio did not exit cleanly)'];
     if (o) lines.push(`- While opening a project: \`${o.split(/[\\/]/).pop()}\``);
     if (s.length) {
       lines.push('- Plugins loaded at the time:');
