@@ -1,10 +1,11 @@
 name: Site
 
 # Publishes site/ (the landing page) to GitHub Pages.
+# GD Studio: do not dispatch yet — site/ is still the Synkopa base project's
+# site (its brand, claims and canonical URLs). Publishing it as-is would put
+# the wrong project's page under the GD Studio repository. Rebrand site/
+# first (a Gojeon decision), then remove this note.
 on:
-  push:
-    branches: [main]
-    paths: ["site/**", "scripts/generate_sitemaps.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
