@@ -173,3 +173,5 @@ Third-party components and sample credits are in [`THIRD_PARTY_NOTICES.md`](THIR
 
 
 [![Synkopa MCP server on Glama](https://glama.ai/mcp/servers/miskibin/synkopa/badges/score.svg)](https://glama.ai/mcp/servers/miskibin/synkopa)
+
+GD Studio [release]
