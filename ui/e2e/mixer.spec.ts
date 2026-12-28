@@ -323,7 +323,7 @@ test.describe('Mixer', () => {
     const added = ins(1)(await engine(app)).fx[n0];
     expect(added.type).toBe('plugin');
 
-    // a plugin shows its own window; the gear in that window's header opens Synkopa's, with the grouped knobs
+    // a plugin shows its own window; the gear in that window's header opens GD Studio's, with the grouped knobs
     await app.evaluate(id => (window as unknown as { __waveMock: { pressEditorSettings(id: number): void } }).__waveMock.pressEditorSettings(id), added.id);
     const slider = app.locator(`[data-fxwin="${added.id}"]`).getByRole('slider', { name: 'Drive' });
     await expect(slider).toBeVisible();
@@ -390,7 +390,7 @@ test('a Community effect whose code faults says so on its slot and in its window
 
   // its guest code traps: the slot plays dry, the chain and the window say so
   await app.evaluate(id => (window as unknown as Mock).__waveMock.mockCommunityFault(id), added.id);
-  await expect(win.getByRole('alert')).toContainText('Synkopa plays the slot dry');
+  await expect(win.getByRole('alert')).toContainText('GD Studio plays the slot dry');
   await expect(slot).toContainText('stopped · reload in its window');
   await win.locator('[data-community-reload]').click();
   await pollEngine(app, s => s.fxErrors?.[added.id]).toBeUndefined();

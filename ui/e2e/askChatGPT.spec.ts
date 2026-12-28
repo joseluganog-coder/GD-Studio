@@ -34,7 +34,7 @@ test('the toolbar, Help menu and F1 each open ChatGPT with a Synkopa starter pro
 
   for (const url of [fromToolbar, fromHelp, fromF1]) {
     const prompt = url.searchParams.get('q');
-    expect(prompt).toContain('I use Synkopa ');
+    expect(prompt).toContain('I use GD Studio ');
     expect(prompt).toContain('https://miskibin.github.io/synkopa/docs/');
     expect(prompt).toContain('Read the official user guide and relevant linked pages before answering.');
     expect(prompt).toContain('Start by asking what I’m trying to do.');
@@ -64,7 +64,7 @@ test('a question in the command palette goes straight to ChatGPT', async ({ app 
   const url = await destination(app, () => input.press('Enter'));
 
   const prompt = url.searchParams.get('q');
-  expect(prompt).toContain('Open in Synkopa right now: Playlist.');
+  expect(prompt).toContain('Open in GD Studio right now: Playlist.');
   expect(prompt?.endsWith(`Question: ${question}`)).toBe(true);
 });
 

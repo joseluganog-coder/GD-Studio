@@ -1,4 +1,4 @@
-// The Plugin picker: Synkopa's instruments and the plugins in one list, a plugin once however many
+// The Plugin picker: GD Studio's instruments and the plugins in one list, a plugin once however many
 // formats it is installed in, with presets and formats beside it. It adds, replaces, and remembers.
 import { expect, pollEngine, test } from './fixtures';
 import type { Page } from '@playwright/test';
@@ -25,7 +25,7 @@ test.beforeEach(async ({ app }) => {
   });
 });
 
-test('one list by name holds Synkopa\'s instruments and each plugin once', async ({ app }) => {
+test('one list by name holds GD Studio\'s instruments and each plugin once', async ({ app }) => {
   await open(app);
   const names = app.locator('.fxp-li > .ell:not(.fxp-ctx)');
   await expect(names).toHaveText(['Abacus', 'Hybrid', 'Instrument Patcher', 'Music Box', 'Resonator', 'Synkopa Instruments', 'Synthesizer', 'Vital']);
