@@ -74,6 +74,25 @@
         ]
       }
     },
+    "fileAssociations": [
+      {
+        "ext": [
+          "gd",
+          "synkopa",
+          "wave"
+        ],
+        "name": "GDStudio.Project",
+        "description": "GD Studio Project",
+        "mimeType": "application/x-gd-studio-project",
+        "rank": "Owner",
+        "exportedType": {
+          "identifier": "studio.gd.project",
+          "conformsTo": [
+            "public.data"
+          ]
+        }
+      }
+    ],
     "publisher": "Gojeon",
     "copyright": "GD Studio — criado por Gojeon. Baseado no Synkopa, de Michał Skibiński (miskibin), sob AGPL-3.0.",
     "category": "Music",

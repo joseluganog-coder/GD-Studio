@@ -1,6 +1,6 @@
 [package]
 name = "wave-app"
-description = "Synkopa: the desktop app (Tauri shell around the engine)."
+description = "GD Studio: the desktop app (Tauri shell around the engine)."
 edition.workspace = true
 version.workspace = true
 license.workspace = true
@@ -77,8 +77,13 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 wave-video.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-tauri-plugin-single-instance = "2.5"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Diagnostics_Debug", "Win32_System_Threading"] }
+
+# A second launch (double-clicking a project in Explorer/a file manager) forwards the
+# file to the running instance instead of opening a second DAW. macOS delivers the
+# file to the running app itself (RunEvent::Opened), so it needs no plugin.
+[target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+tauri-plugin-single-instance = "2.5"
 
 # Plugin windows on Linux: GTK's glib loop runs them and the plugins' IRunLoop; the main
 # window's X11 id keeps them above it (the versions Tauri itself uses).
