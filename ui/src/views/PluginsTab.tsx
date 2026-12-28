@@ -1,4 +1,4 @@
-// The Browser's Plugins tab (FL's Plugin database): Synkopa's own instruments and effects and every
+// The Browser's Plugins tab (FL's Plugin database): GD Studio's own instruments and effects and every
 // scanned plugin, to drag where they should play. An instrument dropped on the Playlist becomes a
 // channel with a mixer insert and an empty pattern there; on the Channel Rack a new channel, or the
 // row's instrument. An effect goes on a mixer strip, or on a rack row's insert. Double-click or
@@ -162,8 +162,8 @@ export function PluginsTab() {
     onCleanup(() => ro.disconnect());
   });
   const byName = (a: Item, b: Item) => a.name.localeCompare(b.name, undefined, { numeric: true });
-  const insts = createMemo<Item[]>(() => instrumentEntries().map((e): Item => ({ id: 'i:' + e.key, inst: e, name: e.name, note: e.plugin?.vendor ?? 'Synkopa', why: e.plugin?.unsupported })).sort(byName));
-  const effects = createMemo<Item[]>(() => fxEntries(community()).map((e): Item => ({ id: 'f:' + e.key, fx: e, name: e.name, note: e.plugin?.vendor ?? e.community?.manifest.author ?? 'Synkopa', why: e.plugin?.unsupported })).sort(byName));
+  const insts = createMemo<Item[]>(() => instrumentEntries().map((e): Item => ({ id: 'i:' + e.key, inst: e, name: e.name, note: e.plugin?.vendor ?? 'GD Studio', why: e.plugin?.unsupported })).sort(byName));
+  const effects = createMemo<Item[]>(() => fxEntries(community()).map((e): Item => ({ id: 'f:' + e.key, fx: e, name: e.name, note: e.plugin?.vendor ?? e.community?.manifest.author ?? 'GD Studio', why: e.plugin?.unsupported })).sort(byName));
   const docs = createMemo(() => new Map<string, Prepared>([...insts(), ...effects()].map(i => [i.id, i.inst ? instrumentDoc(i.inst) : fxDoc(i.fx)])));
   /** What the search keeps, best first; everything by name without one. */
   const found = (items: Item[]) => {

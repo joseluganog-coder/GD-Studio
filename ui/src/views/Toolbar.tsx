@@ -686,7 +686,7 @@ function MenuBar() {
       { t: 'item', label: t('a.mn.saveVersion'), glyph: G.saveAs, kbd: 'Ctrl+N', title: t('a.mn.saveVersionTip'), act: () => void A.projectSave(false, true) },
       { t: 'item', label: t('a.mn.saveTemplate'), glyph: G.saveAs, title: t('a.mn.saveTemplateTip'), act: () => {
         // the name prompt opens just below the menu bar (the menu itself is gone by now)
-        const suggested = S.path ? baseName(S.path).replace(/\.(synkopa|wave)$/i, '') : '';
+        const suggested = S.path ? baseName(S.path).replace(/\.(gd|synkopa|wave)$/i, '') : '';
         openRename(24, 40, suggested, v => void A.templateSave(v), t('a.mn.saveTemplate'));
       } },
       { t: 'sep' },

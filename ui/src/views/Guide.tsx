@@ -18,6 +18,7 @@ import { showInsert, showMixer } from '../state/mixView';
 import type { Id } from '../api/types';
 import { STYLES, starterStyle, type StarterId } from '../state/starter';
 import { askChatGPT } from './Ask';
+import { openBeatGen } from './BeatGen';
 import { PaneBody } from './PatDock';
 import { Playlist } from './Playlist';
 import { APP_GLYPH } from '../ui/menuIcons';
@@ -187,6 +188,11 @@ export function GuidePicker() {
               <span class="glisten"><Icon d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5 11a7 7 0 0 0 14 0 M12 18v3" size={17} /></span>
               <span class="gname">Gravar voz no beat<small>Beat pronto, track Voz armada, contagem ligada — aperte R, depois Espaço, e cante</small></span>
               <span class="gopen">Começar <Icon d="M5 12h14m-6-6 6 6-6 6" size={15} /></span>
+            </button>
+            <button class="glesson" data-testid="guide-beatgen" disabled={busy()} onClick={() => { closeGuide(); openBeatGen(); }}>
+              <span class="glisten"><Icon d="M4 18V8m5 10V5m5 13v-8m5 8V7" size={17} /></span>
+              <span class="gname">Gerar um beat<small>Trap, funk, boom bap ou lo-fi no seu BPM e tom — beat completo e editável, pronto pra gravar a voz</small></span>
+              <span class="gopen">Gerar <Icon d="M5 12h14m-6-6 6 6-6 6" size={15} /></span>
             </button>
             <For each={STYLES}>{s => (
               <button class="glesson" data-testid={`guide-genre-${s.id}`} disabled={busy()} onClick={() => void start(s.id)}>

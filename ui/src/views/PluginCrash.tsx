@@ -40,7 +40,7 @@ export const mergeSuspects = (list: PluginCrashSuspect[]): PluginCrashSuspect[] 
 };
 
 /** The file name of a project path, without its extension. */
-const fileName = (p: string) => p.split(/[\\/]/).pop()?.replace(/\.(synkopa|wave)$/i, '') ?? p;
+const fileName = (p: string) => p.split(/[\\/]/).pop()?.replace(/\.(gd|synkopa|wave)$/i, '') ?? p;
 /** A plugin path short enough for one line: its last three parts (the whole path is the tooltip). */
 export const shortPath = (p: string) => {
   if (p.split(/[\\/]/).length <= 4) return p;
@@ -149,7 +149,7 @@ export function PluginCrash() {
     const ask = '### What were you doing?\n<!-- e.g. reopened a project with one instrument -->\n\n\n### Crash report\n';
     await copyReport(true);
     try {
-      await be().openNewIssue(issueTitle, ask + r, ask + 'Paste the crash report here: Synkopa copied it to the clipboard.\n');
+      await be().openNewIssue(issueTitle, ask + r, ask + 'Paste the crash report here: GD Studio copied it to the clipboard.\n');
       say(t('d.crash.issueOpened'));
     } catch (e) {
       setErr(t('d.crash.issueFailed', { err: e instanceof Error ? e.message : String(e) }));

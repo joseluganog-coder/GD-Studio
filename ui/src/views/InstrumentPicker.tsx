@@ -1,5 +1,5 @@
 // The instrument side of the picker window (PickerDialog.tsx): "Plugin picker…" in + Channel, in a
-// channel's Replace menu and in the Patcher's add menu, View → Plugin picker… and Shift+F6. Synkopa's
+// channel's Replace menu and in the Patcher's add menu, View → Plugin picker… and Shift+F6. GD Studio's
 // own instruments and every scanned plugin instrument in one list by name; the column on the right has
 // an instrument's presets, or a plugin's formats. Whoever opens it says what a choice does.
 import { createMemo, Show } from 'solid-js';
@@ -90,7 +90,7 @@ export const instrumentDoc = (e: Entry): Prepared => prepare(
 export const instrumentKeys = (e: Entry): string[] => (e.builds ? e.builds.map(pluginKey) : [baseKey(e)]);
 const keysOf = instrumentKeys;
 
-/** Suggested: pins, then what is added most (recent counts more), then what this project plays, then Synkopa's own as a start. */
+/** Suggested: pins, then what is added most (recent counts more), then what this project plays, then GD Studio's own as a start. */
 const SUGGESTED = 6;
 /** Preset rows in the search results at most (the full list is in the preset column). */
 const MAX_PRESET_HITS = 12;
@@ -102,7 +102,7 @@ function InstrumentPicker(props: { to: InstrumentTarget }) {
   const builtins = createMemo<Entry[]>(stockEntries);
   const patcher = createMemo<Entry[]>(() => (props.to.patch ? [{ key: 'patcher', patcher: true, name: 'Instrument Patcher', desc: tr('c.ipick.patchDesc') }] : []));
   const plugins = createMemo<Entry[]>(pluginEntries);
-  /** Synkopa's own and the plugins, in one list by name. */
+  /** GD Studio's own and the plugins, in one list by name. */
   const all = createMemo(() => [...builtins(), ...patcher(), ...plugins()].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })));
 
   const uses = (e: Entry) => keysOf(e).reduce((n, k) => n + memory.uses(k), 0);
@@ -160,8 +160,8 @@ function InstrumentPicker(props: { to: InstrumentTarget }) {
       suggested={suggested} groups={() => NO_GROUPS} plugins={all} results={results} presets={presets}
       icon={(e, size) => <InstrumentEntryIcon e={e} size={size} />}
       choices={e => (e.builds ? tr('c.ipick.format') : undefined)}
-      tag={e => (e.plugin ? [e.plugin.vendor, formats(e)].filter(Boolean).join(' · ') : 'Synkopa')}
-      pluginTag={e => e.plugin?.vendor ?? 'Synkopa'}
+      tag={e => (e.plugin ? [e.plugin.vendor, formats(e)].filter(Boolean).join(' · ') : 'GD Studio')}
+      pluginTag={e => e.plugin?.vendor ?? 'GD Studio'}
       tip={e => (e.plugin?.unsupported ? tr('c.picker.unsupportedTip', { why: e.plugin.unsupported }) : (e.desc ? e.desc + '\n' : '') + tr('c.ipick.tip'))}
       note={e => (e.plugin?.unsupported ? tr('c.picker.unsupportedTip', { why: e.plugin.unsupported }) : e.plugin ? tr('c.picker.pluginPresets') : e.desc)}
       uses={uses}

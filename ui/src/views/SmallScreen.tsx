@@ -12,8 +12,6 @@ export const MIN_W = 960;
 export const MIN_H = 540;
 export const tooSmall = (w: number, h: number) => w < MIN_W || h < MIN_H;
 
-const SITE = 'https://miskibin.github.io/synkopa/';
-
 export function SmallScreen(props: { onOpen: (anyway: boolean, mobile?: boolean) => void }) {
   const [sent, setSent] = createSignal<'copied' | 'failed' | null>(null);
   const roomy = () => { if (!tooSmall(innerWidth, innerHeight)) props.onOpen(false); };
@@ -22,7 +20,7 @@ export function SmallScreen(props: { onOpen: (anyway: boolean, mobile?: boolean)
   const url = () => location.origin + location.pathname;
   const send = async () => {
     if (navigator.share) {
-      try { await navigator.share({ title: 'Synkopa', url: url() }); return; }
+      try { await navigator.share({ title: 'GD Studio', url: url() }); return; }
       catch (e) { if ((e as Error)?.name === 'AbortError') return; /* closed: nothing to say */ }
     }
     try { await navigator.clipboard.writeText(url()); setSent('copied'); }
@@ -33,10 +31,9 @@ export function SmallScreen(props: { onOpen: (anyway: boolean, mobile?: boolean)
       <svg viewBox="298 268 658 796" aria-hidden="true"><g fill="#FDB400"><rect x="502" y="268" width="454" height="96"/><rect x="298" y="408" width="578" height="96"/><rect x="378" y="828" width="578" height="96"/><rect x="298" y="968" width="436" height="96"/></g><g fill="#D0D0D0"><rect x="298" y="548" width="329" height="96"/><rect x="598" y="688" width="358" height="96"/></g></svg>
       <h1>{t('d.web.small.title')}</h1>
       <p>{t('d.web.small.body', { w: MIN_W })}</p>
-      <p>{t('d.web.title')} · {t('d.web.sponsored')} <a href="https://www.simafri.com/en/managed-vps/" target="_blank" rel="noopener">Simafri</a></p>
+      <p>{t('d.web.title')}</p>
       <div class="smallscreenbtns">
         <button class="smallbtn" onClick={() => void send()}>{t('d.web.small.send')}</button>
-        <a class="smallbtn" href={SITE}>{t('d.web.small.site')}</a>
         <button class="smallbtn primary" data-testid="show-mobile" onClick={() => { enterMobile(); props.onOpen(true, true); }}>{t('d.web.mobile.show')}</button>
         <button class="smallbtn" onClick={() => props.onOpen(true)}>{t('d.web.small.anyway')}</button>
       </div>

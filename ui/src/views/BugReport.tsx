@@ -6,7 +6,7 @@ import { Show, untrack } from 'solid-js';
 import { be, isWebDemo } from '../api/backend';
 import { osName } from '../lib/about';
 import {
-  copyPicture, fitsLink, MAX_REPORT_TEXT, pictureUrl, projectText, recentErrors, reportBody, reportTitle, sendReport, systemText, within,
+  copyPicture, fitsLink, MAX_REPORT_TEXT, pictureUrl, REPORT_URL, projectText, recentErrors, reportBody, reportTitle, sendReport, systemText, within,
 } from '../lib/bugReport';
 import { t } from '../lib/i18n';
 import { createSignal, onCleanup } from '../lib/reactive';
@@ -118,6 +118,8 @@ function BugDialog() {
 
   const send = async () => {
     if (!ready() || sent() != null) return;
+    // no GD Studio report server yet: file it through GitHub's form on the GD repository
+    if (!REPORT_URL) { await byHand(); return; }
     setBusy(true); setErr(''); setNote('');
     try {
       const n = await sendReport({ text: text(), details: details(), image: image() });
