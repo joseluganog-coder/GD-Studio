@@ -1,18 +1,18 @@
 ---
 name: synkopa
-description: Make and edit music in Synkopa, the open-source DAW with the FL Studio workflow. Use when asked to make a beat, write drums, bass, chords or a melody, arrange a song, add or tune effects, set up sidechain or routing, tune or mix a vocal, separate stems, detect chords, or render and check audio in a Synkopa project (.synkopa file or the open app).
+description: Make and edit music in GD Studio (created by Gojeon, based on Synkopa), the open-source DAW with the FL Studio workflow. Use when asked to make a beat, write drums, bass, chords or a melody, arrange a song, add or tune effects, set up sidechain or routing, tune or mix a vocal, separate stems, detect chords, or render and check audio in a GD Studio project (.gd/.synkopa file or the open app).
 ---
 
-# Synkopa
+# GD Studio
 
-Synkopa is a DAW: Channel Rack (instruments), patterns (notes per channel), Playlist (clips on
+GD Studio (created by Gojeon, based on Synkopa under AGPL-3.0) is a DAW: Channel Rack (instruments), patterns (notes per channel), Playlist (clips on
 tracks), mixer (inserts with effects). You drive it through its command line, which returns JSON.
 
 ## How to call it
 
-- **With the Synkopa tools** (`synkopa_context`, `synkopa_run`, `synkopa_apply`, `synkopa_script`):
+- **With the GD Studio tools** (names kept as `synkopa_*` for compatibility) (`synkopa_context`, `synkopa_run`, `synkopa_apply`, `synkopa_script`):
   use them. `synkopa_run` takes the words of a command as an array: `["bpm", "140"]`.
-- **Without them**: run `synkopa <command>` in a shell. Same commands, same JSON on stdout,
+- **Without them**: run `gd-studio <command>` in a shell. Same commands, same JSON on stdout,
   messages on stderr, exit code 0 ok, 1 usage, 2 app not running, 3 refused.
 
 Commands below are written as shell lines; with the tools, each word is one array item.
@@ -21,8 +21,8 @@ Commands below are written as shell lines; with the tools, each word is one arra
 
 - **The open app** (default): edits the project the musician sees. Every command is one undo
   step for them (`Ctrl+Z`). Nothing is saved until they save.
-- **A file** (`-p /abs/song.synkopa`, or the tools' `project`): loads the file, runs, saves it
-  back. No app needed. `synkopa new /abs/song.synkopa --template empty|sketch|demo|obsidian` creates one.
+- **A file** (`-p /abs/song.gd`, or the tools' `project`): loads the file, runs, saves it
+  back. No app needed. `gd-studio new /abs/song.gd --template empty|sketch|demo|obsidian` creates one.
   `play`, `stop`, `undo` and `redo` need the app (`NEEDS_APP`); a file the app has open is
   refused (`FILE_OPEN`): edit it through the app instead.
 
@@ -30,14 +30,14 @@ If the app is not running and no file was named, ask which song to work on, or c
 
 ## Always
 
-1. **Read first**: `synkopa context`. Note `revision`, `nextId`, the pattern ids, channel ids
+1. **Read first**: `gd-studio context`. Note `revision`, `nextId`, the pattern ids, channel ids
    and names, insert ids. Do not guess ids.
-2. **Look up, do not invent**: `synkopa help` (every command), `synkopa catalog` (effect types,
-   parameter ids and ranges, presets, instruments, synth presets), `synkopa schema` (ops for
+2. **Look up, do not invent**: `gd-studio help` (every command), `gd-studio catalog` (effect types,
+   parameter ids and ranges, presets, instruments, synth presets), `gd-studio schema` (ops for
    `apply`).
 3. **One musical change per step**, named for the musician when you can (`--label "Busier hats"`),
    so their undo history reads well. Related ops go in one `apply` batch: it is atomic.
-4. **Check levels**: `synkopa render --out /abs/check.wav` (add `--from B --to B` or
+4. **Check levels**: `gd-studio render --out /abs/check.wav` (add `--from B --to B` or
    `--pattern ID`) returns peak, RMS, loudness and clipping. Check it after anything that changes
    level. Clipping or a peak above 0 dBFS means turn something down.
 5. **Listen before sending music.** Play the entire final export and judge the balance,
@@ -61,16 +61,16 @@ retry blindly. Pass `--if-revision N` on edits that depend on what you read.
 A new project already has four drum channels (Kick, Clap, Hat, Snare) and an empty pattern 1.
 
 ```sh
-synkopa bpm 140
-synkopa key A minor                        # scale-aware tools use it
-synkopa channels                           # ids and names: use the ones you see
-synkopa channels --synth "808 Deep"        # a bass; synth presets are in `catalog`
-synkopa channels --add kick-808            # more drums: a library sample by name or its start
-synkopa pattern --id 1 --ch Kick --steps "x... ..x. ..x. ...."
-synkopa pattern --id 1 --ch Clap --steps ".... x... .... x..."
-synkopa pattern --id 1 --ch Hat  --steps "x.x. x.x5 x.x. x7x9"
-synkopa pattern --id 1 --ch "808 Deep" --notes '[{"step":0,"len":6,"p":33},{"step":10,"len":4,"p":36}]'
-synkopa render --pattern 1 --out /abs/beat.wav
+gd-studio bpm 140
+gd-studio key A minor                        # scale-aware tools use it
+gd-studio channels                           # ids and names: use the ones you see
+gd-studio channels --synth "808 Deep"        # a bass; synth presets are in `catalog`
+gd-studio channels --add kick-808            # more drums: a library sample by name or its start
+gd-studio pattern --id 1 --ch Kick --steps "x... ..x. ..x. ...."
+gd-studio pattern --id 1 --ch Clap --steps ".... x... .... x..."
+gd-studio pattern --id 1 --ch Hat  --steps "x.x. x.x5 x.x. x7x9"
+gd-studio pattern --id 1 --ch "808 Deep" --notes '[{"step":0,"len":6,"p":33},{"step":10,"len":4,"p":36}]'
+gd-studio render --pattern 1 --out /abs/beat.wav
 ```
 
 Step strings: `x` full velocity, `1`-`9` = 10-90 %, `.` empty; spaces are ignored, so group by
@@ -110,4 +110,4 @@ audible change, render, listen, compare the levels, and tell the musician what t
 fewer, deliberate edits over many: they will hear and undo each one. Leave their own parts alone
 unless asked to change them.
 
-Full reference: https://github.com/miskibin/synkopa/blob/main/docs/cli.md
+Full reference: https://github.com/joseluganog-coder/GD-Studio/blob/main/docs/cli.md
