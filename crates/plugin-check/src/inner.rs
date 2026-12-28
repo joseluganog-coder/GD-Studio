@@ -370,7 +370,7 @@ fn editor_checks(
     lp: &Rc<PollLoop>,
 ) {
     if !handle.has_editor() {
-        emit(warn("editor", "no editor of its own: Synkopa shows its generic parameter view"));
+        emit(warn("editor", "no editor of its own: GD Studio shows its generic parameter view"));
         emit(warn("screenshot", "no editor to capture"));
         return;
     }
