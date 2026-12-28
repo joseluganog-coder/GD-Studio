@@ -57,6 +57,7 @@ import { chanWin, closeChannelWindow, toggleChannelWindow } from './views/Channe
 import { channels } from './state/pattern';
 import { MusicDialog } from './views/MusicDialog';
 import { NewProjectDialog } from './views/NewProjectDialog';
+import { BeatGen } from './views/BeatGen';
 import { GuidePicker, GuideShell, TutorialOverlay } from './views/Guide';
 import { WebDemoNotice } from './views/WebDemoNotice';
 import { G, guiding } from './state/guide';
@@ -503,7 +504,7 @@ export function App() {
         try { if (!w || w.closed) return; doc = w.document; } catch { return; }
       }
       const inMain = doc === document;
-      // a project (.synkopa, or a shared project .zip) opens wherever it lands: no rack row, no audio hint.
+      // a project (.gd, or a shared project .zip) opens wherever it lands: no rack row, no audio hint.
       // The system names what is dragged only when it enters; the moves that follow may carry no paths.
       if (ev.type === 'over') {
         if (ev.paths.length) dragged = ev.paths;
@@ -640,6 +641,7 @@ export function App() {
       <FxChainsHost />
       <MusicDialog />
       <NewProjectDialog />
+      <BeatGen />
       <StemsDialog />
       <PluginStore />
       <Nebula />
