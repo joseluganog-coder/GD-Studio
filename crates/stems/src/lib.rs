@@ -31,6 +31,10 @@ pub const SR: u32 = 44100;
 /// pre-release asset under its own tag so the app updater never sees it.
 pub const MODEL_ID: &str = "htdemucs";
 pub const MODEL_NAME: &str = "HTDemucs stem separation model";
+// GD Studio note: this model is still downloaded from the Synkopa project's
+// releases. Mirroring it to a GD Studio release (same bytes, same pinned
+// sha256) is a Gojeon upload decision; until then the URL must stay as is
+// or the download breaks.
 pub const MODEL_URL: &str = "https://github.com/miskibin/synkopa/releases/download/models-htdemucs-v1/htdemucs.onnx";
 pub const MODEL_SHA256: &str = "4d199bd7f79b5c4a509871a05ec82e2b32a28148db31b811b7453896ce808660";
 pub const MODEL_BYTES: u64 = 90_358_774;
