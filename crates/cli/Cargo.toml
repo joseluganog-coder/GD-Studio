@@ -1,6 +1,6 @@
 [package]
 name = "wave-cli"
-description = "`synkopa` — drive the open Synkopa project from a terminal or an agent."
+description = "`gd-studio` — drive the open GD Studio project from a terminal or an agent."
 edition.workspace = true
 version.workspace = true
 license.workspace = true
@@ -11,10 +11,15 @@ name = "wave_cli"
 path = "src/lib.rs"
 
 [[bin]]
-name = "synkopa"
+name = "gd-studio"
 path = "src/main.rs"
 
-# The command's name before the rename; kept so existing scripts keep working.
+# The base project's command name; kept so existing scripts keep working.
+[[bin]]
+name = "synkopa"
+path = "src/synkopa_alias.rs"
+
+# The command's name before that; kept so existing scripts keep working.
 [[bin]]
 name = "wave"
 path = "src/wave_alias.rs"
