@@ -511,7 +511,7 @@ pub const PATCH_MAX_CABLES: usize = 128;
 pub const PATCH_MAX_GAIN: f32 = 2.0;
 
 /// A Patcher's graph: effects (modules) and the stereo cables between them, from the slot's
-/// input ("From Synkopa") to its output ("To Synkopa"). Every module and cable has a project
+/// input ("From GD Studio") to its output ("To GD Studio"). Every module and cable has a project
 /// id of its own, so windows, automation and saved plugin state can address it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -569,13 +569,13 @@ pub struct Cable {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum PatchEnd {
-    /// "From Synkopa": the sound entering the slot.
+    /// "From GD Studio": the sound entering the slot.
     Input,
     /// Dedicated source insert, after send level and delay compensation.
     Instrument {
         id: Id,
     },
-    /// "To Synkopa": the sound leaving the slot.
+    /// "To GD Studio": the sound leaving the slot.
     Output,
     Module {
         id: Id,

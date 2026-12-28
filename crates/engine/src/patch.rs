@@ -109,8 +109,8 @@ pub fn ids_outside(p: &Project, skip: Option<Id>) -> HashSet<Id> {
 fn end_name(e: PatchEnd) -> String {
     match e {
         PatchEnd::Instrument { id } => format!("instrument strip {id}"),
-        PatchEnd::Input => "From Synkopa".into(),
-        PatchEnd::Output => "To Synkopa".into(),
+        PatchEnd::Input => "From GD Studio".into(),
+        PatchEnd::Output => "To GD Studio".into(),
         PatchEnd::Module { id } => format!("module {id}"),
     }
 }
@@ -167,13 +167,13 @@ pub fn validate(owner: Id, g: &Patch, outside: &HashSet<Id>) -> Result<(), OpErr
     let mut feeds: HashMap<Id, Vec<Id>> = HashMap::new();
     for c in &g.cables {
         if c.from == PatchEnd::Output {
-            return Err(invalid(format!("cable {} starts at To Synkopa: a cable leaves From Synkopa or a module", c.id)));
+            return Err(invalid(format!("cable {} starts at To GD Studio: a cable leaves From GD Studio or a module", c.id)));
         }
         if matches!(c.to, PatchEnd::Instrument { .. }) {
             return Err(invalid("an instrument is an output only"));
         }
         if c.to == PatchEnd::Input {
-            return Err(invalid(format!("cable {} ends at From Synkopa: a cable reaches To Synkopa or a module", c.id)));
+            return Err(invalid(format!("cable {} ends at From GD Studio: a cable reaches To GD Studio or a module", c.id)));
         }
         for e in [c.from, c.to] {
             if let Some(id) = e.module() {
@@ -411,7 +411,7 @@ pub fn edit(p: &mut Project, patcher_id: Id, changes: &[PatchChange]) -> Result<
 /// the error and passes the sound through, its data kept.
 pub const PATCH_MAX_DELAY_S: f32 = 20.0;
 
-/// How a valid graph is run: which modules and cables carry sound from From Synkopa to To
+/// How a valid graph is run: which modules and cables carry sound from From GD Studio to To
 /// Synkopa, in what order, and how much each cable delays to line its branch up with the
 /// latest one arriving at the same input (the mixer's longest-arrival rule, inside a patch).
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -422,9 +422,9 @@ pub struct Plan {
     /// Per cable (indices into `cables`): `Some(delay)` for a cable on a From → To path, the
     /// samples it delays by; `None` for one that carries nothing to the output.
     pub delay: Vec<Option<usize>>,
-    /// Samples from the patch's input to its output: the latest arrival at To Synkopa.
+    /// Samples from the patch's input to its output: the latest arrival at To GD Studio.
     pub latency: usize,
-    /// Some cable reaches To Synkopa from From Synkopa. A valid graph without such a route
+    /// Some cable reaches To GD Studio from From GD Studio. A valid graph without such a route
     /// is silent.
     pub routed: bool,
 }
@@ -442,7 +442,7 @@ pub fn plan(g: &Patch, latency: impl Fn(&Fx) -> usize) -> Plan {
     let n = g.modules.len();
     let index: HashMap<Id, usize> = g.modules.iter().enumerate().map(|(i, m)| (m.fx.id, i)).collect();
     let at = |e: PatchEnd| e.module().and_then(|id| index.get(&id).copied());
-    // forward from From Synkopa and backward from To Synkopa, over every cable (a muted cable
+    // forward from From GD Studio and backward from To GD Studio, over every cable (a muted cable
     // still carries its branch: unmuting it must not re-plan the compensation)
     let mut fed = vec![false; n];
     let mut feeds_out = vec![false; n];
@@ -750,15 +750,15 @@ mod tests {
             (vec![PatchChange::Connect { cable: cable(5010, m(5002), m(5002)) }], "cable 5010 connects module 5002 to itself"),
             (
                 vec![PatchChange::Connect { cable: cable(5010, PatchEnd::Input, m(5002)) }],
-                "cables 5004 and 5010 both connect From Synkopa to module 5002",
+                "cables 5004 and 5010 both connect From GD Studio to module 5002",
             ),
             (
                 vec![PatchChange::Connect { cable: cable(5010, PatchEnd::Output, m(5002)) }],
-                "cable 5010 starts at To Synkopa: a cable leaves From Synkopa or a module",
+                "cable 5010 starts at To GD Studio: a cable leaves From GD Studio or a module",
             ),
             (
                 vec![PatchChange::Connect { cable: cable(5010, m(5002), PatchEnd::Input) }],
-                "cable 5010 ends at From Synkopa: a cable reaches To Synkopa or a module",
+                "cable 5010 ends at From GD Studio: a cable reaches To GD Studio or a module",
             ),
             (vec![PatchChange::Connect { cable: cable(5010, m(5099), PatchEnd::Output) }], "no module with id 5099"),
             (
