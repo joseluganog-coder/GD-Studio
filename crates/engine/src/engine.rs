@@ -1005,9 +1005,14 @@ impl Engine {
                         }
                     }
                     if batch.is_empty() {
+                        // No sink (no MIDI out device chosen): nothing can leave, the
+                        // thread only drains, so it can rest far longer between looks
+                        // (500 wakeups/s down to 20). With a sink the 2 ms cadence
+                        // stays: it bounds how late a scheduled event is picked up.
+                        let rest = if sink.is_some() { 2 } else { 50 };
                         drop(sink);
                         drop(e);
-                        thread::sleep(Duration::from_millis(2));
+                        thread::sleep(Duration::from_millis(rest));
                         continue;
                     }
                     batch.sort_by(|a, b| {
