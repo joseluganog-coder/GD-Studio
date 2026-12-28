@@ -304,7 +304,7 @@ impl PluginFactory for Gate {
         if self.allow.load(Relaxed) {
             Ok(Box::new(Pass))
         } else {
-            Err(format!("{}: UNSAFE_PLUGIN: it crashed in Synkopa's safety check", p.name))
+            Err(format!("{}: UNSAFE_PLUGIN: it crashed in GD Studio's safety check", p.name))
         }
     }
     fn vet(&self, plugins: &[(Id, &PluginRef, bool)]) {
