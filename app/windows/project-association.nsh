@@ -2,6 +2,8 @@ Var WavePreviousAssociation
 Var WaveKeepAssociation
 Var SynkopaPreviousAssociation
 Var SynkopaKeepAssociation
+Var GdPreviousAssociation
+Var GdKeepAssociation
 Var WaveOldStartMenu
 Var WaveOldDesktop
 
@@ -10,22 +12,22 @@ Var WaveOldDesktop
 ; installed beside Synkopa.
 !define WAVE_OLD_UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\WAVE"
 
-; Both project extensions (`.synkopa`, and `.wave` from before the rename) share one class,
-; WAVE.Project. Tauri backs up an extension's previous owner on every install, so an in-place
-; update would record WAVE.Project as its own predecessor and an uninstall would leave the
+; The project extensions (`.gd`, `.synkopa`, and `.wave` from before the rename) share one class,
+; GDStudio.Project. Tauri backs up an extension's previous owner on every install, so an in-place
+; update would record GDStudio.Project as its own predecessor and an uninstall would leave the
 ; extension pointing at a class that no longer exists. These keep the owner from before the
 ; first install, and an owner the user chose since.
 !macro PROJECT_ASSOC_BEFORE_INSTALL EXT PREVIOUS KEEP
   ReadRegStr ${PREVIOUS} SHCTX "Software\Classes\${EXT}" ""
   StrCpy ${KEEP} 0
-  ${If} ${PREVIOUS} == "WAVE.Project"
-    ReadRegStr ${PREVIOUS} SHCTX "Software\Classes\${EXT}" "WAVE.Project_backup"
+  ${If} ${PREVIOUS} == "GDStudio.Project"
+    ReadRegStr ${PREVIOUS} SHCTX "Software\Classes\${EXT}" "GDStudio.Project_backup"
     ; never its own predecessor, whatever an earlier installer recorded
-    ${If} ${PREVIOUS} == "WAVE.Project"
+    ${If} ${PREVIOUS} == "GDStudio.Project"
       StrCpy ${PREVIOUS} ""
     ${EndIf}
   ${Else}
-    ReadRegStr $R0 SHCTX "Software\Classes\WAVE.Project\shell\open\command" ""
+    ReadRegStr $R0 SHCTX "Software\Classes\GDStudio.Project\shell\open\command" ""
     ${If} $R0 != ""
     ${AndIf} ${PREVIOUS} != ""
       StrCpy ${KEEP} 1
@@ -34,7 +36,7 @@ Var WaveOldDesktop
 !macroend
 
 !macro PROJECT_ASSOC_AFTER_INSTALL EXT PREVIOUS KEEP
-  WriteRegStr SHCTX "Software\Classes\${EXT}" "WAVE.Project_backup" "${PREVIOUS}"
+  WriteRegStr SHCTX "Software\Classes\${EXT}" "GDStudio.Project_backup" "${PREVIOUS}"
   ${If} ${KEEP} == 1
     WriteRegStr SHCTX "Software\Classes\${EXT}" "" "${PREVIOUS}"
   ${EndIf}
@@ -42,8 +44,8 @@ Var WaveOldDesktop
 
 !macro PROJECT_ASSOC_BEFORE_UNINSTALL EXT CURRENT
   ReadRegStr ${CURRENT} SHCTX "Software\Classes\${EXT}" ""
-  ${If} ${CURRENT} != "WAVE.Project"
-    WriteRegStr SHCTX "Software\Classes\${EXT}" "WAVE.Project_backup" "${CURRENT}"
+  ${If} ${CURRENT} != "GDStudio.Project"
+    WriteRegStr SHCTX "Software\Classes\${EXT}" "GDStudio.Project_backup" "${CURRENT}"
   ${EndIf}
 !macroend
 
@@ -76,13 +78,15 @@ Var WaveOldDesktop
 
   !insertmacro PROJECT_ASSOC_BEFORE_INSTALL ".wave" $WavePreviousAssociation $WaveKeepAssociation
   !insertmacro PROJECT_ASSOC_BEFORE_INSTALL ".synkopa" $SynkopaPreviousAssociation $SynkopaKeepAssociation
+  !insertmacro PROJECT_ASSOC_BEFORE_INSTALL ".gd" $GdPreviousAssociation $GdKeepAssociation
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-  ; Tauri registers WAVE.Project and copies the icon resource before this hook.
+  ; Tauri registers GDStudio.Project and copies the icon resource before this hook.
   !insertmacro PROJECT_ASSOC_AFTER_INSTALL ".wave" $WavePreviousAssociation $WaveKeepAssociation
   !insertmacro PROJECT_ASSOC_AFTER_INSTALL ".synkopa" $SynkopaPreviousAssociation $SynkopaKeepAssociation
-  WriteRegStr SHCTX "Software\Classes\WAVE.Project\DefaultIcon" "" '$\"$INSTDIR\wave-project.ico$\",0'
+  !insertmacro PROJECT_ASSOC_AFTER_INSTALL ".gd" $GdPreviousAssociation $GdKeepAssociation
+  WriteRegStr SHCTX "Software\Classes\GDStudio.Project\DefaultIcon" "" '$\"$INSTDIR\wave-project.ico$\",0'
   !insertmacro UPDATEFILEASSOC
 
   ; An update creates no shortcuts of its own: give back the ones the WAVE install had.
@@ -102,6 +106,7 @@ Var WaveOldDesktop
   ; Preserve any replacement association when Tauri restores the backed-up default.
   !insertmacro PROJECT_ASSOC_BEFORE_UNINSTALL ".wave" $WavePreviousAssociation
   !insertmacro PROJECT_ASSOC_BEFORE_UNINSTALL ".synkopa" $SynkopaPreviousAssociation
+  !insertmacro PROJECT_ASSOC_BEFORE_UNINSTALL ".gd" $GdPreviousAssociation
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
