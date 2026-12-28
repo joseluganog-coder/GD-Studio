@@ -1,11 +1,11 @@
 ---
 name: synkopa-plugin-author
-description: Build, verify, hot-reload, and package native Synkopa Community effects (Wasm ABI v1 DSP + data-only themes + isolated Canvas2D Viz).
+description: Build, verify, hot-reload, and package native GD Studio Community effects (Synkopa Community ABI v1) (Wasm ABI v1 DSP + data-only themes + isolated Canvas2D Viz).
 ---
 
-# Synkopa Community Effect Authoring (ABI v1)
+# GD Studio Community Effect Authoring (Synkopa Community ABI v1)
 
-Use this skill when building or updating a native **Synkopa Community effect** (stereo Mixer insert). Community effects run sandboxed WebAssembly DSP (`wasmi`, fuel-metered) with native Synkopa faceplate controls, WCAG-verified themes, and an optional isolated OffscreenCanvas 2D visualizer.
+Use this skill when building or updating a native **GD Studio Community effect** (stereo Mixer insert; the package format is the Synkopa Community ABI v1 GD Studio inherited). Community effects run sandboxed WebAssembly DSP (`wasmi`, fuel-metered) with native GD Studio faceplate controls, WCAG-verified themes, and an optional isolated OffscreenCanvas 2D visualizer.
 
 Start from the template in `agent/plugin/templates/community-effect/`.
 
@@ -72,7 +72,7 @@ synkopa community dev stop
 
 # 4. Install into separate local developer digest registry
 synkopa community install-local .
-# Launch Synkopa with SYNKOPA_COMMUNITY_DEV=1 to load & inspect in "Get free plugins…"
+# Launch GD Studio with SYNKOPA_COMMUNITY_DEV=1 to load & inspect in "Get free plugins…"
 SYNKOPA_COMMUNITY_DEV=1 synkopa --help
 ```
 
