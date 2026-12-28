@@ -1,12 +1,20 @@
 # Changelog
 
-What changed in each release of Synkopa (called WAVE up to 0.9.21). The newest version comes first; its section is
+What changed in each release of GD Studio, criado por Gojeon e baseado no Synkopa
+(de Michał Skibiński, AGPL-3.0; chamado WAVE até a 0.9.21). The newest version comes first; its section is
 shown in the app after an update and is published as the release notes (see
 `docs/releasing.md`). Write for musicians: what you can do now, not how it works inside.
 
 ## 0.9.69 — 2026-12-27
 
 ### Added
+
+- **GD Studio, criado por Gojeon.** Primeira entrega do GD Studio: DAW gratuita com fluxo estilo FL Studio, baseada no Synkopa (AGPL-3.0, créditos ao autor original preservados) e mantendo tudo que ele já tinha — gravação/comping, vocal tuning, VST3/CLAP e ASIO no Windows.
+- **Plugins nativos GD.** GD Glue (cola de bus), GD Vocal (cadeia de voz completa), GD Space (reverb + delay no BPM), GD Master (limiter com teto) e GD Tune (autotune com tom, escala e nota detectada/corrigida), na categoria "GD Studio — do Gojeon", com presets em português.
+- **Português (pt-BR) por padrão** em toda a interface, com tutorial interativo em português (primeiros passos, primeiro beat, gravar voz no beat e colar a voz com os plugins GD) destacando o controle certo e avançando pela ação real.
+- **Gravar voz no beat** em destaque, visual quadrado e denso nas cores do GD Studio e associação de projetos `.gd` no instalador do Windows.
+
+Da base Synkopa 0.9.69, também nesta versão:
 
 - **Drag plugins from the Browser.** The new **Plugins** tab lists every instrument and effect, Synkopa's own and yours. Drop an instrument on a Playlist track and it gets a channel, its own mixer insert and a pattern to write in; drop an effect on a mixer insert or a channel.
 - **Pause.** Press **Ctrl+Space**, or the lit Play button, to halt where you are; Play goes on from there. Space and Stop still go back to the start marker.
