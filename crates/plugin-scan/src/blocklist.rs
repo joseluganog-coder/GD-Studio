@@ -177,7 +177,7 @@ impl BlockList {
         let Some(file) = self.file.as_ref() else {
             return;
         };
-        let mut text = String::from("# Plugin modules skipped by Synkopa. Use Retry in Settings → Plugins to scan one again.\n");
+        let mut text = String::from("# Plugin modules skipped by GD Studio. Use Retry in Settings → Plugins to scan one again.\n");
         for (path, reason) in self.blocked.lock().iter() {
             if let Some(reason) = reason {
                 if let Ok(json) = serde_json::to_string(&(path, reason)) {
