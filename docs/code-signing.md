@@ -7,6 +7,12 @@ better. The public policy is [CODE_SIGNING_POLICY.md](../CODE_SIGNING_POLICY.md)
 at <https://signpath.org/terms>.
 
 Release signing is off until the repository variable `SIGNPATH_RELEASE_SIGNING` is `true`.
+**GD Studio note:** the organization ID and `project-slug: synkopa` in
+`.github/actions/windows-signed-build/action.yml` still belong to the upstream Synkopa
+SignPath organization. Do not enable signing (or run the signing test) until GD Studio has
+its own SignPath Foundation organization/project and those two values are replaced;
+submitting a GD Studio build to the upstream project would be wrong. The installer/app
+file names and artifact configurations already say "GD Studio".
 Until then the release workflow builds Windows with `tauri-action` exactly as before, unsigned.
 The signing steps live in `.github/actions/windows-signed-build`, shared by the release and the
 test workflow; the SignPath organization ID (`af153599-…`) is written there, it is not secret.
@@ -34,7 +40,9 @@ minutes apart. SignPath emails the approvers when a request waits.
 
 ## Setup
 
-SignPath Foundation creates the organization "Synkopa [OSS]" with the project `synkopa`, the
+For GD Studio this setup still has to be done under its own organization/project
+(the steps below describe the shape of it; the upstream Synkopa values must not be
+reused). SignPath Foundation creates the organization with the project, the
 GitHub.com trusted build system, a CI user ("CI builds") and two signing policies:
 `test-signing` (SignPath's test certificate, usable at once) and `release-signing` (the
 Foundation's certificate, ordered only after a test signing has worked). Then:
@@ -43,7 +51,7 @@ Foundation's certificate, ordered only after a test signing has worked). Then:
 2. In the project, add two artifact configurations, pasting the files from
    `.signpath/artifact-configurations/`: slug `app` (`app.xml`) and slug `installer`
    (`installer.xml`). Both require the release's version, which the workflow passes, and check
-   that the file says "Synkopa" and that version.
+   that the file says "GD Studio" and that version.
 3. Install the SignPath GitHub App on the repository, if SignPath asks for it.
 4. Create an API token for the CI user (Users → CI builds → API token) and save it as the
    repository secret `SIGNPATH_API_TOKEN` (GitHub: Settings → Secrets and variables → Actions).

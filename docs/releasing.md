@@ -1,4 +1,4 @@
-# Releasing Synkopa
+# Releasing GD Studio
 
 A release is one commit; the workflow does the rest. Installed copies find it by themselves
 (downloading it in the background, then offering "Restart to update" under the menus) and
@@ -22,10 +22,10 @@ show its notes after the restart.
 
 ## What a release contains
 
-* Windows: `WAVE_<v>_x64-setup.exe` (NSIS). No `.msi`: it was the same app a second time, and
+* Windows: `GD Studio_<v>_x64-setup.exe` (NSIS). No `.msi`: it was the same app a second time, and
   the updater installs the NSIS one anyway (`updaterJsonPreferNsis`).
 * Linux: `.AppImage` (any distribution; the most downloaded), `.deb` and `.rpm`.
-* macOS (Apple Silicon, 13.4 or newer): `Synkopa_<v>_aarch64.dmg`, plus the `.app.tar.gz` the
+* macOS (Apple Silicon, 13.4 or newer): `GD Studio_<v>_aarch64.dmg`, plus the `.app.tar.gz` the
   updater installs. 13.4 is what ONNX Runtime's prebuilt library (stems, pitch) needs; `app/build.rs`
   links clang's runtime for it. The app is ad-hoc signed, not notarized (that needs an Apple
   Developer account): the first start asks for System Settings → Privacy & Security → Open Anyway.
@@ -51,7 +51,7 @@ plugin editors load the system's `libxkbcommon-x11`, and the two must be the sam
 ## What the updater uses
 
 * `latest.json` on the latest release, found at
-  `https://github.com/miskibin/synkopa/releases/latest/download/latest.json`. Pre-releases
+  `https://github.com/joseluganog-coder/GD-Studio/releases/latest/download/latest.json`. Pre-releases
   are not "latest", so they never reach users.
 * The `notes` in `latest.json` are the release body above the first `---` line: the CHANGELOG
   section. The part under the rule (install tips) stays on the release page.
