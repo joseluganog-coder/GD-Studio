@@ -2590,7 +2590,7 @@ mod tests {
         let f = FakeFiles::default();
         let base = d.join("beat").display().to_string();
         let v = new_file(Some(&f), &args(&["new", &base, "--bpm", "95"])).unwrap();
-        let made = d.join("beat.synkopa");
+        let made = d.join("beat.gd");
         assert_eq!(v["saved"], json!(made.display().to_string()));
         assert_eq!(v["bpm"], 95.0);
         assert_eq!(std::fs::read_to_string(&made).unwrap(), "bpm 95");

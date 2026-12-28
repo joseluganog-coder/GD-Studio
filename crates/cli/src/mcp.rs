@@ -324,7 +324,7 @@ fn plan(tool: &str, args: &Map<String, Value>) -> Result<Invocation, String> {
                 Some("script") if parsed.pos.get(1).map(String::as_str) == Some("-") => {
                     return Err("`script -` reads the terminal's input; pass the lines to synkopa_script instead".into())
                 }
-                Some("synkopa" | "wave") => return Err("leave out the leading `gd-studio`: `args` starts with the command, e.g. [\"status\"]".into()),
+                Some("gd-studio" | "synkopa" | "wave") => return Err("leave out the leading `gd-studio`: `args` starts with the command, e.g. [\"status\"]".into()),
                 _ => {}
             }
             argv.extend(words);
