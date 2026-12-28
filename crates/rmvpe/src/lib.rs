@@ -70,7 +70,7 @@ pub fn ort_library() -> Option<PathBuf> {
 
 #[cfg(any(target_os = "linux", windows))]
 fn ort_init() -> Result<ort::environment::EnvironmentBuilder, String> {
-    let lib = ort_library().ok_or("ONNX Runtime is not installed with this build of Synkopa")?;
+    let lib = ort_library().ok_or("ONNX Runtime is not installed with this build of GD Studio")?;
     ort::init_from(&lib).map_err(|e| format!("{}: {e}", lib.display()))
 }
 
