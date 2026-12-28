@@ -1,10 +1,10 @@
 # Builds the browser demo (the engine server and the web UI) and deploys it to the demo server.
+# GD Studio: DISABLED (job `if: false` below) — every target here is still the Synkopa
+# original's (demo server, analytics site id, report token). Do not run it until GD Studio
+# has its own demo server and accounts; then replace the host, ids and secrets together.
 name: Browser demo
 
 on:
-  push:
-    branches: [main]
-    paths: ["app/**", "crates/**", "ui/**", "deploy/web-demo/**", "Cargo.lock", ".github/workflows/web-demo.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -16,6 +16,7 @@ env:
 
 jobs:
   deploy:
+    if: false # GD Studio has no demo server yet; targets below are the Synkopa original's
     name: Build and deploy the browser demo
     # the server runs Ubuntu 24.04: build against the same glibc
     runs-on: ubuntu-24.04
@@ -40,7 +41,9 @@ jobs:
           # anonymous feature-usage counts (Umami Cloud); the site id is public (it is in every page).
           # Loaded straight from Umami, not through our server: Umami reads the country from its own
           # edge, which behind a proxy sees the server (every visitor came out as France)
-          VITE_UMAMI_WEBSITE_ID: 82fd619e-5481-4bac-ab96-a912053a03e4
+          # GD Studio: no analytics site of its own yet (empty = analytics off). The id that
+          # was here belonged to the Synkopa original and must not receive GD Studio data.
+          VITE_UMAMI_WEBSITE_ID: ''
         run: |
           pnpm --dir ui install --frozen-lockfile
           VITE_ENGINE_URL=/engine VITE_UMAMI_SRC=https://cloud.umami.is/script.js pnpm --dir ui build
