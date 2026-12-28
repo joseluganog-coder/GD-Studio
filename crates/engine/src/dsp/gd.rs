@@ -305,11 +305,11 @@ impl GdVocal {
         // gate: gentle expander into a low floor, 40 ms hold so word ends do not chatter
         self.gate.set_params(&block(&[
             v[vocal_idx::GATE].clamp(-70.0, -20.0), // thr
-            4.0,                                     // hysteresis
-            20.0,                                    // ratio
-            -60.0,                                   // floor
-            1.0,                                     // attack ms
-            40.0,                                    // hold ms
+            4.0,                                    // hysteresis
+            20.0,                                   // ratio
+            -60.0,                                  // floor
+            1.0,                                    // attack ms
+            40.0,                                   // hold ms
             v[vocal_idx::GATE_RELEASE].clamp(20.0, 1000.0),
             0.0, // look-ahead: none (zero latency)
             0.0, // mode: gate
@@ -501,19 +501,19 @@ impl GdSpace {
         self.width = (v[space_idx::WIDTH] / 100.0).clamp(0.0, 2.0);
         // reverb wet-only (mix 100 % = wet 1, dry 0); our own ducker handles the wet sum
         self.reverb.set_params(&block(&[
-            0.2 * 30f32.powf(decay),                    // decay s: 0.2 .. 6
-            v[space_idx::PRE_DELAY].clamp(0.0, 150.0),  // pre-delay ms
-            180.0,                                      // wet low cut
+            0.2 * 30f32.powf(decay),                                  // decay s: 0.2 .. 6
+            v[space_idx::PRE_DELAY].clamp(0.0, 150.0),                // pre-delay ms
+            180.0,                                                    // wet low cut
             (7000.0 * 2f32.powf(tone / 50.0)).clamp(2000.0, 16000.0), // wet high cut
-            (self.width * 100.0).min(100.0),            // width
-            100.0,                                      // mix: wet only
-            tone,                                       // tone
-            0.0,                                        // plate
-            0.0,                                        // ducking: ours, on the sum
-            50.0,                                       // early
-            1.0,                                        // bass decay
-            50.0,                                       // modulation
-            25.0 * 16f32.powf(size),                    // room %: 25 .. 400
+            (self.width * 100.0).min(100.0),                          // width
+            100.0,                                                    // mix: wet only
+            tone,                                                     // tone
+            0.0,                                                      // plate
+            0.0,                                                      // ducking: ours, on the sum
+            50.0,                                                     // early
+            1.0,                                                      // bass decay
+            50.0,                                                     // modulation
+            25.0 * 16f32.powf(size),                                  // room %: 25 .. 400
         ]));
         let div = (v[space_idx::DELAY_DIVISION].round() as usize).min(SPACE_BEATS.len() - 1);
         // delay wet-only (dry 0), tempo-synced, ping-pong
@@ -888,15 +888,7 @@ impl Processor for GdTune {
                     self.last_note = note;
                     let want = (note - m) * self.amount;
                     self.corr += (want - self.corr) * k;
-                    self.m = [
-                        det.hz,
-                        midi_to_hz(note),
-                        midi_to_hz(m + self.corr),
-                        det.confidence,
-                        m,
-                        note,
-                        self.corr * 100.0,
-                    ];
+                    self.m = [det.hz, midi_to_hz(note), midi_to_hz(m + self.corr), det.confidence, m, note, self.corr * 100.0];
                 } else {
                     self.period = 0.0;
                     self.corr *= 0.9;
@@ -1005,7 +997,15 @@ mod tests {
     fn glue_compresses_a_loud_signal_and_reports_gr() {
         let mut p = make(
             FxKind::GdGlue,
-            &[("threshold", -20.0), ("ratio", 4.0), ("attack", 1.0), ("release", 100.0), ("makeup", 0.0), ("mix", 100.0), ("detectorHp", 20.0)],
+            &[
+                ("threshold", -20.0),
+                ("ratio", 4.0),
+                ("attack", 1.0),
+                ("release", 100.0),
+                ("makeup", 0.0),
+                ("mix", 100.0),
+                ("detectorHp", 20.0),
+            ],
         );
         let out = run(&mut *p, 1.0, sine(440.0, 0.9));
         let tail = &out[out.len() / 2..];
@@ -1095,10 +1095,7 @@ mod tests {
 
     #[test]
     fn master_respects_the_ceiling_and_reports_meters() {
-        let mut p = make(
-            FxKind::GdMaster,
-            &[("inputGain", 12.0), ("ceiling", -1.0), ("release", 80.0), ("look", 3.0), ("output", 0.0)],
-        );
+        let mut p = make(FxKind::GdMaster, &[("inputGain", 12.0), ("ceiling", -1.0), ("release", 80.0), ("look", 3.0), ("output", 0.0)]);
         let out = run(&mut *p, 1.0, sine(440.0, 0.9));
         let tail = &out[4800..];
         let ceil = db_to_gain(-1.0);
