@@ -15,6 +15,10 @@ use wave_engine::structure::{report, Progress, SourceStructure, StructureModel, 
 
 pub const MODEL_ID: &str = "allin1";
 pub const MODEL_NAME: &str = "All-in-one song structure model";
+// GD Studio note: this model is still downloaded from the Synkopa project's
+// releases. Mirroring it to a GD Studio release (same bytes, same pinned
+// sha256) is a Gojeon upload decision; until then the URL must stay as is
+// or the download breaks.
 pub const MODEL_URL: &str = "https://github.com/miskibin/synkopa/releases/download/models-allin1-v1/allin1.onnx";
 pub const MODEL_SHA256: &str = "b5a3e59974a96d3956925dba277689450cd220f1a9ed53c05f92e8342d893f62";
 pub const MODEL_BYTES: u64 = 11_051_257;
