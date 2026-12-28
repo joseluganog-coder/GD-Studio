@@ -49,6 +49,10 @@ pub struct ModelFile {
     pub bytes: u64,
 }
 
+// GD Studio note: this model is still downloaded from the Synkopa project's
+// releases. Mirroring it to a GD Studio release (same bytes, same pinned
+// sha256) is a Gojeon upload decision; until then the URL must stay as is
+// or the download breaks.
 pub const MODEL_FILES: [ModelFile; 3] = [
     ModelFile {
         name: "enc.onnx",
