@@ -24,6 +24,8 @@ const open = async () => { openAbout(); await breathe(); };
 describe('About GD Studio', () => {
   it('shows the running version, the date this version was released and the licence', async () => {
     await open();
+    // the bundled CHANGELOG is a lazy chunk: the release date fills in when it lands
+    await vi.waitFor(() => { settle(); expect(dialog()!.textContent).toContain(t('a.about.released')); });
     expect(dialog()).not.toBeNull();
     expect(screen.getByTestId('about-version').textContent).toBe(MOCK_START);
     // CHANGELOG.md: "## 0.9.2 — 2026-11-10"
@@ -50,6 +52,7 @@ describe('About GD Studio', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     await open();
+    await vi.waitFor(() => { settle(); expect(dialog()!.textContent).toContain(t('a.about.released')); });
     fireEvent.click(screen.getByRole('button', { name: t('a.about.copy') }));
     await breathe();
     expect(writeText).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^GD Studio ${MOCK_START.replace(/\./g, '\\.')} \\(released 2026-11-10\\)`)));
