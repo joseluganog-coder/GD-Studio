@@ -340,7 +340,8 @@ mod tests {
         engine.save_with_zip(&song, Some(&zip)).unwrap();
         assert!(!engine.state().dirty);
         let unpacked = extract(&zip).unwrap();
-        assert_eq!(unpacked.project.file_name().unwrap(), "My song.synkopa");
+        // inside the archive the project always carries the current .gd extension (the stem is the user's name)
+        assert_eq!(unpacked.project.file_name().unwrap(), "My song.gd");
     }
 
     #[test]
