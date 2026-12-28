@@ -30,7 +30,7 @@ test('a shortcut moves to a new key, keeps its rules there, and is kept after a 
   // a key Synkopa keeps for itself is refused, with the reason
   await settings.getByRole('button', { name: 'Change the key of Record' }).click();
   await app.keyboard.press('ArrowLeft');
-  await expect(note).toHaveText('← keeps its own meaning in Synkopa and cannot be assigned');
+  await expect(note).toHaveText('← keeps its own meaning in GD Studio and cannot be assigned');
   await expect(settings.getByRole('button', { name: 'Change the key of Record' })).toHaveText('R');
   // a key another command has moves over, and says which command lost it
   await settings.getByRole('button', { name: 'Change the key of Metronome' }).click();
