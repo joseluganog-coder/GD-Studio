@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir pkg && cd pkg
           # the installers people download, not their updater- copies (the same files)
-          gh release download ${{ inputs.tag }} --repo "$GITHUB_REPOSITORY" -p 'Synkopa*.deb' -p 'Synkopa*.rpm' -p 'Synkopa*.AppImage'
+          gh release download ${{ inputs.tag }} --repo "$GITHUB_REPOSITORY" -p 'GD Studio*.deb' -p 'GD Studio*.rpm' -p 'GD Studio*.AppImage'
           ls -la
       - uses: actions/upload-artifact@v4
         with: { name: packages, path: pkg, retention-days: 3 }
@@ -106,7 +106,7 @@ jobs:
           chmod +x pkg/*.AppImage
           (cd "$(mktemp -d)" && "$GITHUB_WORKSPACE"/pkg/*.AppImage --appimage-extract 'usr/lib/*' > /dev/null
             ls squashfs-root/usr/lib/libgtk-3.so.0
-            if ls squashfs-root/usr/lib/libxkbcommon*; then echo "::error::The AppImage bundles libxkbcommon: opening a plugin window can crash Synkopa"; exit 1; fi)
+            if ls squashfs-root/usr/lib/libxkbcommon*; then echo "::error::The AppImage bundles libxkbcommon: opening a plugin window can crash GD Studio"; exit 1; fi)
       # The AppImage bundles the WebKitGTK of its build system (Ubuntu 22.04). The renderer the app
       # picks for it must keep compositing on: WEBKIT_DISABLE_DMABUF_RENDERER paints the whole
       # window on the CPU, which is what made the AppImage laggy where the .deb was not.
