@@ -1,5 +1,5 @@
-// The Patcher's map (#679): its effects as boxes between two fixed ends, "From Synkopa" on the
-// left and "To Synkopa" on the right, and the cables between them. Every edit is one `editPatch`
+// The Patcher's map (#679): its effects as boxes between two fixed ends, "From GD Studio" on the
+// left and "To GD Studio" on the right, and the cables between them. Every edit is one `editPatch`
 // batch and one undo step: a drag moves a box (committed on release), a drag from an outlet to an
 // inlet lays a cable (refused cables — a loop, a second cable between the same two ports — are
 // never drawn), pointing at a cable (or selecting it) shows its level knob, Mute and Unplug on the
@@ -105,7 +105,7 @@ const clip = (s: string, n: number) => s.length > n ? s.slice(0, n - 1) + '…' 
 /** The box the map selects next: one the effect picker has just put in (its id). */
 const [justPut, setJustPut] = createSignal<Id | null>(null);
 
-/** Where a cable leaves a box (or From Synkopa) and where it enters one (or To Synkopa), on a
+/** Where a cable leaves a box (or From GD Studio) and where it enters one (or To GD Studio), on a
  *  map `width` wide. */
 const sourceCenter = (i: number, count: number) => MAP_H / 2 + (i - (count - 1) / 2) * Math.min(96, (MAP_H - 52) / Math.max(1, count - 1));
 function ports(g: Patch, width: number, strips: Id[]) {
@@ -225,7 +225,7 @@ export function PatcherMap(props: { fx: Fx; width: number }) {
     const dx = Math.max(12, Math.abs(b.x - a.x) / 2);
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, deg: Math.atan2(1.5 * (b.y - a.y), 1.5 * (b.x - a.x) - 1.5 * dx) * 180 / Math.PI };
   };
-  /** Every inlet a cable can end at, in map order (To Synkopa last). */
+  /** Every inlet a cable can end at, in map order (To GD Studio last). */
   const inlets = createMemo<PatchEnd[]>(() => [...g().modules.map(m => ({ kind: 'module', id: m.fx.id }) as PatchEnd), { kind: 'output' }]);
   const nameOf = (e: PatchEnd) => e.kind === 'instrument' ? sources().find(c => c.insert === e.id)?.name ?? '?' : e.kind === 'input' ? t('c.patch.from') : e.kind === 'output' ? t('c.patch.to') : (() => { const m = byId().get(e.id); return m ? (m.label || A.fxName(m.fx)) : '?'; })();
 
@@ -478,7 +478,7 @@ export function PatcherMap(props: { fx: Fx; width: number }) {
         <g class={['pend', { sel: !sources().length && sel()?.kind === 'input' }]} onPointerDown={e => { e.stopPropagation(); if (!sources().length) setSel({ kind: 'input' }); }}>
           <rect x="6" y={MAP_H / 2 - 34} width={END_W - 6} height="68" rx="8" />
           <text x={6 + (END_W - 6) / 2} y={MAP_H / 2 - 4} text-anchor="middle">{t('c.patch.fromA')}</text>
-          <text x={6 + (END_W - 6) / 2} y={MAP_H / 2 + 12} text-anchor="middle" class="sub">{sources().length ? 'Synkopa · MIDI' : t('c.patch.fromB')}</text>
+          <text x={6 + (END_W - 6) / 2} y={MAP_H / 2 + 12} text-anchor="middle" class="sub">{sources().length ? `${t('c.patch.fromB')} · MIDI` : t('c.patch.fromB')}</text>
           <Show when={!sources().length} fallback={<circle class="port midi" cx={END_W} cy={MAP_H/2} r="6" />}>
           <circle class="port out" cx={END_W} cy={MAP_H / 2} r="7" data-port-out="input" onPointerDown={e => startLay(e, { kind: 'input' })} /></Show>
         </g>

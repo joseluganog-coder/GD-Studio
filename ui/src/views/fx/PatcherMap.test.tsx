@@ -124,7 +124,7 @@ describe('the map', () => {
     // select the compressor (Tab: From, then the box) and lay a cable back into itself
     press(el, 'Tab'); press(el, 'Tab');
     press(el, 'l');
-    // the first inlet Tab reaches from To Synkopa is the compressor's own
+    // the first inlet Tab reaches from To GD Studio is the compressor's own
     press(el, 'Tab');
     const before = g().cables.length;
     press(el, 'Enter');
@@ -139,7 +139,7 @@ describe('the map', () => {
     settle();
     // the compressor is still selected: lay a cable from it to the saturator
     expect(document.querySelector(`[data-module="${PID + 1}"]`)?.classList.contains('sel')).toBe(true);
-    press(el, 'l'); // starts at To Synkopa
+    press(el, 'l'); // starts at To GD Studio
     press(el, 'Tab'); press(el, 'Tab'); // comp, then sat
     press(el, 'Enter');
     await tick();
