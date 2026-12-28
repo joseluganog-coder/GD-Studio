@@ -6,18 +6,7 @@ name: Release statistics
 # in history.json and deletions.csv. Nothing is collected from the app: these are GitHub's own
 # public counters. See docs/releasing.md.
 on:
-  push:
-    branches: [main]
-    paths: [".github/workflows/release-stats.yml", "scripts/release-admin.mjs", "scripts/release-tools.mjs"]
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
-    inputs:
-      retention:
-        description: Release retention
-        type: choice
-        options: [plan, apply]
-        default: plan
 
 permissions:
   contents: write
