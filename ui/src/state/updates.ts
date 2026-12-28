@@ -21,7 +21,10 @@ const loadLog = (): Promise<Release[]> => loading ??= import('../../../CHANGELOG
   .catch(() => { loading = null; return []; });
 
 /** The date (`YYYY-MM-DD`) the bundled CHANGELOG gives this exact version; null for a build it does not list (a dev build). */
-export const releaseDateOf = (version: string) => releases()?.find(r => r.version === version)?.date ?? null;
+export const releaseDateOf = (version: string) => {
+  if (!releases()) void loadLog(); // About can open before initUpdates: start the lazy chunk, the signal fills the date in
+  return releases()?.find(r => r.version === version)?.date ?? null;
+};
 
 /** First look for a new version a few seconds after start (the app is busy loading), then every 6 hours while it stays open. */
 const FIRST_CHECK_MS = 8_000;

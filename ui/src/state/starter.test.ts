@@ -293,7 +293,7 @@ describe('GD Studio beat generator (genre + bpm/key/scale/energy options)', () =
     const a = starter.starterOps(store.S.project, 'funk', 42, SRC, opts);
     const b = starter.starterOps(store.S.project, 'funk', 42, SRC, opts);
     expect(stripIds(a)).toEqual(stripIds(b));
-    const vel = (ops: unknown[]) => (pat(ops, 'Drums')!.notes as Array<{ v: number }>).reduce((s, n) => s + n.v, 0);
+    const vel = (ops: unknown[]) => (pat(ops, 'Drums')!.notes as Array<{ v?: number }>).reduce((s, n) => s + (n.v ?? 0), 0);
     const calm = starter.starterOps(store.S.project, 'funk', 42, SRC, { energy: 0 });
     const hot = starter.starterOps(store.S.project, 'funk', 42, SRC, { energy: 1 });
     expect(vel(hot)).toBeGreaterThan(vel(calm));

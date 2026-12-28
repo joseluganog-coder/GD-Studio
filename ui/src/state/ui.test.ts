@@ -16,15 +16,16 @@ describe('readout', () => {
   it('follows the language until the first message, then keeps the message', async () => {
     const ui = await import('./ui');
     const i18n = await import('../lib/i18n');
-    const ready = (l: 'en' | 'pl') => { i18n.setLang(l); settle(); return ui.U.readout; };
-    const en = ready('en');
-    const pl = ready('pl');
+    // non-English dictionaries are lazy chunks: the readout re-translates when the chunk lands
+    const ready = async (l: 'en' | 'pl') => { i18n.setLang(l); await i18n.langReady(); settle(); return ui.U.readout; };
+    const en = await ready('en');
+    const pl = await ready('pl');
     expect(pl).not.toBe(en);
-    expect(ready('en')).toBe(en);
+    expect(await ready('en')).toBe(en);
     ui.say('Saved');
     settle();
     expect(ui.U.readout).toBe('Saved');
-    expect(ready('pl')).toBe('Saved');
+    expect(await ready('pl')).toBe('Saved');
     i18n.setLang('en');
   });
 });
