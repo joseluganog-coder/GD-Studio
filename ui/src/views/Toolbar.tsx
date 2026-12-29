@@ -8,6 +8,7 @@ import { pickNewChannel } from './patternShared';
 import { curPat, newPattern, openRack, patMode, rackFloating, rollFloating, scrollPattern, toggleRackShown, toggleRollShown } from '../state/pattern';
 import { patternMenu } from './patternShared';
 import { openNewProject } from './NewProjectDialog';
+import { openBeatGen } from './BeatGen';
 import { openGuide } from '../state/guide';
 import { openProjectInfo } from './ProjectInfo';
 import { APP_GLYPH as G } from '../ui/menuIcons';
@@ -394,6 +395,11 @@ export function Toolbar() {
             <button class="cmdbtn" title={t('a.cmd.title') + (kb('palette') ? ` (${kbOr('Ctrl+K', 'palette')})` : '')} aria-label={t('a.cmd.title')} onClick={() => setPaletteOpen(true)}>
               <Icon d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6" size={13} sw={1.9} /><Show when={kb('palette')}><kbd>{kbOr('Ctrl K', 'palette')}</kbd></Show>
             </button>
+            {/* GD Studio: o gerador de beat fica visível na barra, com nome — escondido só no Guia,
+                o Gojeon não achou. Abre o mesmo diálogo do card "Gerar um beat" do Guia. */}
+            <button class="beatbtn" data-testid="toolbar-beatgen" title="Gerar um beat: trap, funk, boom bap ou lo-fi no seu BPM e tom — beat completo e editável, pronto pra gravar a voz" aria-label="Gerar um beat" onClick={openBeatGen}>
+              <Icon d="M4 18V8m5 10V5m5 13v-8m5 8V7" size={13} sw={1.9} /><span class="lbl">Gerar um beat</span>
+            </button>
             {/* turned off, the button keeps its room (an empty slot of its width), so the status line under the menus stays as wide;
                 when compact it shrinks and then disappears with the button (f5 / f7) */}
             <Show when={prefs().askButton} fallback={<AskSlot />}><AskButton /></Show>
@@ -672,6 +678,7 @@ function MenuBar() {
     ['a.mn.file', () => [
       { t: 'item', label: t('a.mn.new'), glyph: G.new, kbd: kb('newProject'), disabled: U.openingProject, act: () => void projectNewDefault() },
       { t: 'item', label: t('a.mn.newProject'), glyph: G.new, title: t('a.mn.newProjectTip'), disabled: U.openingProject, act: () => openNewProject() },
+      { t: 'item', label: 'Gerar um beat', glyph: G.new, title: 'Trap, funk, boom bap ou lo-fi no seu BPM e tom — beat completo e editável', disabled: U.openingProject, act: openBeatGen },
       { t: 'item', label: t('a.mn.open'), glyph: G.open, kbd: kb('open'), disabled: U.openingProject, act: () => void A.projectOpen() },
       { t: 'sub', label: t('a.mn.openRecent'), glyph: G.open, items: [
         ...recentItems(),
