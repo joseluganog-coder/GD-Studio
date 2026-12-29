@@ -2735,6 +2735,10 @@ button.chip { color: var(--fg); }
 .toolbar .cmdbtn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; border: 0; border-radius: 0; background: transparent; color: var(--fg3); cursor: pointer; }
 .toolbar .cmdbtn:hover { background: var(--line); color: var(--fg-hi); }
 .toolbar .cmdbtn:hover { background: color-mix(in srgb, var(--fg) 13%, transparent); color: var(--fg-hi); }
+/* GD Studio: botão visível do gerador de beat, roxo da casa, quadrado como o resto da barra */
+.toolbar .beatbtn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border: 1px solid #8657F5; border-radius: 0; background: transparent; color: #AC8BFF; cursor: pointer; font: 600 11px var(--sans); white-space: nowrap; }
+.toolbar .beatbtn:hover { background: #8657F5; color: #fff; }
+@container toolbar (max-width: 1150px) { .toolbar .beatbtn .lbl { display: none; } }
 @container toolbar (max-width: 1300px) { .toolbar .cmdbtn kbd { display: none; } }
 
 /* mixer: fader dB scale, and the route button in the title bar */
