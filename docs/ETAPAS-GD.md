@@ -675,3 +675,51 @@ O teste real no Windows segue na Etapa 3, como já estava previsto.
   ouvir os beats gerados e a CPU/abertura reais no Windows do
   Gojeon (ASIO/VST3 idem). Pacote `gd-studio-ci-fix27.zip` substitui
   o fix26 para o próximo upload manual.
+
+- Uploads fix28–fix31 e CI verde (2026-12-28, tarde): o Gojeon ordenou
+  subir o pacote cumulativo ("suba la oxe") e a sessão principal subiu
+  o fix27 e, na sequência, os 4 arquivos que faltavam (fix28: head
+  remoto `7056140`). O CI do head final reprovou três rodadas seguidas
+  por expectativas de teste desalinhadas às mudanças da Etapa 3
+  (extensão `.gd`, CLI `gd-studio`, changelog preguiçoso, fixture de
+  operações) e um bug real (templates do usuário ainda gravados como
+  `.synkopa`); cada rodada foi corrigida e subida no mesmo dia
+  (fix29 head `93ef4a9`, fix30 head `a0c4590`, fix31 head `7bf0b19`).
+  O **CI #79 (fix31) concluiu com sucesso em 9m26s** — primeira
+  compilação completa verde do ciclo: UI unit/build, Playwright,
+  engine Linux/Windows + ASIO recovery, app+plugin Linux, workspace
+  Windows, smoke do instalador e glibc, só avisos de Node.js 20
+  depreciado. Release automática ignorada (sem `[release]`, esperado).
+- Release #82 (disparada manualmente em 2026-12-28 19:15 -03, commit
+  `7bf0b19`, verificada às 20:37 -03): **concluída com falha geral
+  por infraestrutura, não por código** — verify verde (7s), build
+  Windows ASIO/NSIS verde (34m25s) com instalador novo
+  `GD.Studio_0.9.69_x64-setup.exe` (186 MB) publicado na release
+  v0.9.69 às 19:49 -03, build Linux verde (18m50s) com
+  deb/rpm/AppImage novos publicados às 20:08–20:09 -03, mas o build
+  macOS foi **cancelado após 1h08** porque o runner hospedado nunca
+  foi adquirido ("The job was not acquired by Runner of type hosted
+  even after multiple attempts", com "Release Internal server error"
+  nas anotações); `updater-assets` pulado (sem chave própria,
+  esperado). Duração total 1h08m56s. Consequência: instalador Windows
+  e pacotes Linux da release já são do código fix31, mas o dmg/app
+  macOS continuam os da madrugada (Release #13). Reexecutar só o job
+  macOS (ou redisparar a Release) é decisão do Gojeon/sessão
+  principal — nada foi republicado nesta verificação. Restam os
+  bloqueios já registrados da Etapa 3: teste real no Windows do
+  Gojeon (agora com o instalador novo), número da primeira release
+  própria e chave própria do updater.
+- Botão visível do gerador de beat (2026-12-29 03:34 -03, sem compilação
+  nova no CI — Release #82 segue a mais recente e head remoto segue
+  `7bf0b19`): o Gojeon não achou o card "Gerar um beat" escondido no
+  Guia, então o gerador ganhou botão rotulado roxo na barra superior
+  (ao lado da busca, some o rótulo só em janela estreita) e item no
+  menu Arquivo (que também entra na paleta de comandos), abrindo o
+  mesmo diálogo do Guia. Teste novo `beatGenButton.test.tsx` 1/1
+  (clica no botão e o diálogo abre; em paralelo com o teste da barra
+  os dois estouram o timeout de 5 s, flaky conhecido), `tsc --noEmit`
+  limpo e build da UI (vite) aprovado em 6,77 s (bundle inicial
+  3.203,22 kB/981,67 kB gzip). Pacote `gd-studio-ci-fix32.zip` para o
+  próximo upload; o instalador atual ainda não tem o botão. Restam os
+  bloqueios já registrados: teste no Windows, número da primeira
+  release própria e chave própria do updater.
