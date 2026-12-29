@@ -2739,6 +2739,11 @@ button.chip { color: var(--fg); }
 .toolbar .beatbtn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border: 1px solid #8657F5; border-radius: 0; background: transparent; color: #AC8BFF; cursor: pointer; font: 600 11px var(--sans); white-space: nowrap; }
 .toolbar .beatbtn:hover { background: #8657F5; color: #fff; }
 @container toolbar (max-width: 1150px) { .toolbar .beatbtn .lbl { display: none; } }
+/* o botão do beat cede espaço como os outros nomes quietos da barra (empréstimo r1 e nível f1 em
+   diante): com nome só quando sobra sala, ícone nas larguras de laptop e fora na barra mais estreita
+   (f13), onde ele continua no menu Arquivo — sem isso ele empurra os nomes dos painéis e o update */
+.toolbar.r1 .beatbtn .lbl, .toolbar.f1 .beatbtn .lbl { display: none; }
+.toolbar.f13 .beatbtn { display: none; }
 @container toolbar (max-width: 1300px) { .toolbar .cmdbtn kbd { display: none; } }
 
 /* mixer: fader dB scale, and the route button in the title bar */
