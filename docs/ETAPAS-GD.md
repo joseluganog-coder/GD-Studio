@@ -723,3 +723,21 @@ O teste real no Windows segue na Etapa 3, como já estava previsto.
   próximo upload; o instalador atual ainda não tem o botão. Restam os
   bloqueios já registrados: teste no Windows, número da primeira
   release própria e chave própria do updater.
+- Correção do CI do fix32 (2026-12-29 04:04 -03): o upload do fix32
+  (head remoto `f33241c`) disparou o **CI #82, que reprovou em
+  9m36s** — 4 testes e2e de largura da barra (toolbarDrag: nomes dos
+  painéis e MIDI até 960 px; updateStatus: update na barra mais
+  estreita, dark/light), porque o botão rotulado "Gerar um beat"
+  tomava ~110 px sem participar dos níveis de ajuste da barra. O
+  outro job vermelho era só o agregador. Correção (fix33, só CSS): o
+  botão cede espaço como os outros nomes quietos — rótulo some no
+  empréstimo r1 e do nível f1 em diante (ícone roxo continua visível
+  e clicável), e o botão sai na barra mais estreita (f13), onde o
+  gerador segue no menu Arquivo/paleta. Verificado localmente:
+  e2e toolbarDrag+updateStatus **11/11** (Chromium do Playwright
+  instalado neste ambiente), unitários beatGenButton+toolbarFit
+  13/13, `tsc --noEmit` limpo e build da UI aprovado. Pacote
+  `gd-studio-ci-fix33.zip` para o próximo upload; instalador atual
+  segue sem o botão até um CI verde + Release. Bloqueios
+  inalterados: teste no Windows, número da primeira release própria
+  e chave própria do updater.
